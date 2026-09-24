@@ -766,3 +766,80 @@ body.maptab-body .section h2.title,
   text-transform: uppercase;
 }
 
+
+
+/* Hero clarity pass: keep the map signature below the reading plane. */
+.maptab-hero {
+  background: #081f2d !important;
+}
+
+.maptab-hero::before {
+  opacity: 1;
+  background: linear-gradient(180deg, #081f2d 0%, #0a2634 62%, #0a2b38 100%);
+}
+
+.maptab-hero::after {
+  height: 260px;
+  background: linear-gradient(to bottom, transparent, #071c29c7);
+}
+
+.map-route-art {
+  inset: auto 0 0;
+  height: 54%;
+  opacity: 0.25;
+  filter: saturate(0.72);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 100%);
+}
+
+.route-path.base {
+  stroke: #d9eeee18;
+  stroke-width: 16;
+}
+
+.route-path.primary {
+  stroke: #78c7c8;
+  stroke-width: 2.5;
+  stroke-dasharray: 16 18;
+}
+
+.route-path.secondary {
+  display: none;
+}
+
+.route-node {
+  fill: #0a2634;
+  stroke-width: 2;
+}
+
+.route-node.teal,
+.route-node.lime {
+  stroke: #b6d6d6;
+}
+
+.route-node.coral {
+  stroke: #e2a08f;
+}
+
+.hero-kicker {
+  background: #0d2d39;
+}
+
+.maptab-hero .publication-title {
+  text-shadow: 0 3px 24px #04101842;
+}
+
+.maptab-logo-row {
+  background: #0a2430eb;
+}
+
+.hero-metrics {
+  background: #061a24eb;
+}
+
+@media (max-width: 560px) {
+  .map-route-art {
+    height: 46%;
+    opacity: 0.18;
+  }
+}

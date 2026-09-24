@@ -634,7 +634,7 @@ def emit_index_html():
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{escape(title)}</title>
 {PAGE_STYLE}
-  <link rel="stylesheet" href="./maptab-core.css">
+  <link rel="stylesheet" href="./maptab-core.css?v=20260924-2">
   <link rel="stylesheet" href="./maptab-data.css">
 </head>
 <body class="maptab-body">
