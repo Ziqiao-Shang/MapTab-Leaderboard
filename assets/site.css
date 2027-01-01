@@ -29,7 +29,8 @@ nav{position:fixed;left:50%;top:12px;transform:translateX(-50%);width:min(1204px
 .round{width:36px;height:36px;justify-content:center;border-radius:50%;background:var(--veil);color:var(--muted);flex-shrink:0}
 .round img{width:19px;height:19px;opacity:.78}
 #menu{display:none}
-.dark .external img{filter:invert(1)}
+.dark .external img:not(.hf-logo){filter:invert(1)}
+.round .hf-logo{width:25px;height:25px;opacity:1}
 .pill,select,.search{background:var(--bg);border:1px solid color-mix(in srgb,var(--muted) 24%,transparent);border-radius:28px;font-size:14px;padding:0 18px;font-weight:505;gap:7px;height:41px}
 .pill:hover{box-shadow:0 3px 12px var(--shade);border-color:var(--muted)}
 .pill.primary,.switch button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
@@ -341,7 +342,7 @@ footer div{display:flex;flex-wrap:wrap;color:var(--muted);font-size:13px;gap:14p
  footer{margin-top:54px}
 }
 @media(max-width:375px){
- #links~.external:nth-child(4){display:none}
+ nav{gap:3px;padding-inline:8px 5px}
  .terminal,.buttons .pill,.switch button{font-size:12px}
  .terminal code:after{display:none}
  .buttons .pill,.switch button{padding:8px}
