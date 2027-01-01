@@ -1,512 +1,124 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="description" content="MapTab: multimodal benchmark for multi-criteria route planning with maps and tables.">
-  <meta name="keywords" content="MapTab, MLLM, route planning, multimodal benchmark, heterogeneous graphs">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MapTab: Are MLLMs Ready for Multi-Criteria Route Planning in Heterogeneous Graphs?</title>
-
-  <style>
-    /* ReasonMap-style: light page, narrow reading column, centered blocks */
-    body.maptab-body {
-      background: #fff;
-      color: #222;
-    }
-    body.maptab-body .navbar {
-      background: #fff;
-      border-bottom: 1px solid #eee;
-      min-height: 2.75rem;
-    }
-    .maptab-narrow {
-      max-width: 1320px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-    .maptab-hero {
-      font-family: 'Noto Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    }
-    .maptab-hero .hero-body {
-      padding-top: 2.5rem;
-      padding-bottom: 1.5rem;
-    }
-    .maptab-hero .column {
-      width: 100%;
-      max-width: 100%;
-    }
-    .maptab-hero .publication-title {
-      max-width: 100%;
-      margin-left: auto;
-      margin-right: auto;
-      text-align: center !important;
-      color: #111 !important;
-      font-family: 'Google Sans', 'Noto Sans', sans-serif !important;
-      font-size: clamp(1.6rem, 3.8vw, 2.55rem) !important;
-      font-weight: 700 !important;
-      line-height: 1.32;
-      letter-spacing: -0.02em;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    .maptab-title-line {
-      display: block;
-      text-align: center;
-    }
-    @media (min-width: 641px) {
-      .maptab-title-line { white-space: nowrap; }
-    }
-    .maptab-author-names {
-      max-width: 72rem;
-      margin: 0.15rem auto 0.75rem;
-      text-align: center;
-      font-size: clamp(1.02rem, 2vw, 1.22rem);
-      font-weight: 500;
-      color: #333;
-      line-height: 1.65;
-    }
-    .maptab-author-names sup {
-      font-size: 0.72em;
-      font-weight: 600;
-    }
-    .maptab-author-names a {
-      color: inherit;
-      text-decoration: underline;
-      text-decoration-color: rgba(51, 51, 51, 0.35);
-      text-underline-offset: 2px;
-    }
-    .maptab-author-names a:hover {
-      text-decoration-color: rgba(51, 51, 51, 0.65);
-    }
-    .maptab-year {
-      display: block;
-      text-align: center;
-      font-size: clamp(1.2rem, 2.2vw, 1.55rem);
-      font-weight: 600;
-      color: #222;
-      margin: 0.35rem 0 0.85rem;
-      letter-spacing: 0.02em;
-    }
-    .maptab-affiliations {
-      max-width: 76rem;
-      margin: 0 auto 0.35rem;
-      padding: 0 0.5rem;
-      text-align: center;
-      font-size: clamp(0.98rem, 1.6vw, 1.08rem);
-      font-weight: 400;
-      color: #444;
-      line-height: 1.58;
-    }
-    .maptab-affiliations .affil-line {
-      display: block;
-      margin-bottom: 0.12rem;
-    }
-    .maptab-affiliations sup {
-      font-size: 0.75em;
-      font-weight: 600;
-      margin-right: 0.12em;
-    }
-    .maptab-author-notes {
-      max-width: 48rem;
-      margin: 0.5rem auto 0;
-      text-align: center;
-      font-size: 0.95rem;
-      font-weight: 400;
-      color: #555;
-      line-height: 1.5;
-    }
-    .maptab-author-notes sup {
-      font-size: 0.75em;
-      font-weight: 600;
-    }
-    .maptab-note-gap {
-      display: inline-block;
-      width: 1.35rem;
-    }
-    .maptab-email {
-      font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-      font-size: 0.95em;
-      color: #333;
-    }
-    .maptab-logo-row {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 0.7rem;
-      margin-top: 0.85rem;
-    }
-    .maptab-logo-line {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 1.5rem;
-    }
-    .maptab-logo-row figure {
-      margin: 0 !important;
-    }
-    .maptab-link-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      gap: 0.45rem;
-      margin-top: 1rem;
-    }
-    .maptab-pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: #000 !important;
-      color: #fff !important;
-      border: none !important;
-      border-radius: 999px !important;
-      padding: 0.42rem 1.1rem !important;
-      height: auto !important;
-      font-size: 0.8rem !important;
-      font-weight: 500 !important;
-      font-family: inherit;
-      text-decoration: none !important;
-      line-height: 1.2;
-      box-shadow: none;
-    }
-    .maptab-pill:hover {
-      color: #fff !important;
-      background: #1f1f1f !important;
-    }
-    .maptab-hero .publication-authors {
-      max-width: 52rem;
-      margin-left: auto;
-      margin-right: auto;
-    }
-    .maptab-hero .publication-links {
-      justify-content: center;
-    }
-    .maptab-teaser {
-      background: transparent;
-    }
-    .maptab-teaser .hero-body {
-      padding-top: 0.5rem;
-      padding-bottom: 1.25rem;
-    }
-    /* Slightly wider reading column for teaser and abstract */
-    .maptab-reading-col {
-      width: 100%;
-      max-width: 62rem;
-      margin-left: auto;
-      margin-right: auto;
-      box-sizing: border-box;
-    }
-    /* Wider centered shell for BibTeX */
-    .maptab-wide-shell {
-      width: 100%;
-      max-width: min(100%, 72rem);
-      margin-left: auto;
-      margin-right: auto;
-      padding-left: 0.75rem;
-      padding-right: 0.75rem;
-      box-sizing: border-box;
-    }
-    /* Tables get an extra width bump */
-    .maptab-lb-shell {
-      --lb-scale: 1.38;
-      width: 100%;
-      max-width: min(100%, 76rem);
-      margin-left: auto;
-      margin-right: auto;
-      padding-left: 0.75rem;
-      padding-right: 0.75rem;
-      box-sizing: border-box;
-    }
-    .maptab-teaser-img {
-      display: block;
-      margin: 0 auto;
-      width: 100%;
-      max-width: 100%;
-      height: auto;
-      object-fit: contain;
-    }
-    .maptab-teaser .content {
-      width: 100%;
-      max-width: 100%;
-      margin: 0.85rem 0 0;
-      font-size: 1.12rem;
-      line-height: 1.68;
-      text-align: left;
-      color: #444;
-    }
-    body.maptab-body .section {
-      padding-top: 1.75rem;
-      padding-bottom: 1.75rem;
-      background: transparent;
-    }
-    body.maptab-body .section h2.title.is-3 {
-      font-size: 1.7rem !important;
-      font-weight: 600;
-      margin-bottom: 0.9rem;
-    }
-    .maptab-lb-section h2.title {
-      text-align: center;
-    }
-    .maptab-lb-section .maptab-lb-shell .lb-caption {
-      max-width: 100%;
-    }
-    .lb-wrap {
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      margin: 0.75rem auto 0;
-      padding: calc(0.35rem * var(--lb-scale, 1)) calc(0.3rem * var(--lb-scale, 1));
-      border: 1px solid #e8e8e8;
-      border-radius: 6px;
-      background: #fff;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
-      width: 100%;
-      max-width: 100%;
-      box-sizing: border-box;
-    }
-    .lb-table {
-      border-collapse: collapse;
-      font-size: calc(0.5rem * var(--lb-scale, 1));
-      width: 100%;
-      table-layout: auto;
-      margin: 0;
-      background: #fff;
-    }
-    .lb-table th, .lb-table td {
-      border: 1px solid #c8c8c8;
-      padding: calc(0.2rem * var(--lb-scale, 1)) calc(0.4rem * var(--lb-scale, 1));
-      vertical-align: middle;
-      line-height: 1.3;
-    }
-    .lb-th-model, .lb-th-type { background: #F2F2F2 !important; font-weight: 600; }
-    .lb-table .lb-th-model,
-    .lb-table .lb-model {
-      min-width: calc(14rem * var(--lb-scale, 1));
-      max-width: calc(24rem * var(--lb-scale, 1));
-      text-align: left;
-      white-space: normal;
-      word-break: normal;
-      overflow-wrap: break-word;
-      hyphens: manual;
-    }
-    .lb-table .lb-th-type,
-    .lb-table .lb-type {
-      min-width: calc(6.25rem * var(--lb-scale, 1));
-      text-align: center;
-      white-space: nowrap;
-    }
-    .lb-num { text-align: center; white-space: nowrap; }
-    .lb-best { background: #D9D9D9 !important; font-weight: 700; }
-    .lb-sec td { background: #E7F3FF !important; text-align: center; font-size: calc(0.58rem * var(--lb-scale, 1)); }
-    .lb-subh td { text-align: left; font-style: italic; background: #fafafa !important; font-size: calc(0.52rem * var(--lb-scale, 1)); }
-    .lb-mid td { height: 3px; padding: 0; border: none; background: transparent !important; }
-    .lb-heavy td { border-top: 2px solid #363636; height: 0; padding: 0; background: transparent !important; }
-    .lb-caption {
-      font-size: 1rem;
-      line-height: 1.65;
-      text-align: left;
-      margin: 0 0 0.75rem 0;
-      max-width: 100%;
-      color: #444;
-    }
-    .publication-authors .author-line { display: block; margin-bottom: 0.35rem; }
-    body.maptab-body .maptab-pill.is-dark { background: #000; }
-    .maptab-abstract h2.title.is-3 {
-      text-align: center !important;
-      width: 100%;
-    }
-    .maptab-abstract .content,
-    .maptab-abstract h2 {
-      max-width: 62rem;
-      margin-left: auto;
-      margin-right: auto;
-    }
-    .maptab-abstract .content {
-      font-size: 1.08rem;
-      line-height: 1.72;
-    }
-    .maptab-bib .title {
-      max-width: 100%;
-      margin-left: auto;
-      margin-right: auto;
-    }
-    .maptab-bib h2.title { text-align: center; }
-    .maptab-bib pre {
-      max-width: 100%;
-      margin-left: auto;
-      margin-right: auto;
-      font-size: 0.8rem;
-      line-height: 1.45;
-      border-radius: 8px;
-      background: #ececec !important;
-      color: #1a1a1a !important;
-      border: 1px solid #d0d0d0 !important;
-      padding: 1rem 1.15rem !important;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-    .maptab-bib pre code {
-      background: transparent !important;
-      color: #1a1a1a !important;
-      font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-      font-size: inherit;
-    }
-    @media (max-width: 768px) {
-      .maptab-lb-shell { --lb-scale: 1.12; }
-    }
-  </style>
-
-  <link rel="stylesheet" href="./maptab-core.css?v=20260924-2">
-  <link rel="stylesheet" href="./maptab-data.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Compare long-horizon route planning and multimodal reasoning across 328 metro and travel maps. Explore 8,448 core questions and 3,200 weighted controls.">
+<title>MapTab-C · Multimodal Planning Under Constraints</title>
+<link rel="icon" href="assets/mark.svg">
+<link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/board.js"></script><script defer src="assets/site.js"></script>
 </head>
-<body class="maptab-body">
-  <nav class="navbar" role="navigation" aria-label="main navigation">
-    <div class="navbar-brand">
-      <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
-        <span aria-hidden="true"></span>
-        <span aria-hidden="true"></span>
-        <span aria-hidden="true"></span>
-      </a>
-    </div>
-    <div class="navbar-menu">
-      <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
-        <a class="navbar-item" href="#">
-          <span class="icon"><i class="fas fa-home"></i></span>
-        </a>
-      </div>
-    </div>
-  </nav>
-
-  <section class="hero maptab-hero">
-    <div class="hero-body">
-      <div class="container maptab-narrow">
-        <div class="columns is-centered">
-          <div class="column has-text-centered">
-            <h1 class="title is-1 publication-title"><span class="maptab-title-line">MapTab: A Diagnostic Benchmark for Long-Horizon</span><span class="maptab-title-line">Multi-Criteria Multimodal Reasoning on Heterogeneous Topological Graphs</span></h1>
-            <div class="maptab-author-names">
-              <strong>Ziqiao Shang<sup>1,2†</sup></strong>, <strong>Ling-Yue Ge<sup>1,2†</sup></strong>, <strong>Zian Xu<sup>1,2</sup></strong>, <strong>Zi-Jian Cheng<sup>1,2</sup></strong>,<br>
-              <strong>Shi-Yu Tian<sup>1,2</sup></strong>, <strong>Zhenyu Huang<sup>1,2</sup></strong>, <strong>Wenbo Fu<sup>1,2</sup></strong>, <strong>Weiming Wu<sup>1,2</sup></strong>,<br>
-              <strong>Yang Chen<sup>1,2</sup></strong>, <strong>Xiangwen Zhang<sup>3</sup></strong>, <strong>Yulan Hu<sup>3</sup></strong>, <strong>Bin Liu<sup>4</sup></strong>, <strong><a href="http://www.lamda.nju.edu.cn/guolz/" target="_blank" rel="noopener noreferrer">Lan-Zhe Guo</a><sup>1,2*</sup></strong>            </div>
-            <span class="maptab-year">Submitted to AAAI 2027</span>
-            <div class="maptab-affiliations">
-              <span class="affil-line"><sup>1</sup>National Key Laboratory for Novel Software Technology, Nanjing University, Nanjing, China</span>
-              <span class="affil-line"><sup>2</sup>School of Intelligence Science and Technology, Nanjing University, Suzhou, China</span>
-              <span class="affil-line"><sup>3</sup>AMAP, Alibaba Group</span>
-              <span class="affil-line"><sup>4</sup>School of Computing and Artificial Intelligence, Southwest Jiaotong University, Chengdu, China</span>
-            </div>
-            <div class="maptab-author-notes">
-              <span><sup>†</sup>Equal contribution</span><span class="maptab-note-gap" aria-hidden="true"></span><span><sup>*</sup>Corresponding author</span><br>
-              <strong>Correspondence:</strong> <a class="maptab-email" href="mailto:guolz@lamda.nju.edu.cn">guolz@lamda.nju.edu.cn</a>
-            </div>
-            <div class="maptab-logo-row">
-              <div class="maptab-logo-line">
-                <figure class="image">
-                  <img src="figure/nanjing_university.jpg" alt="Nanjing University" style="height: 76px; object-fit: contain;">
-                </figure>
-                <figure class="image">
-                  <img src="figure/lamda.png" alt="LAMDA" style="height: 76px; object-fit: contain;">
-                </figure>
-              </div>
-              <div class="maptab-logo-line">
-                <figure class="image">
-                  <img src="figure/amap.png" alt="AMAP" style="height: 76px; object-fit: contain;">
-                </figure>
-                <figure class="image">
-                  <img src="figure/sjtu.jpg" alt="Southwest Jiaotong University" style="height: 76px; object-fit: contain;">
-                </figure>
-              </div>
-            </div>
-            <div class="maptab-link-row">
-              <a href="https://arxiv.org/abs/2602.18600" class="maptab-pill" target="_blank" rel="noopener noreferrer">ArXiv</a>
-              <a href="https://github.com/Ziqiao-Shang/MapTab" class="maptab-pill" target="_blank" rel="noopener noreferrer">Code</a>
-              <a href="https://huggingface.co/datasets/szq-nju/MapTab" class="maptab-pill" target="_blank" rel="noopener noreferrer">Dataset</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="hero teaser maptab-teaser">
-    <div class="container maptab-narrow">
-      <div class="hero-body">
-        <div class="maptab-reading-col">
-          <img class="maptab-teaser-img" src="./figure/fig_1.png" alt="MapTab overview">
-          <div class="content">
-            MapTab is a comprehensive benchmark designed to evaluate the map understanding and spatial reasoning capabilities of Vision-Language Models (VLMs). The benchmark focuses on two core tasks: route planning and map-based question answering, using both metro maps and travel maps.
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section maptab-abstract">
-    <div class="container maptab-narrow">
-      <h2 class="title is-3 has-text-centered">Abstract</h2>
-      <div class="content has-text-justified">
-        Systematically evaluating Multimodal Large Language Models (MLLMs) is essential for advancing Artificial General Intelligence (AGI). Yet existing benchmarks remain inadequate for rigorously measuring their reasoning capabilities under multi-criteria constraints. To address this gap, we introduce MapTab, a multimodal benchmark designed to assess holistic multi-criteria reasoning in MLLMs through route-planning tasks. MapTab requires models to perceive and ground visual information from map images while integrating route attributes, such as Time and Price, from structured tables. It covers two scenarios: Metromap, spanning metro networks in 160 cities across 52 countries, and Travelmap, featuring 168 representative tourist attractions from 19 countries. Overall, MapTab includes 328 images, 196,800 route-planning queries, and 3,936 QA queries, incorporating four key criteria: Time, Price, Comfort, and Reliability. Extensive evaluations of 21 representative MLLMs show that current models still struggle with multicriteria multimodal reasoning. Notably, when visual perception is unreliable, multimodal reasoning can even underperform unimodal approaches. MapTab therefore offers a challenging and realistic testbed for systematically evaluating and advancing MLLMs across core perception, integration, numerical comparison, and route planning capabilities.
-      </div>
-    </div>
-  </section>
-
-  <section class="section maptab-lb-section">
-    <div class="maptab-lb-shell">
-    <h2 class="title is-3">Route planning leaderboard</h2>
-    <p class="lb-caption">The following leaderboard presents the evaluation results of various Multimodal Large Language Models (MLLMs) across different data modalities in the MapTab path planning task. Performance is measured using three key metrics: Exact Match Accuracy (EMA), Partial Match Accuracy (PMA), and Difficulty-aware Score (DS). Models were tested using varying combinations of map, edge, and vertex data, as detailed below:<br/>  —Map-only: Only map data used<br/>  —Edge-only: Only edge data used<br/>  —Map+Edge: Map and edge data combined<br/>  —Map+Edge+Vertex: Map, edge, and vertex data combined<br/>  —Map+Mix: Map and merged tabular data (Mix_tab)<br/>For clarity, comparisons involving Edge_tab + Vertex_tab were omitted, as they yielded similar results to the Map-only and Edge_tab-only groups without adding new insights. The best performing results in both open-source and closed-source model groups are highlighted in <strong>bold</strong>.</p>
-    <div class="lb-wrap">
-    <table class="lb-table">
-    <thead><tr>
-    <th class="lb-th-model" rowspan="2">Model</th><th class="lb-th-type" rowspan="2">Type</th>
-    <th colspan="3" style="background:#FDEEF4">Map-only</th>
-    <th colspan="3" style="background:#E8F0E8">Edge-only</th>
-    <th colspan="3" style="background:#FFF4E5">Map+Edge</th>
-    <th colspan="3" style="background:#FDEEF4">Map+Edge+Vertex</th>
-    <th colspan="3" style="background:#E8F0E8">Map+Mix</th>
-    </tr><tr>
-    <th>EMA</th><th>PMA</th><th>DS</th>
-    <th>EMA</th><th>PMA</th><th>DS</th>
-    <th>EMA</th><th>PMA</th><th>DS</th>
-    <th>EMA</th><th>PMA</th><th>DS</th>
-    <th>EMA</th><th>PMA</th><th>DS</th>
-    </tr></thead><tbody><tr class="lb-sec"><td colspan="17"><em><strong>Scenario: MetroMap</strong></em></td></tr><tr class="lb-subh"><td colspan="17"><em><strong>Open-source Models</strong></em></td></tr><tr><td class="lb-model">Qwen3-VL-8B-Instruct</td><td class="lb-type">No-Thinking</td><td class="lb-num">2.75</td><td class="lb-num">17.58</td><td class="lb-num">103</td><td class="lb-num">25.69</td><td class="lb-num">46.44</td><td class="lb-num">1153</td><td class="lb-num">21.25</td><td class="lb-num">41.30</td><td class="lb-num">921</td><td class="lb-num">19.31</td><td class="lb-num">39.31</td><td class="lb-num">855</td><td class="lb-num">4.69</td><td class="lb-num">21.87</td><td class="lb-num">182</td></tr><tr><td class="lb-model">Qwen3-VL-8B-Thinking</td><td class="lb-type">Thinking</td><td class="lb-num">5.12</td><td class="lb-num">20.99</td><td class="lb-num">188</td><td class="lb-num">31.69</td><td class="lb-num">49.76</td><td class="lb-num">1427</td><td class="lb-num">38.00</td><td class="lb-num">57.06</td><td class="lb-num">1771</td><td class="lb-num">23.75</td><td class="lb-num">41.69</td><td class="lb-num">1080</td><td class="lb-num">6.38</td><td class="lb-num">22.93</td><td class="lb-num">270</td></tr><tr><td class="lb-model">Qwen3-VL-2B-Instruct</td><td class="lb-type">No-Thinking</td><td class="lb-num">0.94</td><td class="lb-num">15.14</td><td class="lb-num">35</td><td class="lb-num">9.88</td><td class="lb-num">27.61</td><td class="lb-num">437</td><td class="lb-num">6.63</td><td class="lb-num">23.85</td><td class="lb-num">282</td><td class="lb-num">7.00</td><td class="lb-num">26.91</td><td class="lb-num">325</td><td class="lb-num">2.00</td><td class="lb-num">17.82</td><td class="lb-num">78</td></tr><tr><td class="lb-model">Qwen2.5-VL-7B-Instruct</td><td class="lb-type">No-Thinking</td><td class="lb-num">0.94</td><td class="lb-num">15.02</td><td class="lb-num">32</td><td class="lb-num">14.00</td><td class="lb-num">31.20</td><td class="lb-num">621</td><td class="lb-num">11.69</td><td class="lb-num">28.32</td><td class="lb-num">508</td><td class="lb-num">7.94</td><td class="lb-num">20.77</td><td class="lb-num">357</td><td class="lb-num">3.38</td><td class="lb-num">18.09</td><td class="lb-num">131</td></tr><tr><td class="lb-model">Phi-3.5-Vision-Instruct-4B</td><td class="lb-type">No-Thinking</td><td class="lb-num">0.06</td><td class="lb-num">10.40</td><td class="lb-num">2</td><td class="lb-num">10.87</td><td class="lb-num">27.92</td><td class="lb-num">476</td><td class="lb-num">6.63</td><td class="lb-num">22.14</td><td class="lb-num">272</td><td class="lb-num">2.75</td><td class="lb-num">12.27</td><td class="lb-num">117</td><td class="lb-num">0.81</td><td class="lb-num">12.94</td><td class="lb-num">26</td></tr><tr><td class="lb-model">Phi-4-Multimodal-Instruct-6B</td><td class="lb-type">No-Thinking</td><td class="lb-num">0.00</td><td class="lb-num">9.75</td><td class="lb-num">0</td><td class="lb-num">2.13</td><td class="lb-num">12.52</td><td class="lb-num">84</td><td class="lb-num">2.13</td><td class="lb-num">11.78</td><td class="lb-num">91</td><td class="lb-num">1.75</td><td class="lb-num">9.51</td><td class="lb-num">70</td><td class="lb-num">0.44</td><td class="lb-num">9.02</td><td class="lb-num">14</td></tr><tr><td class="lb-model">InternVL3-8B-Instruct</td><td class="lb-type">No-Thinking</td><td class="lb-num">0.13</td><td class="lb-num">13.98</td><td class="lb-num">4</td><td class="lb-num">10.50</td><td class="lb-num">29.57</td><td class="lb-num">460</td><td class="lb-num">12.81</td><td class="lb-num">31.83</td><td class="lb-num">555</td><td class="lb-num">9.00</td><td class="lb-num">24.73</td><td class="lb-num">413</td><td class="lb-num">1.75</td><td class="lb-num">17.00</td><td class="lb-num">76</td></tr><tr><td class="lb-model">Qwen3-VL-30B-A3B-Instruct</td><td class="lb-type">No-Thinking</td><td class="lb-num">3.31</td><td class="lb-num">19.26</td><td class="lb-num">129</td><td class="lb-num">23.69</td><td class="lb-num">44.33</td><td class="lb-num">1062</td><td class="lb-num">22.56</td><td class="lb-num">43.58</td><td class="lb-num">1017</td><td class="lb-num">19.00</td><td class="lb-num">40.03</td><td class="lb-num">842</td><td class="lb-num">6.75</td><td class="lb-num">26.22</td><td class="lb-num">288</td></tr><tr><td class="lb-model">Qwen3-VL-32B-Instruct</td><td class="lb-type">No-Thinking</td><td class="lb-num">6.31</td><td class="lb-num">22.23</td><td class="lb-num">250</td><td class="lb-num">31.87</td><td class="lb-num">54.45</td><td class="lb-num">1430</td><td class="lb-num">32.12</td><td class="lb-num">54.54</td><td class="lb-num">1463</td><td class="lb-num">28.50</td><td class="lb-num">50.06</td><td class="lb-num">1303</td><td class="lb-num">6.56</td><td class="lb-num">24.43</td><td class="lb-num">262</td></tr><tr><td class="lb-model">Qwen3-VL-32B-Thinking</td><td class="lb-type">Thinking</td><td class="lb-num lb-best"><strong>13.31</strong></td><td class="lb-num lb-best"><strong>29.43</strong></td><td class="lb-num lb-best"><strong>558</strong></td><td class="lb-num">31.81</td><td class="lb-num">54.94</td><td class="lb-num">1451</td><td class="lb-num">44.12</td><td class="lb-num">62.77</td><td class="lb-num">2148</td><td class="lb-num">26.56</td><td class="lb-num">51.48</td><td class="lb-num">1211</td><td class="lb-num">9.19</td><td class="lb-num">28.89</td><td class="lb-num">381</td></tr><tr><td class="lb-model">Qwen3.5-9B</td><td class="lb-type">No-Thinking</td><td class="lb-num">5.69</td><td class="lb-num">22.44</td><td class="lb-num">231</td><td class="lb-num">25.56</td><td class="lb-num">48.95</td><td class="lb-num">1174</td><td class="lb-num">26.50</td><td class="lb-num">49.33</td><td class="lb-num">1189</td><td class="lb-num">20.25</td><td class="lb-num">44.15</td><td class="lb-num">903</td><td class="lb-num">8.75</td><td class="lb-num">28.15</td><td class="lb-num">365</td></tr><tr><td class="lb-model">Qwen3.6-35B-A3B</td><td class="lb-type">Thinking</td><td class="lb-num">11.56</td><td class="lb-num">29.16</td><td class="lb-num">476</td><td class="lb-num lb-best"><strong>64.88</strong></td><td class="lb-num lb-best"><strong>77.06</strong></td><td class="lb-num lb-best"><strong>3510</strong></td><td class="lb-num lb-best"><strong>53.87</strong></td><td class="lb-num lb-best"><strong>71.43</strong></td><td class="lb-num lb-best"><strong>2811</strong></td><td class="lb-num lb-best"><strong>43.69</strong></td><td class="lb-num lb-best"><strong>64.16</strong></td><td class="lb-num lb-best"><strong>2275</strong></td><td class="lb-num lb-best"><strong>14.75</strong></td><td class="lb-num lb-best"><strong>34.76</strong></td><td class="lb-num lb-best"><strong>643</strong></td></tr><tr class="lb-mid"><td colspan="17"></td></tr><tr class="lb-subh"><td colspan="17"><em><strong>Closed-source Models</strong></em></td></tr><tr><td class="lb-model">GPT4-o</td><td class="lb-type">No-Thinking</td><td class="lb-num">6.63</td><td class="lb-num">25.61</td><td class="lb-num">257</td><td class="lb-num">42.38</td><td class="lb-num">64.07</td><td class="lb-num">2098</td><td class="lb-num">40.69</td><td class="lb-num">62.40</td><td class="lb-num">1969</td><td class="lb-num">35.63</td><td class="lb-num">55.51</td><td class="lb-num">1702</td><td class="lb-num">11.31</td><td class="lb-num">31.11</td><td class="lb-num">469</td></tr><tr><td class="lb-model">GPT4.1</td><td class="lb-type">No-Thinking</td><td class="lb-num">7.94</td><td class="lb-num">25.52</td><td class="lb-num">306</td><td class="lb-num">48.56</td><td class="lb-num">67.07</td><td class="lb-num">2446</td><td class="lb-num">46.81</td><td class="lb-num">65.18</td><td class="lb-num">2344</td><td class="lb-num">41.81</td><td class="lb-num">62.88</td><td class="lb-num">2059</td><td class="lb-num">14.06</td><td class="lb-num">35.98</td><td class="lb-num">608</td></tr><tr><td class="lb-model">GPT-5.5-Instant</td><td class="lb-type">No-Thinking</td><td class="lb-num">43.63</td><td class="lb-num">64.27</td><td class="lb-num">2320</td><td class="lb-num lb-best"><strong>88.75</strong></td><td class="lb-num lb-best"><strong>96.24</strong></td><td class="lb-num lb-best"><strong>5441</strong></td><td class="lb-num lb-best"><strong>85.31</strong></td><td class="lb-num lb-best"><strong>93.89</strong></td><td class="lb-num lb-best"><strong>5244</strong></td><td class="lb-num lb-best"><strong>88.88</strong></td><td class="lb-num lb-best"><strong>92.15</strong></td><td class="lb-num lb-best"><strong>5467</strong></td><td class="lb-num lb-best"><strong>69.50</strong></td><td class="lb-num lb-best"><strong>79.76</strong></td><td class="lb-num lb-best"><strong>4021</strong></td></tr><tr><td class="lb-model">Doubao-Seed-1.6-w/o-Thinking</td><td class="lb-type">No-Thinking</td><td class="lb-num">8.13</td><td class="lb-num">24.60</td><td class="lb-num">315</td><td class="lb-num">46.94</td><td class="lb-num">66.98</td><td class="lb-num">2351</td><td class="lb-num">48.06</td><td class="lb-num">66.95</td><td class="lb-num">2434</td><td class="lb-num">40.56</td><td class="lb-num">62.11</td><td class="lb-num">2041</td><td class="lb-num">13.81</td><td class="lb-num">35.61</td><td class="lb-num">579</td></tr><tr><td class="lb-model">Doubao-Seed-1.6-Thinking</td><td class="lb-type">Thinking</td><td class="lb-num">12.06</td><td class="lb-num">30.49</td><td class="lb-num">512</td><td class="lb-num">74.38</td><td class="lb-num">86.23</td><td class="lb-num">4284</td><td class="lb-num">74.00</td><td class="lb-num">85.68</td><td class="lb-num">4256</td><td class="lb-num">76.06</td><td class="lb-num">83.41</td><td class="lb-num">4356</td><td class="lb-num">22.03</td><td class="lb-num">42.48</td><td class="lb-num">1029</td></tr><tr><td class="lb-model">Qwen-VL-Plus-w/oThinking</td><td class="lb-type">No-Thinking</td><td class="lb-num">4.81</td><td class="lb-num">21.83</td><td class="lb-num">186</td><td class="lb-num">36.88</td><td class="lb-num">58.69</td><td class="lb-num">1725</td><td class="lb-num">38.25</td><td class="lb-num">58.59</td><td class="lb-num">1804</td><td class="lb-num">31.62</td><td class="lb-num">52.92</td><td class="lb-num">1479</td><td class="lb-num">6.94</td><td class="lb-num">27.69</td><td class="lb-num">288</td></tr><tr><td class="lb-model">Qwen-VL-Plus-Thinking</td><td class="lb-type">Thinking</td><td class="lb-num">10.75</td><td class="lb-num">29.11</td><td class="lb-num">437</td><td class="lb-num">61.50</td><td class="lb-num">76.62</td><td class="lb-num">3276</td><td class="lb-num">62.19</td><td class="lb-num">76.42</td><td class="lb-num">3331</td><td class="lb-num">45.75</td><td class="lb-num">64.46</td><td class="lb-num">2290</td><td class="lb-num">16.38</td><td class="lb-num">37.44</td><td class="lb-num">714</td></tr><tr><td class="lb-model">Gemini-3-Flash-Preview</td><td class="lb-type">No-Thinking</td><td class="lb-num">37.06</td><td class="lb-num">57.15</td><td class="lb-num">1881</td><td class="lb-num">74.75</td><td class="lb-num">84.99</td><td class="lb-num">4457</td><td class="lb-num">73.06</td><td class="lb-num">83.37</td><td class="lb-num">4316</td><td class="lb-num">69.19</td><td class="lb-num">76.14</td><td class="lb-num">4060</td><td class="lb-num">53.87</td><td class="lb-num">65.84</td><td class="lb-num">2976</td></tr><tr><td class="lb-model">Gemini-3.5-flash</td><td class="lb-type">No-Thinking</td><td class="lb-num lb-best"><strong>44.19</strong></td><td class="lb-num lb-best"><strong>65.40</strong></td><td class="lb-num lb-best"><strong>2435</strong></td><td class="lb-num">83.87</td><td class="lb-num">93.53</td><td class="lb-num">5125</td><td class="lb-num">83.75</td><td class="lb-num">93.04</td><td class="lb-num">5099</td><td class="lb-num">82.37</td><td class="lb-num">85.34</td><td class="lb-num">4993</td><td class="lb-num">60.50</td><td class="lb-num">71.67</td><td class="lb-num">3433</td></tr><tr class="lb-heavy"><td colspan="17"></td></tr><tr class="lb-sec"><td colspan="17"><em><strong>Scenario: TravelMap</strong></em></td></tr><tr class="lb-subh"><td colspan="17"><em><strong>Open-source Models</strong></em></td></tr><tr><td class="lb-model">Qwen3-VL-8B-Instruct</td><td class="lb-type">No-Thinking</td><td class="lb-num">19.29</td><td class="lb-num">42.50</td><td class="lb-num">1040</td><td class="lb-num">44.05</td><td class="lb-num">61.66</td><td class="lb-num">2597</td><td class="lb-num">43.33</td><td class="lb-num">61.39</td><td class="lb-num">2540</td><td class="lb-num">34.52</td><td class="lb-num">55.56</td><td class="lb-num">2002</td><td class="lb-num">15.65</td><td class="lb-num">40.97</td><td class="lb-num">804</td></tr><tr><td class="lb-model">Qwen3-VL-8B-Thinking</td><td class="lb-type">Thinking</td><td class="lb-num">22.62</td><td class="lb-num">45.94</td><td class="lb-num">1203</td><td class="lb-num">74.17</td><td class="lb-num">82.41</td><td class="lb-num">4511</td><td class="lb-num">82.68</td><td class="lb-num">88.54</td><td class="lb-num">5199</td><td class="lb-num">33.15</td><td class="lb-num">55.60</td><td class="lb-num">1857</td><td class="lb-num">12.74</td><td class="lb-num">38.10</td><td class="lb-num">653</td></tr><tr><td class="lb-model">Qwen3-VL-2B-Instruct</td><td class="lb-type">No-Thinking</td><td class="lb-num">8.45</td><td class="lb-num">34.30</td><td class="lb-num">450</td><td class="lb-num">11.25</td><td class="lb-num">32.35</td><td class="lb-num">644</td><td class="lb-num">19.17</td><td class="lb-num">45.68</td><td class="lb-num">1066</td><td class="lb-num">12.14</td><td class="lb-num">40.47</td><td class="lb-num">689</td><td class="lb-num">3.15</td><td class="lb-num">30.69</td><td class="lb-num">159</td></tr><tr><td class="lb-model">Qwen2.5-VL-7B-Instruct</td><td class="lb-type">No-Thinking</td><td class="lb-num">7.68</td><td class="lb-num">30.48</td><td class="lb-num">390</td><td class="lb-num">21.07</td><td class="lb-num">38.15</td><td class="lb-num">1160</td><td class="lb-num">24.82</td><td class="lb-num">42.02</td><td class="lb-num">1337</td><td class="lb-num">15.60</td><td class="lb-num">37.47</td><td class="lb-num">818</td><td class="lb-num">4.70</td><td class="lb-num">28.84</td><td class="lb-num">228</td></tr><tr><td class="lb-model">Phi-3.5-Vision-Instruct-4B</td><td class="lb-type">No-Thinking</td><td class="lb-num">0.12</td><td class="lb-num">20.00</td><td class="lb-num">6</td><td class="lb-num">12.20</td><td class="lb-num">34.81</td><td class="lb-num">681</td><td class="lb-num">9.82</td><td class="lb-num">31.87</td><td class="lb-num">543</td><td class="lb-num">4.46</td><td class="lb-num">23.21</td><td class="lb-num">234</td><td class="lb-num">1.31</td><td class="lb-num">22.68</td><td class="lb-num">67</td></tr><tr><td class="lb-model">Phi-4-Multimodal-Instruct-6B</td><td class="lb-type">No-Thinking</td><td class="lb-num">0.42</td><td class="lb-num">19.26</td><td class="lb-num">20</td><td class="lb-num">7.20</td><td class="lb-num">17.63</td><td class="lb-num">410</td><td class="lb-num">5.30</td><td class="lb-num">15.93</td><td class="lb-num">283</td><td class="lb-num">1.73</td><td class="lb-num">9.36</td><td class="lb-num">96</td><td class="lb-num">1.43</td><td class="lb-num">18.96</td><td class="lb-num">67</td></tr><tr><td class="lb-model">InternVL3-8B-Instruct</td><td class="lb-type">No-Thinking</td><td class="lb-num">6.61</td><td class="lb-num">29.21</td><td class="lb-num">308</td><td class="lb-num">29.58</td><td class="lb-num">49.69</td><td class="lb-num">1636</td><td class="lb-num">29.40</td><td class="lb-num">50.16</td><td class="lb-num">1647</td><td class="lb-num">13.57</td><td class="lb-num">36.78</td><td class="lb-num">799</td><td class="lb-num">2.50</td><td class="lb-num">24.28</td><td class="lb-num">132</td></tr><tr><td class="lb-model">Qwen3-VL-30B-A3B-Instruct</td><td class="lb-type">No-Thinking</td><td class="lb-num">17.86</td><td class="lb-num">44.15</td><td class="lb-num">976</td><td class="lb-num">50.95</td><td class="lb-num">65.36</td><td class="lb-num">2978</td><td class="lb-num">53.75</td><td class="lb-num">67.71</td><td class="lb-num">3186</td><td class="lb-num">38.45</td><td class="lb-num">58.02</td><td class="lb-num">2318</td><td class="lb-num">9.70</td><td class="lb-num">37.93</td><td class="lb-num">517</td></tr><tr><td class="lb-model">Qwen3-VL-32B-Instruct</td><td class="lb-type">No-Thinking</td><td class="lb-num">36.90</td><td class="lb-num">57.44</td><td class="lb-num">2091</td><td class="lb-num">64.52</td><td class="lb-num">76.16</td><td class="lb-num">3944</td><td class="lb-num">68.39</td><td class="lb-num">78.99</td><td class="lb-num">4269</td><td class="lb-num">52.56</td><td class="lb-num">69.18</td><td class="lb-num">3169</td><td class="lb-num">21.67</td><td class="lb-num">47.34</td><td class="lb-num">1161</td></tr><tr><td class="lb-model">Qwen3-VL-32B-Thinking</td><td class="lb-type">Thinking</td><td class="lb-num">39.17</td><td class="lb-num">58.84</td><td class="lb-num">2262</td><td class="lb-num">69.76</td><td class="lb-num">79.60</td><td class="lb-num">4307</td><td class="lb-num">91.79</td><td class="lb-num">94.55</td><td class="lb-num">5949</td><td class="lb-num">42.32</td><td class="lb-num">62.99</td><td class="lb-num">2492</td><td class="lb-num">19.94</td><td class="lb-num">46.73</td><td class="lb-num">1082</td></tr><tr><td class="lb-model">Qwen3.5-9B</td><td class="lb-type">No-Thinking</td><td class="lb-num">25.95</td><td class="lb-num">49.39</td><td class="lb-num">1424</td><td class="lb-num">40.83</td><td class="lb-num">54.74</td><td class="lb-num">2487</td><td class="lb-num">50.06</td><td class="lb-num">66.84</td><td class="lb-num">2939</td><td class="lb-num">33.93</td><td class="lb-num">57.12</td><td class="lb-num">1923</td><td class="lb-num">16.49</td><td class="lb-num">42.32</td><td class="lb-num">892</td></tr><tr><td class="lb-model">Qwen3.6-35B-A3B</td><td class="lb-type">Thinking</td><td class="lb-num lb-best"><strong>42.74</strong></td><td class="lb-num lb-best"><strong>61.74</strong></td><td class="lb-num lb-best"><strong>2461</strong></td><td class="lb-num lb-best"><strong>95.42</strong></td><td class="lb-num lb-best"><strong>96.93</strong></td><td class="lb-num lb-best"><strong>6289</strong></td><td class="lb-num lb-best"><strong>92.26</strong></td><td class="lb-num lb-best"><strong>94.68</strong></td><td class="lb-num lb-best"><strong>6017</strong></td><td class="lb-num lb-best"><strong>62.02</strong></td><td class="lb-num lb-best"><strong>74.68</strong></td><td class="lb-num lb-best"><strong>3825</strong></td><td class="lb-num lb-best"><strong>27.08</strong></td><td class="lb-num lb-best"><strong>49.28</strong></td><td class="lb-num lb-best"><strong>1532</strong></td></tr><tr class="lb-mid"><td colspan="17"></td></tr><tr class="lb-subh"><td colspan="17"><em><strong>Closed-source Models</strong></em></td></tr><tr><td class="lb-model">GPT4-o</td><td class="lb-type">No-Thinking</td><td class="lb-num">16.85</td><td class="lb-num">40.98</td><td class="lb-num">930</td><td class="lb-num">65.06</td><td class="lb-num">75.84</td><td class="lb-num">4651</td><td class="lb-num">62.74</td><td class="lb-num">74.11</td><td class="lb-num">4467</td><td class="lb-num">46.07</td><td class="lb-num">63.07</td><td class="lb-num">3069</td><td class="lb-num">12.08</td><td class="lb-num">38.07</td><td class="lb-num">675</td></tr><tr><td class="lb-model">GPT4.1</td><td class="lb-type">No-Thinking</td><td class="lb-num">20.30</td><td class="lb-num">43.24</td><td class="lb-num">1077</td><td class="lb-num">74.82</td><td class="lb-num">82.98</td><td class="lb-num">4650</td><td class="lb-num">70.89</td><td class="lb-num">79.84</td><td class="lb-num">4364</td><td class="lb-num">54.70</td><td class="lb-num">69.59</td><td class="lb-num">3310</td><td class="lb-num">15.06</td><td class="lb-num">40.67</td><td class="lb-num">793</td></tr><tr><td class="lb-model">GPT-5.5-Instant</td><td class="lb-type">No-Thinking</td><td class="lb-num">68.15</td><td class="lb-num">78.51</td><td class="lb-num lb-best"><strong>4242</strong></td><td class="lb-num">98.51</td><td class="lb-num">99.06</td><td class="lb-num">6593</td><td class="lb-num">98.04</td><td class="lb-num">98.55</td><td class="lb-num">6546</td><td class="lb-num">83.99</td><td class="lb-num">87.04</td><td class="lb-num">5510</td><td class="lb-num">57.98</td><td class="lb-num">69.87</td><td class="lb-num">3535</td></tr><tr><td class="lb-model">Doubao-Seed-1.6-w/o-Thinking</td><td class="lb-type">No-Thinking</td><td class="lb-num">33.04</td><td class="lb-num">54.15</td><td class="lb-num">1880</td><td class="lb-num">73.51</td><td class="lb-num">82.16</td><td class="lb-num">4552</td><td class="lb-num">76.85</td><td class="lb-num">84.04</td><td class="lb-num">4819</td><td class="lb-num">56.25</td><td class="lb-num">71.46</td><td class="lb-num">3390</td><td class="lb-num">25.48</td><td class="lb-num">49.54</td><td class="lb-num">1406</td></tr><tr><td class="lb-model">Doubao-Seed-1.6-Thinking</td><td class="lb-type">Thinking</td><td class="lb-num">38.45</td><td class="lb-num">58.46</td><td class="lb-num">2295</td><td class="lb-num">98.39</td><td class="lb-num">98.87</td><td class="lb-num">6567</td><td class="lb-num">97.86</td><td class="lb-num">98.47</td><td class="lb-num">6527</td><td class="lb-num">83.15</td><td class="lb-num">89.08</td><td class="lb-num">5423</td><td class="lb-num">25.30</td><td class="lb-num">48.90</td><td class="lb-num">1437</td></tr><tr><td class="lb-model">Qwen-VL-Plus-w/o-Thinking</td><td class="lb-type">No-Thinking</td><td class="lb-num">30.60</td><td class="lb-num">52.64</td><td class="lb-num">1691</td><td class="lb-num">64.23</td><td class="lb-num">76.45</td><td class="lb-num">3921</td><td class="lb-num">69.64</td><td class="lb-num">79.78</td><td class="lb-num">4289</td><td class="lb-num">53.99</td><td class="lb-num">70.07</td><td class="lb-num">3243</td><td class="lb-num">22.92</td><td class="lb-num">47.65</td><td class="lb-num">1262</td></tr><tr><td class="lb-model">Qwen-VL-Plus-Thinking</td><td class="lb-type">Thinking</td><td class="lb-num">38.27</td><td class="lb-num">58.94</td><td class="lb-num">2194</td><td class="lb-num">64.35</td><td class="lb-num">76.53</td><td class="lb-num">3929</td><td class="lb-num">94.23</td><td class="lb-num">96.04</td><td class="lb-num">6159</td><td class="lb-num">56.19</td><td class="lb-num">70.84</td><td class="lb-num">3408</td><td class="lb-num">23.21</td><td class="lb-num">47.18</td><td class="lb-num">1289</td></tr><tr><td class="lb-model">Gemini-3-Flash-Preview</td><td class="lb-type">No-Thinking</td><td class="lb-num">60.00</td><td class="lb-num">73.20</td><td class="lb-num">3693</td><td class="lb-num">98.27</td><td class="lb-num">98.38</td><td class="lb-num">6567</td><td class="lb-num">94.40</td><td class="lb-num">94.87</td><td class="lb-num">6253</td><td class="lb-num">78.51</td><td class="lb-num">82.40</td><td class="lb-num">5194</td><td class="lb-num">43.51</td><td class="lb-num">60.11</td><td class="lb-num">2687</td></tr><tr><td class="lb-model">Gemini-3.5-flash</td><td class="lb-type">No-Thinking</td><td class="lb-num lb-best"><strong>68.21</strong></td><td class="lb-num lb-best"><strong>79.12</strong></td><td class="lb-num">4186</td><td class="lb-num lb-best"><strong>99.52</strong></td><td class="lb-num lb-best"><strong>99.69</strong></td><td class="lb-num lb-best"><strong>6674</strong></td><td class="lb-num lb-best"><strong>98.57</strong></td><td class="lb-num lb-best"><strong>98.95</strong></td><td class="lb-num lb-best"><strong>6599</strong></td><td class="lb-num lb-best"><strong>92.50</strong></td><td class="lb-num lb-best"><strong>94.28</strong></td><td class="lb-num lb-best"><strong>6177</strong></td><td class="lb-num lb-best"><strong>58.93</strong></td><td class="lb-num lb-best"><strong>71.30</strong></td><td class="lb-num lb-best"><strong>3648</strong></td></tr></tbody></table>
-    </div>
-    </div>
-    </section>
-    <section class="section maptab-lb-section">
-    <div class="maptab-lb-shell">
-    <h2 class="title is-3">QA leaderboard</h2>
-    <p class="lb-caption">This leaderboard summarizes the performance of various Multimodal Large Language Models (MLLMs) on QA tasks across the MetroMap and TravelMap scenarios. Input modalities are represented as:<br/>  —M for Map<br/>  —E for Edge_tab<br/>  —V for Vertex_tab<br/>In the MetroMap scenario, the Mix_tab paired with the Map input excludes the Line column to minimize unnecessary table details, ensuring the evaluation focuses on map-table coordination.<br/>Tasks are categorized into three distinct types:<br/>  —Global Perception-based Reasoning Tasks (GP)<br/>  —Local Perception-based Reasoning Tasks (LP)<br/>  —Spatial Relationship Judgment Tasks (SR)<br/>Bold values in the table indicate the best performance for open-source and closed-source models, respectively.</p>
-    <div class="lb-wrap">
-    <table class="lb-table lb-table-qa">
-    <thead><tr>
-    <th class="lb-th-model" rowspan="2">Model</th><th class="lb-th-type" rowspan="2">Type</th>
-    <th colspan="3" style="background:#FDEEF4">Map (M)</th>
-    <th colspan="3" style="background:#E8F0E8">Edge (E)</th>
-    <th colspan="3" style="background:#FFF4E5">Vertex (V)</th>
-    <th colspan="3" style="background:#E8E4F0">Map+Mix_tab</th>
-    </tr><tr>
-    <th>GP</th><th>LP</th><th>SR</th>
-    <th>GP</th><th>LP</th><th>SR</th>
-    <th>GP</th><th>LP</th><th>SR</th>
-    <th>GP</th><th>LP</th><th>SR</th>
-    </tr></thead><tbody><tr class="lb-sec"><td colspan="14"><strong>Scenario: MetroMap</strong></td></tr><tr class="lb-subh"><td colspan="14"><em>Open-source Models</em></td></tr><tr><td class="lb-model">Qwen3-VL-8B-Instruct</td><td class="lb-type">No-Thinking</td><td class="lb-num">55.00</td><td class="lb-num">17.50</td><td class="lb-num">73.12</td><td class="lb-num">22.50</td><td class="lb-num lb-best"><strong>100.0</strong></td><td class="lb-num">7.50</td><td class="lb-num">57.50</td><td class="lb-num">51.88</td><td class="lb-num">86.88</td><td class="lb-num">0.63</td><td class="lb-num">22.50</td><td class="lb-num">38.75</td></tr><tr><td class="lb-model">Qwen3-VL-8B-Thinking</td><td class="lb-type">Thinking</td><td class="lb-num">53.12</td><td class="lb-num">28.12</td><td class="lb-num">51.25</td><td class="lb-num">56.87</td><td class="lb-num">99.38</td><td class="lb-num">56.87</td><td class="lb-num">79.37</td><td class="lb-num">77.50</td><td class="lb-num">98.12</td><td class="lb-num">7.50</td><td class="lb-num">9.38</td><td class="lb-num">35.63</td></tr><tr><td class="lb-model">Qwen3-VL-2B-Instruct</td><td class="lb-type">No-Thinking</td><td class="lb-num">8.13</td><td class="lb-num">5.00</td><td class="lb-num">63.12</td><td class="lb-num">3.75</td><td class="lb-num">87.50</td><td class="lb-num">3.12</td><td class="lb-num">26.25</td><td class="lb-num">11.25</td><td class="lb-num">64.38</td><td class="lb-num">0.00</td><td class="lb-num">8.13</td><td class="lb-num">26.87</td></tr><tr><td class="lb-model">Qwen2.5-VL-7B-Instruct</td><td class="lb-type">No-Thinking</td><td class="lb-num">48.75</td><td class="lb-num">15.62</td><td class="lb-num">66.25</td><td class="lb-num">15.62</td><td class="lb-num">100.0</td><td class="lb-num">10.00</td><td class="lb-num">44.37</td><td class="lb-num">60.62</td><td class="lb-num">87.50</td><td class="lb-num">1.25</td><td class="lb-num">25.62</td><td class="lb-num">33.12</td></tr><tr><td class="lb-model">Phi-3.5-Vision-Instruct-4B</td><td class="lb-type">No-Thinking</td><td class="lb-num">58.13</td><td class="lb-num">18.75</td><td class="lb-num">78.12</td><td class="lb-num">22.50</td><td class="lb-num">100.0</td><td class="lb-num">21.88</td><td class="lb-num">53.75</td><td class="lb-num">66.87</td><td class="lb-num">98.12</td><td class="lb-num">0.63</td><td class="lb-num">21.25</td><td class="lb-num">40.00</td></tr><tr><td class="lb-model">Phi-4-Multimodal-Instruct-6B</td><td class="lb-type">No-Thinking</td><td class="lb-num lb-best"><strong>60.62</strong></td><td class="lb-num">40.62</td><td class="lb-num">80.00</td><td class="lb-num">41.25</td><td class="lb-num">93.13</td><td class="lb-num">42.50</td><td class="lb-num">58.75</td><td class="lb-num">92.50</td><td class="lb-num">99.38</td><td class="lb-num">5.63</td><td class="lb-num">35.63</td><td class="lb-num">49.38</td></tr><tr><td class="lb-model">InternVL3-8B-Instruct</td><td class="lb-type">No-Thinking</td><td class="lb-num">35.00</td><td class="lb-num">20.62</td><td class="lb-num">65.00</td><td class="lb-num">7.50</td><td class="lb-num">83.13</td><td class="lb-num">3.12</td><td class="lb-num">33.75</td><td class="lb-num">10.00</td><td class="lb-num">70.63</td><td class="lb-num">0.00</td><td class="lb-num">12.50</td><td class="lb-num">28.12</td></tr><tr><td class="lb-model">Qwen3-VL-30B-A3B-Instruct</td><td class="lb-type">No-Thinking</td><td class="lb-num">20.62</td><td class="lb-num">16.25</td><td class="lb-num">60.62</td><td class="lb-num">0.63</td><td class="lb-num">68.75</td><td class="lb-num">1.25</td><td class="lb-num">0.00</td><td class="lb-num">1.25</td><td class="lb-num">68.75</td><td class="lb-num">0.00</td><td class="lb-num">11.25</td><td class="lb-num">18.12</td></tr><tr><td class="lb-model">Qwen3-VL-32B-Instruct</td><td class="lb-type">No-Thinking</td><td class="lb-num">5.00</td><td class="lb-num">0.00</td><td class="lb-num">38.12</td><td class="lb-num">10.62</td><td class="lb-num">78.12</td><td class="lb-num">3.12</td><td class="lb-num">16.25</td><td class="lb-num">4.37</td><td class="lb-num">73.12</td><td class="lb-num">0.00</td><td class="lb-num">7.50</td><td class="lb-num">23.75</td></tr><tr><td class="lb-model">Qwen3-VL-32B-Thinking</td><td class="lb-type">Thinking</td><td class="lb-num">26.87</td><td class="lb-num">19.38</td><td class="lb-num">50.00</td><td class="lb-num">5.00</td><td class="lb-num">99.38</td><td class="lb-num">5.00</td><td class="lb-num">21.25</td><td class="lb-num">25.00</td><td class="lb-num">85.62</td><td class="lb-num">0.00</td><td class="lb-num">6.88</td><td class="lb-num">60.62</td></tr><tr><td class="lb-model">Qwen3.5-9B</td><td class="lb-type">No-Thinking</td><td class="lb-num">59.38</td><td class="lb-num">17.50</td><td class="lb-num">76.25</td><td class="lb-num">5.63</td><td class="lb-num">99.38</td><td class="lb-num">8.75</td><td class="lb-num">57.50</td><td class="lb-num">61.25</td><td class="lb-num">76.25</td><td class="lb-num">1.25</td><td class="lb-num">20.00</td><td class="lb-num">75.62</td></tr><tr><td class="lb-model">Qwen3.6-35B-A3B</td><td class="lb-type">Thinking</td><td class="lb-num">60.62</td><td class="lb-num lb-best"><strong>42.50</strong></td><td class="lb-num lb-best"><strong>82.50</strong></td><td class="lb-num lb-best"><strong>71.88</strong></td><td class="lb-num">98.75</td><td class="lb-num lb-best"><strong>83.13</strong></td><td class="lb-num lb-best"><strong>85.62</strong></td><td class="lb-num lb-best"><strong>98.12</strong></td><td class="lb-num lb-best"><strong>100.0</strong></td><td class="lb-num lb-best"><strong>15.00</strong></td><td class="lb-num lb-best"><strong>45.62</strong></td><td class="lb-num lb-best"><strong>95.63</strong></td></tr><tr class="lb-mid"><td colspan="14"></td></tr><tr class="lb-subh"><td colspan="14"><em>Closed-source Models</em></td></tr><tr><td class="lb-model">GPT4-o</td><td class="lb-type">No-Thinking</td><td class="lb-num">62.50</td><td class="lb-num">13.75</td><td class="lb-num">78.75</td><td class="lb-num">31.87</td><td class="lb-num lb-best"><strong>100.0</strong></td><td class="lb-num">28.12</td><td class="lb-num">55.63</td><td class="lb-num">78.12</td><td class="lb-num lb-best"><strong>100.0</strong></td><td class="lb-num">3.75</td><td class="lb-num">29.38</td><td class="lb-num">45.00</td></tr><tr><td class="lb-model">GPT4.1</td><td class="lb-type">No-Thinking</td><td class="lb-num">61.88</td><td class="lb-num">26.87</td><td class="lb-num">76.25</td><td class="lb-num">50.62</td><td class="lb-num">99.38</td><td class="lb-num">38.12</td><td class="lb-num">64.38</td><td class="lb-num">83.75</td><td class="lb-num">100.0</td><td class="lb-num">3.12</td><td class="lb-num">25.62</td><td class="lb-num">49.38</td></tr><tr><td class="lb-model">GPT-5.5-Instant</td><td class="lb-type">No-Thinking</td><td class="lb-num">58.75</td><td class="lb-num">83.13</td><td class="lb-num">91.25</td><td class="lb-num">99.38</td><td class="lb-num">100.0</td><td class="lb-num">96.25</td><td class="lb-num lb-best"><strong>100.0</strong></td><td class="lb-num lb-best"><strong>100.0</strong></td><td class="lb-num">100.0</td><td class="lb-num">68.75</td><td class="lb-num">81.87</td><td class="lb-num lb-best"><strong>96.88</strong></td></tr><tr><td class="lb-model">Doubao-Seed-1-6-251015-w/o_Thinking</td><td class="lb-type">No-Thinking</td><td class="lb-num">55.63</td><td class="lb-num">20.62</td><td class="lb-num">76.25</td><td class="lb-num">41.88</td><td class="lb-num">100.0</td><td class="lb-num">59.38</td><td class="lb-num">58.13</td><td class="lb-num">86.25</td><td class="lb-num">99.38</td><td class="lb-num">3.75</td><td class="lb-num">49.38</td><td class="lb-num">50.62</td></tr><tr><td class="lb-model">Doubao-Seed-1-6-251015-Thinking</td><td class="lb-type">Thinking</td><td class="lb-num">54.37</td><td class="lb-num">40.62</td><td class="lb-num">77.50</td><td class="lb-num">72.50</td><td class="lb-num">100.0</td><td class="lb-num">69.37</td><td class="lb-num">96.25</td><td class="lb-num">98.75</td><td class="lb-num">100.0</td><td class="lb-num">27.50</td><td class="lb-num">50.00</td><td class="lb-num">53.12</td></tr><tr><td class="lb-model">Qwen-VL-Plus-w/o_Thinking</td><td class="lb-type">No-Thinking</td><td class="lb-num">60.00</td><td class="lb-num">21.88</td><td class="lb-num">78.75</td><td class="lb-num">40.62</td><td class="lb-num">100.0</td><td class="lb-num">40.00</td><td class="lb-num">64.38</td><td class="lb-num">77.50</td><td class="lb-num">97.50</td><td class="lb-num">1.25</td><td class="lb-num">25.62</td><td class="lb-num">40.62</td></tr><tr><td class="lb-model">Qwen-VL-Plus-Thinking</td><td class="lb-type">Thinking</td><td class="lb-num">57.50</td><td class="lb-num">45.00</td><td class="lb-num">81.87</td><td class="lb-num">68.75</td><td class="lb-num">100.0</td><td class="lb-num">71.25</td><td class="lb-num">90.62</td><td class="lb-num">95.63</td><td class="lb-num">100.0</td><td class="lb-num">13.75</td><td class="lb-num">46.25</td><td class="lb-num">55.63</td></tr><tr><td class="lb-model">Gemini-3-Flash-Preview</td><td class="lb-type">No-Thinking</td><td class="lb-num">59.38</td><td class="lb-num">82.50</td><td class="lb-num lb-best"><strong>93.13</strong></td><td class="lb-num">91.25</td><td class="lb-num">98.12</td><td class="lb-num">75.62</td><td class="lb-num">88.75</td><td class="lb-num">94.37</td><td class="lb-num">100.0</td><td class="lb-num">48.13</td><td class="lb-num">80.00</td><td class="lb-num">94.37</td></tr><tr><td class="lb-model">Gemini-3.5-flash</td><td class="lb-type">No-Thinking</td><td class="lb-num lb-best"><strong>63.75</strong></td><td class="lb-num lb-best"><strong>86.25</strong></td><td class="lb-num">88.75</td><td class="lb-num lb-best"><strong>100.0</strong></td><td class="lb-num">99.38</td><td class="lb-num lb-best"><strong>98.75</strong></td><td class="lb-num">98.12</td><td class="lb-num">99.38</td><td class="lb-num">99.38</td><td class="lb-num lb-best"><strong>88.75</strong></td><td class="lb-num lb-best"><strong>82.50</strong></td><td class="lb-num">96.88</td></tr><tr class="lb-mid"><td colspan="14"></td></tr><tr class="lb-sec"><td colspan="14"><strong>Scenario: TravelMap</strong></td></tr><tr class="lb-subh"><td colspan="14"><em>Open-source Models</em></td></tr><tr><td class="lb-model">Qwen3-VL-8B-Instruct</td><td class="lb-type">No-Thinking</td><td class="lb-num">7.14</td><td class="lb-num">60.12</td><td class="lb-num">52.98</td><td class="lb-num">17.86</td><td class="lb-num">99.40</td><td class="lb-num">45.24</td><td class="lb-num">38.69</td><td class="lb-num">50.60</td><td class="lb-num">61.31</td><td class="lb-num">75.60</td><td class="lb-num">70.24</td><td class="lb-num">14.29</td></tr><tr><td class="lb-model">Qwen3-VL-8B-Thinking</td><td class="lb-type">Thinking</td><td class="lb-num">39.29</td><td class="lb-num">70.83</td><td class="lb-num">52.38</td><td class="lb-num">87.50</td><td class="lb-num lb-best"><strong>100.0</strong></td><td class="lb-num">39.88</td><td class="lb-num lb-best"><strong>100.0</strong></td><td class="lb-num lb-best"><strong>100.0</strong></td><td class="lb-num lb-best"><strong>100.0</strong></td><td class="lb-num">63.10</td><td class="lb-num">69.05</td><td class="lb-num">13.69</td></tr><tr><td class="lb-model">Qwen3-VL-2B-Instruct</td><td class="lb-type">No-Thinking</td><td class="lb-num">12.50</td><td class="lb-num">58.93</td><td class="lb-num">9.52</td><td class="lb-num">6.00</td><td class="lb-num">94.64</td><td class="lb-num">64.88</td><td class="lb-num">1.19</td><td class="lb-num">46.43</td><td class="lb-num">38.10</td><td class="lb-num">64.29</td><td class="lb-num">67.86</td><td class="lb-num">4.17</td></tr><tr><td class="lb-model">Qwen2.5-VL-7B-Instruct</td><td class="lb-type">No-Thinking</td><td class="lb-num">4.76</td><td class="lb-num">65.48</td><td class="lb-num">54.17</td><td class="lb-num">38.10</td><td class="lb-num">99.40</td><td class="lb-num">47.62</td><td class="lb-num">17.26</td><td class="lb-num">87.50</td><td class="lb-num">79.76</td><td class="lb-num">33.93</td><td class="lb-num">68.45</td><td class="lb-num">16.07</td></tr><tr><td class="lb-model">Phi-3.5-Vision-Instruct-4B</td><td class="lb-type">No-Thinking</td><td class="lb-num">13.10</td><td class="lb-num">48.21</td><td class="lb-num">59.52</td><td class="lb-num">39.88</td><td class="lb-num">99.40</td><td class="lb-num">41.07</td><td class="lb-num">50.00</td><td class="lb-num">75.60</td><td class="lb-num">77.38</td><td class="lb-num">72.02</td><td class="lb-num">74.40</td><td class="lb-num">10.71</td></tr><tr><td class="lb-model">Phi-4-Multimodal-Instruct-6B</td><td class="lb-type">No-Thinking</td><td class="lb-num lb-best"><strong>44.05</strong></td><td class="lb-num">70.24</td><td class="lb-num">58.93</td><td class="lb-num">78.57</td><td class="lb-num">98.81</td><td class="lb-num">33.93</td><td class="lb-num">96.43</td><td class="lb-num">98.21</td><td class="lb-num">100.0</td><td class="lb-num">73.21</td><td class="lb-num">69.05</td><td class="lb-num">17.86</td></tr><tr><td class="lb-model">InternVL3-8B-Instruct</td><td class="lb-type">No-Thinking</td><td class="lb-num">12.50</td><td class="lb-num">59.52</td><td class="lb-num">35.71</td><td class="lb-num">8.93</td><td class="lb-num">97.62</td><td class="lb-num">49.40</td><td class="lb-num">10.71</td><td class="lb-num">50.00</td><td class="lb-num">51.79</td><td class="lb-num">70.83</td><td class="lb-num">67.86</td><td class="lb-num">4.76</td></tr><tr><td class="lb-model">Qwen3-VL-30B-A3B-Instruct</td><td class="lb-type">No-Thinking</td><td class="lb-num">5.95</td><td class="lb-num">50.60</td><td class="lb-num">6.55</td><td class="lb-num">7.74</td><td class="lb-num">86.31</td><td class="lb-num">52.38</td><td class="lb-num">8.93</td><td class="lb-num">44.64</td><td class="lb-num">45.24</td><td class="lb-num">54.76</td><td class="lb-num">35.12</td><td class="lb-num">2.98</td></tr><tr><td class="lb-model">Qwen3-VL-32B-Instruct</td><td class="lb-type">No-Thinking</td><td class="lb-num">0.00</td><td class="lb-num">42.26</td><td class="lb-num">14.88</td><td class="lb-num">11.31</td><td class="lb-num">63.69</td><td class="lb-num">38.31</td><td class="lb-num">18.45</td><td class="lb-num">45.83</td><td class="lb-num">47.62</td><td class="lb-num">27.98</td><td class="lb-num">63.69</td><td class="lb-num">5.95</td></tr><tr><td class="lb-model">Qwen3-VL-32B-Thinking</td><td class="lb-type">Thinking</td><td class="lb-num">8.33</td><td class="lb-num">60.12</td><td class="lb-num">23.21</td><td class="lb-num">1.19</td><td class="lb-num">97.02</td><td class="lb-num">44.64</td><td class="lb-num">10.12</td><td class="lb-num">38.69</td><td class="lb-num">56.55</td><td class="lb-num">69.05</td><td class="lb-num">66.67</td><td class="lb-num">5.95</td></tr><tr><td class="lb-model">Qwen3.5-9B</td><td class="lb-type">No-Thinking</td><td class="lb-num">25.00</td><td class="lb-num">66.07</td><td class="lb-num">54.76</td><td class="lb-num">8.33</td><td class="lb-num">99.40</td><td class="lb-num">69.64</td><td class="lb-num">20.24</td><td class="lb-num">61.31</td><td class="lb-num">75.60</td><td class="lb-num lb-best"><strong>82.74</strong></td><td class="lb-num">71.43</td><td class="lb-num">21.43</td></tr><tr><td class="lb-model">Qwen3.6-35B-A3B</td><td class="lb-type">Thinking</td><td class="lb-num">23.21</td><td class="lb-num lb-best"><strong>75.00</strong></td><td class="lb-num lb-best"><strong>64.29</strong></td><td class="lb-num lb-best"><strong>97.62</strong></td><td class="lb-num">100.0</td><td class="lb-num lb-best"><strong>77.38</strong></td><td class="lb-num">100.0</td><td class="lb-num">100.0</td><td class="lb-num">100.0</td><td class="lb-num">79.76</td><td class="lb-num lb-best"><strong>76.19</strong></td><td class="lb-num lb-best"><strong>25.00</strong></td></tr><tr class="lb-mid"><td colspan="14"></td></tr><tr class="lb-subh"><td colspan="14"><em>Closed-source Models</em></td></tr><tr><td class="lb-model">GPT4-o</td><td class="lb-type">No-Thinking</td><td class="lb-num">11.31</td><td class="lb-num">63.69</td><td class="lb-num">49.40</td><td class="lb-num">47.02</td><td class="lb-num lb-best"><strong>100.0</strong></td><td class="lb-num">36.31</td><td class="lb-num">53.57</td><td class="lb-num">99.40</td><td class="lb-num">67.26</td><td class="lb-num">71.43</td><td class="lb-num">73.21</td><td class="lb-num">11.31</td></tr><tr><td class="lb-model">GPT4.1</td><td class="lb-type">No-Thinking</td><td class="lb-num">3.57</td><td class="lb-num">69.64</td><td class="lb-num">55.95</td><td class="lb-num">47.02</td><td class="lb-num">100.0</td><td class="lb-num">42.86</td><td class="lb-num">66.07</td><td class="lb-num lb-best"><strong>100.0</strong></td><td class="lb-num">69.64</td><td class="lb-num">73.21</td><td class="lb-num">77.38</td><td class="lb-num">17.86</td></tr><tr><td class="lb-model">GPT-5.5-Instant</td><td class="lb-type">No-Thinking</td><td class="lb-num">44.05</td><td class="lb-num lb-best"><strong>91.67</strong></td><td class="lb-num lb-best"><strong>82.14</strong></td><td class="lb-num lb-best"><strong>100.0</strong></td><td class="lb-num">99.40</td><td class="lb-num lb-best"><strong>98.81</strong></td><td class="lb-num lb-best"><strong>100.0</strong></td><td class="lb-num">100.0</td><td class="lb-num lb-best"><strong>100.0</strong></td><td class="lb-num">80.36</td><td class="lb-num lb-best"><strong>97.62</strong></td><td class="lb-num lb-best"><strong>32.74</strong></td></tr><tr><td class="lb-model">Doubao-Seed-1-6-251015-w/o_Thinking</td><td class="lb-type">No-Thinking</td><td class="lb-num">22.62</td><td class="lb-num">58.93</td><td class="lb-num">50.00</td><td class="lb-num">63.10</td><td class="lb-num">98.81</td><td class="lb-num">51.79</td><td class="lb-num">54.76</td><td class="lb-num">100.0</td><td class="lb-num">98.81</td><td class="lb-num">66.07</td><td class="lb-num">76.79</td><td class="lb-num">25.60</td></tr><tr><td class="lb-model">Doubao-Seed-1-6-251015-Thinking</td><td class="lb-type">Thinking</td><td class="lb-num">24.40</td><td class="lb-num">71.43</td><td class="lb-num">55.95</td><td class="lb-num">95.83</td><td class="lb-num">84.52</td><td class="lb-num">71.43</td><td class="lb-num">97.62</td><td class="lb-num">100.0</td><td class="lb-num">100.0</td><td class="lb-num">78.57</td><td class="lb-num">72.02</td><td class="lb-num">22.02</td></tr><tr><td class="lb-model">Qwen-VL-Plus-w/o_Thinking</td><td class="lb-type">No-Thinking</td><td class="lb-num">19.64</td><td class="lb-num">72.02</td><td class="lb-num">52.98</td><td class="lb-num">48.81</td><td class="lb-num">100.0</td><td class="lb-num">35.71</td><td class="lb-num">57.74</td><td class="lb-num">98.81</td><td class="lb-num">82.74</td><td class="lb-num">54.17</td><td class="lb-num">70.24</td><td class="lb-num">19.64</td></tr><tr><td class="lb-model">Qwen-VL-Plus-Thinking</td><td class="lb-type">Thinking</td><td class="lb-num">24.40</td><td class="lb-num">67.86</td><td class="lb-num">62.50</td><td class="lb-num">98.81</td><td class="lb-num">100.0</td><td class="lb-num">34.52</td><td class="lb-num">100.0</td><td class="lb-num">100.0</td><td class="lb-num">100.0</td><td class="lb-num">69.05</td><td class="lb-num">72.62</td><td class="lb-num">24.40</td></tr><tr><td class="lb-model">Gemini-3-Flash-Preview</td><td class="lb-type">No-Thinking</td><td class="lb-num">45.83</td><td class="lb-num">85.12</td><td class="lb-num">77.98</td><td class="lb-num">97.62</td><td class="lb-num">99.40</td><td class="lb-num">86.31</td><td class="lb-num">100.0</td><td class="lb-num">99.40</td><td class="lb-num">100.0</td><td class="lb-num lb-best"><strong>85.71</strong></td><td class="lb-num">81.55</td><td class="lb-num">26.19</td></tr><tr><td class="lb-model">Gemini-3.5-flash</td><td class="lb-type">No-Thinking</td><td class="lb-num lb-best"><strong>60.12</strong></td><td class="lb-num">89.88</td><td class="lb-num">76.19</td><td class="lb-num">100.0</td><td class="lb-num">99.40</td><td class="lb-num">93.45</td><td class="lb-num">99.40</td><td class="lb-num">100.0</td><td class="lb-num">100.0</td><td class="lb-num">82.74</td><td class="lb-num">95.83</td><td class="lb-num">29.76</td></tr></tbody></table>
-    </div>
-    </div>
-    </section>
-
-  <section class="section maptab-bib" id="BibTeX">
-    <div class="container maptab-wide-shell content">
-      <h2 class="title">BibTeX</h2>
-      <pre><code>@article{shang2026maptab,
-  title=MapTab: A Diagnostic Benchmark for Long-Horizon Multi-Criteria Multimodal Reasoning on Heterogeneous Topological Graphs},
-  author={Shang, Ziqiao and Ge, Ling-Yue and and Xu, Zian and Cheng, Zi-Jian and Tian, Shi-Yu and Huang, Zhenyu and Fu, Wenbo and Wu, Weiming and Chen, Yang and Zhang, Xiangwen and Hu, Yulan and Bin, Liu and Guo, Lan-Zhe},
-  journal={arXiv preprint arXiv:2602.18600},
-  year={2026}
-}</code></pre>
-    </div>
-  </section>
-
-  <script src="./maptab.js"></script>
-</body>
-</html>
+<body>
+<nav>
+<a class="brand" href="#home"><img src="assets/mark.svg" alt="" width="29" height="29">MapTab-C</a>
+<div id="links"><a href="#leaderboard" data-z="排行榜">Leaderboard</a><a href="#tasks" data-z="浏览题库">Tasks</a><a href="#suite" data-z="评测设计">Benchmark</a><a href="#team" data-z="研究团队">Team</a><a href="#citation" data-z="引用">Cite</a></div>
+<a class="engine" href="#start" data-z="数据引擎 ↗">Data engine ↗</a>
+<button id="lang" class="round" aria-label="切换语言">中</button>
+<button id="theme" class="round" aria-label="Dark mode" data-aria="深色模式"><svg viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 4a8.6 8.6 0 1 0 11 11Z"/></svg></button>
+<button id="menu" class="round" aria-controls="links" aria-expanded="false" aria-label="Menu" data-aria="导航">☰</button>
+</nav>
+<main>
+<section id="home">
+<div class="wrap front">
+<div class="lead">
+<div class="eyebrow"><i></i> NANJING UNIVERSITY <span>×</span> AMAP</div>
+<h1>MapTab<span>-C</span></h1>
+<h2 data-z="多模态长程规划诊断基准">A diagnostic benchmark for multimodal planning under constraints</h2>
+<p data-z="当最快路线超出预算时，模型能否结合地图和地点属性，提前选出合适的替代路线？">When the fastest route costs too much, can a model read the map, check the table and plan a detour in time?</p>
+<div class="buttons">
+<a class="pill primary" href="#leaderboard" data-z="查看排行榜　↓">Leaderboard　↓</a>
+<a class="pill" href="https://github.com/Ziqiao-Shang/MapTab">GitHub ↗</a>
+<a class="pill" href="https://huggingface.co/datasets/szq-nju/MapTab-C" data-z="数据集 ↗">Dataset ↗</a>
+<a class="pill" href="https://arxiv.org/abs/2602.18600">arXiv ↗</a>
+</div>
+</div>
+<div class="demo" id="demo" data-route="B">
+<div class="demoTop"><b data-z="昆明 · 路线对比">Kunming · Route explorer</b><span data-z="预算上限 400">Budget ≤ 400</span></div>
+<svg viewBox="0 0 540 238" role="img" aria-label="Three routes from Daguan Park to Guandu Old Town, shown schematically" data-aria="大观公园到官渡古镇的三条候选路线示意图">
+<defs><pattern id="dots" x="0" y="0" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".95" fill="currentColor" opacity=".12"/></pattern></defs>
+<rect width="540" height="238" fill="url(#dots)"/>
+<path class="river" d="M-12 10 Q66 57 67 122 T196 229 T323 244"/>
+<path class="parks" d="M321 0h91l-36 31h-62l-18-15Z M408 211l37-37h85v45l-23 19h-80Z"/>
+<g class="route C"><path d="M73 155L119 201H300L352 149H461"/><circle cx="202" cy="201" r="6"/><circle cx="335" cy="166" r="6"/></g>
+<g class="route A"><path d="M73 155H157L258 54"/><circle cx="168" cy="144" r="6"/></g>
+<g class="route B"><path d="M73 155V96L115 54H258"/><circle cx="73" cy="96" r="6"/><circle cx="152" cy="54" r="6"/></g>
+<g class="route shared"><path d="M258 54H366L402 90V115L436 149H461"/><circle cx="258" cy="54" r="6"/><circle cx="352" cy="54" r="6"/><circle cx="402" cy="99" r="6"/></g>
+<g class="terminal-dot"><circle cx="73" cy="155" r="10"/><circle cx="461" cy="149" r="10"/></g>
+<g class="map-label">
+<text x="13" y="82" data-z="西山">Xishan</text><text x="152" y="36" data-z="圆通山">Yuantong Hill</text><text x="258" y="36" data-z="潘家湾">Panjiawan</text><text x="352" y="36" data-z="五一路">Wuyi Rd</text>
+<text x="413" y="93" data-z="昆明站">Kunming Stn</text><text x="189" y="149" data-z="篆塘公园">Zhuantang</text><text x="202" y="223" data-z="渔户村">Yuhu</text><text x="335" y="192" data-z="双桥夜市">Shuangqiao</text>
+<text class="strong" x="12" y="184" data-z="大观公园">Daguan Park</text><text class="strong" x="411" y="136" data-z="官渡古镇">Guandu Old Town</text>
+</g>
+</svg>
+<div class="choices" role="group" aria-label="Compare routes">
+<button data-path="A" aria-pressed="false"><i>A</i><span data-z="超出预算">Over budget</span></button>
+<button data-path="B" aria-pressed="true"><i>B</i><span data-z="最快可行路线">Fastest feasible</span></button>
+<button data-path="C" aria-pressed="false"><i>C</i><span data-z="地点关闭">Closed stop</span></button>
+</div>
+<div aria-live="polite" id="outcome"></div>
+</div>
+</div>
+<div class="wrap stats">
+<a href="#tasks" data-mode=""><b>328</b><span data-z="张地铁与景区图">Real maps</span></a>
+<a href="#tasks" data-mode="C"><b>3,200</b><span data-z="道约束规划题">Constrained trips</span></a>
+<a href="#tasks" data-mode="Q"><b>5,248</b><span data-z="道诊断性问答题">Diagnostic questions</span></a>
+<a href="#leaderboard"><b>12</b><span data-z="类实验设置">Evaluation settings</span></a>
+</div>
+</section>
+<div class="wrap">
+<section id="leaderboard">
+<p class="over" data-z="01　实验结果">01　RESULTS</p><h2 data-z="排行榜">Leaderboard</h2>
+<div class="tools"><div class="switch" id="which"><button data-tab="T1" data-z="约束规划">Constrained</button><button data-tab="T3" data-z="改道">Detours</button><button data-tab="T2" data-z="问答">QA</button><button data-tab="T4" data-z="过程诊断">Rubric</button><button data-tab="A3" data-z="多目标与最短路">Skyline & shortest</button><button data-tab="A4" data-z="分辨率">Resolution</button></div>
+<div class="switch" id="domain"><button data-domain="metromap">MetroMap</button><button data-domain="travelmap">TravelMap</button></div></div>
+<div class="row"><div id="explain"></div><select id="metric" aria-label="Metric" data-aria="指标"></select></div>
+<div class="scroll" tabindex="0"><table id="board"></table></div>
+<p class="note" data-z="点击列名排序。Rubric 满分为 100，First 以步为单位，其余项为百分比。">Select a column to sort. Rubric scores are out of 100. First is measured in steps. Other values are percentages.</p>
+</section>
+<section id="tasks">
+<p class="over" data-z="02　题库">02　COLLECTION</p><h2 data-z="浏览题目">Explore the tasks</h2>
+<p data-z="8,448 道主评测题包括约束规划与诊断问答。题库还收录了 3,200 道加权选路对照题。">Browse the 8,448 core questions or explore 3,200 additional weighted route controls.</p>
+<div class="tools"><label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="text" type="search" aria-label="Filter tasks" placeholder="Map, place or question"></label>
+<select id="region" aria-label="Domain" data-aria="场景"><option value="" data-z="全部地图">All maps</option><option value="metromap">MetroMap</option><option value="travelmap">TravelMap</option></select>
+<select id="task" aria-label="Task" data-aria="任务"><option value="" data-z="全部题型">All tasks</option><option value="C" data-z="约束规划">Constrained</option><option value="S" data-z="多目标规划">Skyline</option><option value="Q" data-z="问答">QA</option></select>
+<button id="clear" class="pill" data-z="清空筛选">Reset</button></div>
+<p id="found" aria-live="polite"></p><div id="cards"></div>
+<div class="pages"><button id="prev" class="round" aria-label="Previous page" data-aria="上一页">←</button><span id="page"></span><button class="round" id="next" aria-label="Next page" data-aria="下一页">→</button></div>
+</section>
+<section id="suite">
+<p class="over" data-z="03　评测设计">03　BENCHMARK</p><h2 data-z="同一张地图，三种决策">One map, three decisions</h2>
+<div class="suite">
+<article><img src="assets/maps/11s.webp" alt="" loading="lazy"><h3 data-z="最快的路能走吗？">Which routes are feasible?</h3><p data-z="给起终点、点表和地图或边表。检查预算、舒适度和开放状态，再选择总耗时最少的路线。每个场景有 720 道可沿用原路、720 道必须改道、160 道无解。">Use the map or edge list with the vertex table. Check budget, comfort and availability before minimizing time. In each domain 720 routes can stay unchanged, 720 require a detour and 160 tasks have no feasible route.</p><a href="#tasks" data-mode="C" data-z="查看约束题 →">View constrained tasks →</a></article>
+<article><img src="assets/maps/242s.webp" alt="" loading="lazy"><h3 data-z="权重变了，该怎么选？">How do priorities change a route?</h3><p data-z="给时间、价格、舒适度和可靠性四项权重。比较候选路线的加权代价，提交代价最低的路线。">Use the four weights assigned to time, price, comfort and reliability. Compare routes and return the one with the lowest weighted cost.</p><a href="#tasks" data-mode="S" data-z="查看多目标题 →">View Skyline tasks →</a></article>
+<article><img src="assets/maps/3s.webp" alt="" loading="lazy"><h3 data-z="哪一步出了错？">Where does reasoning break down?</h3><p data-z="问答分别考查视觉感知、空间定位、表格理解、图文对齐、拓扑推理、数值推理、路径规划和全局推理。">Probe visual perception, spatial localization, table understanding, cross-modal alignment, topology, numerical reasoning, planning and global reasoning separately.</p><a href="#tasks" data-mode="Q" data-z="查看问答 →">View QA tasks →</a></article>
+</div></section>
+<section id="start"><p class="over" data-z="04　生成新题">04　DATA ENGINE</p><h2 data-z="在本地生成和核验题目">MapTab-C Studio</h2>
+<p data-z="选择场景，调整预算与改道比例，生成带参考答案的题目。引擎在本地运行，生成和核验都不调用模型。">Choose a map collection and set the share of trips that require a detour. The engine generates questions and checks each answer locally, without a model call.</p>
+<div class="tools"><a class="pill primary" href="https://github.com/Ziqiao-Shang/MapTab#quick-start" data-z="安装引擎 ↗">Set up the engine ↗</a>
+<a class="pill" href="https://github.com/Ziqiao-Shang/MapTab#inference" data-z="推理文档 ↗">Run inference ↗</a>
+<a id="studio" class="pill" href="http://127.0.0.1:7860/" data-z="打开本地引擎 ↗">Open local engine ↗</a></div>
+<div class="terminal"><i>$</i><code id="cmd">python run_ui.py --port 7860</code><button class="round" id="copy" aria-label="Copy command" data-aria="复制命令">⧉</button></div>
+<button id="port" class="pill" data-z="切换本地端口">Change local port</button>
+<a class="screenshot" href="assets/studio.png"><img alt="MapTab-C Studio with generation settings and quota preview" src="assets/studio.png" loading="lazy"></a>
+</section>
+<section id="team"><p class="over" data-z="05　研究团队">05　TEAM</p><h2 data-z="研究团队">Authors</h2>
+<div id="authors">
+<p class="byline">Ziqiao Shang<sup>1†</sup>, Lingyue Ge<sup>1†</sup>, Zian Xu<sup>1</sup>, Zi-Jian Cheng<sup>1</sup>, Shi-Yu Tian<sup>1</sup>, Yang Chen<sup>1</sup>, Zhenyu Huang<sup>1</sup>, Wenbo Fu<sup>1</sup>, Xiangwen Zhang<sup>2</sup>, Yulan Hu<sup>2</sup>, Lan-Zhe Guo<sup>1*</sup></p>
+<p>¹ Nanjing University　 ² AMAP</p><p data-z="† 共同第一作者　 * 通讯作者">† Equal contribution　 * Corresponding author</p></div></section>
+<section id="citation"><p class="over" data-z="06　引用">06　REFERENCE</p><h2 data-z="引用">Citation</h2>
+<pre id="cite">@misc{shang2026maptab,
+  title={MapTab-C: A Diagnostic Benchmark for Long-Horizon Multi-Constraint
+         Multimodal Planning on Heterogeneous Topological Graphs},
+  author={Shang, Ziqiao and Ge, Lingyue and Xu, Zian and Cheng, Zi-Jian
+          and Tian, Shi-Yu and Chen, Yang and Huang, Zhenyu and Fu, Wenbo
+          and Zhang, Xiangwen and Hu, Yulan and Guo, Lan-Zhe},
+  year={2026},
+  eprint={2602.18600},
+  archivePrefix={arXiv}
+}</pre>
+<button class="pill" id="copyRef" data-z="复制引文">Copy BibTeX</button></section>
+<footer><a class="brand" href="#home"><img src="assets/mark.svg" width="25" height="25" alt="">MapTab-C</a><a href="#home" data-z="返回顶部 ↑">Back to top ↑</a></footer>
+</div></main>
+<dialog id="detail"><button class="round" id="close" aria-label="Close" data-aria="关闭">×</button><div id="inside"></div></dialog>
+</body></html>
