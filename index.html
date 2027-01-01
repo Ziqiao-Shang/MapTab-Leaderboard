@@ -7,128 +7,161 @@
 <title>MapTab-C · Multimodal Planning Under Constraints</title>
 <link rel="icon" href="assets/mark.svg">
 <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=map-tabular">
-<script defer src="assets/board.js?v=map-tabular"></script><script defer src="assets/site.js?v=map-tabular"></script>
+<link rel="stylesheet" href="assets/site.css?v=atlas2">
+<script defer src="assets/board.js?v=atlas2"></script><script defer src="assets/land.js?v=atlas2"></script>
+<script defer src="assets/site.js?v=atlas2"></script>
+<script defer src="assets/leaderboard.js?v=atlas2"></script>
+<script defer src="assets/examples.js?v=atlas2"></script>
+<script defer src="assets/globe.js?v=atlas2"></script>
 </head>
 <body>
 <nav>
 <a class="brand" href="#home"><img src="assets/mark.svg" alt="" width="29" height="29">MapTab-C</a>
-<div id="links"><a href="#leaderboard" data-z="排行榜">Leaderboard</a><a href="#tasks" data-z="浏览题库">Tasks</a><a href="#suite" data-z="评测设计">Benchmark</a><a href="#team" data-z="研究团队">Team</a><a href="#citation" data-z="引用">Cite</a></div>
-<a class="engine" href="#start" data-z="数据引擎 ↗">Data engine ↗</a>
-<button id="lang" class="round" aria-label="切换语言">中</button>
-<button id="theme" class="round" aria-label="Dark mode" data-aria="深色模式"><svg viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 4a8.6 8.6 0 1 0 11 11Z"/></svg></button>
+<div id="links"><a href="#film" data-z="视频">Video</a><a href="#leaderboard" data-z="排行榜">Leaderboard</a><a href="#diversity" data-z="地图分布">Diversity</a><a href="#examples" data-z="示例">Examples</a><a href="#tasks" data-z="题库">Tasks</a><a href="#start" class="engine" data-z="数据引擎">Data engine</a></div>
+<a class="round external" href="https://github.com/Ziqiao-Shang/MapTab" aria-label="GitHub"><img src="assets/icons/github.svg" alt=""></a>
+<a class="round external" href="https://huggingface.co/datasets/szq-nju/MapTab-C" aria-label="Hugging Face"><img src="assets/icons/huggingface.svg" alt=""></a>
+<button id="lang" class="round" aria-label="切换语言" data-aria="Switch to English">中</button>
+<button id="theme" class="round" aria-label="Toggle dark mode" data-aria="切换深色模式"><svg viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 4a8.6 8.6 0 0 0 11 11Z"/></svg></button>
 <button id="menu" class="round" aria-controls="links" aria-expanded="false" aria-label="Menu" data-aria="导航">☰</button>
 </nav>
 <main>
 <section id="home">
+<div id="wall" aria-hidden="true"></div><div class="wash"></div>
 <div class="wrap front">
-<div class="lead">
-<div class="eyebrow"><i></i> NANJING UNIVERSITY <span>×</span> AMAP</div>
+<div class="intro-line" id="team"><i></i> NANJING UNIVERSITY <span>×</span> AMAP</div>
+<p class="question"><span data-z="地图告诉你哪里能走，点表告诉你每一步要花多少。">Maps show the routes. Tables show the costs.</span>
+<strong data-z="如果最快的路线会超支，模型知道何时该改道吗？">If the fastest route costs too much, when should the model reroute?</strong></p>
 <h1>MapTab<span>-C</span></h1>
-<h2 data-z="多模态长程规划诊断基准">A diagnostic benchmark for multimodal planning under constraints</h2>
-<p data-z="当最快路线超出预算时，模型能否结合地图和地点属性，提前选出合适的替代路线？">When the fastest route costs too much, can a model read the map, check the table and plan a detour in time?</p>
-<div class="buttons">
-<a class="pill primary" href="#leaderboard" data-z="查看排行榜　↓">Leaderboard　↓</a>
-<a class="pill" href="https://github.com/Ziqiao-Shang/MapTab">GitHub ↗</a>
-<a class="pill" href="https://huggingface.co/datasets/szq-nju/MapTab-C" data-z="数据集 ↗">Dataset ↗</a>
-<a class="pill" href="https://arxiv.org/abs/2602.18600v6">arXiv v6 ↗</a>
+<p class="subtitle" data-z="多模态多约束长程规划诊断基准">A diagnostic benchmark for long-horizon multimodal planning under constraints</p>
+<div class="terminal"><i>$</i><code id="cmd">python run_ui.py --port 7860</code><button class="round" id="copy" aria-label="Copy command" data-aria="复制命令"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="3"/><path d="M5 16H4V4h12v1"/></svg></button></div>
+<div class="buttons"><a class="pill primary" href="#leaderboard" data-z="查看排行榜　→">See the leaderboard　→</a>
+<a class="pill" href="#examples" data-z="体验三类题目">Try the examples</a>
+<a class="pill" href="#film"><svg viewBox="0 0 24 24"><path d="M6 4L20 12L6 20Z"/></svg><span data-z="演示视频">Watch demo</span></a>
+<a class="pill" href="https://arxiv.org/abs/2602.18600v6">arXiv v6 ↗</a></div>
+<form id="quick" class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="q" type="search" aria-label="Search tasks" data-aria="搜索题库" placeholder="Search 11,648 tasks"><button aria-label="Search" data-aria="搜索">→</button></form>
+<div class="news"><b data-z="最新动态">What's new</b><div>
+<a href="https://github.com/Ziqiao-Shang/MapTab"><time>2026-12-31</time><span data-z="MapTab-C 数据引擎、推理与评分代码">MapTab-C engine, inference and scoring tools</span> ↗</a>
+<a href="https://arxiv.org/abs/2602.18600v5"><time>2026-07-29</time><span data-z="原版 MapTab 论文（v5）">Original MapTab paper (v5)</span> ↗</a>
+</div></div>
+<div class="frontFoot"><a class="round" href="#stats" aria-label="Scroll down" data-aria="继续浏览">↓</a><button class="round" id="motion"></button></div>
+</div></section>
+<div class="wrap">
+<div class="stats" id="stats">
+<a href="#diversity"><b>328</b><span data-z="张真实地图">real maps</span></a>
+<a href="#tasks" data-mode="C"><b>3,200</b><span data-z="道约束规划题">constrained trips</span></a>
+<a href="#tasks" data-mode="Q"><b>5,248</b><span data-z="道诊断问答题">diagnostic questions</span></a>
+<a href="#leaderboard"><b>12</b><span data-z="类实验设置">model settings</span></a>
 </div>
-</div>
-<div class="demo" id="demo" data-route="B">
-<div class="demoTop"><b data-z="昆明 · 路线对比">Kunming · Route explorer</b><span data-z="预算上限 400">Budget ≤ 400</span></div>
-<svg viewBox="0 0 540 238" role="img" aria-label="Three routes from Daguan Park to Guandu Old Town, shown schematically" data-aria="大观公园到官渡古镇的三条候选路线示意图">
-<defs><pattern id="dots" x="0" y="0" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".95" fill="currentColor" opacity=".12"/></pattern></defs>
-<rect width="540" height="238" fill="url(#dots)"/>
-<path class="river" d="M-12 10 Q66 57 67 122 T196 229 T323 244"/>
-<path class="parks" d="M321 0h91l-36 31h-62l-18-15Z M408 211l37-37h85v45l-23 19h-80Z"/>
-<g class="route C"><path d="M73 155L119 201H300L352 149H461"/><circle cx="202" cy="201" r="6"/><circle cx="335" cy="166" r="6"/></g>
-<g class="route A"><path d="M73 155H157L258 54"/><circle cx="168" cy="144" r="6"/></g>
-<g class="route B"><path d="M73 155V96L115 54H258"/><circle cx="73" cy="96" r="6"/><circle cx="152" cy="54" r="6"/></g>
-<g class="route shared"><path d="M258 54H366L402 90V115L436 149H461"/><circle cx="258" cy="54" r="6"/><circle cx="352" cy="54" r="6"/><circle cx="402" cy="99" r="6"/></g>
-<g class="terminal-dot"><circle cx="73" cy="155" r="10"/><circle cx="461" cy="149" r="10"/></g>
-<g class="map-label">
-<text x="13" y="82" data-z="西山">Xishan</text><text x="152" y="36" data-z="圆通山">Yuantong Hill</text><text x="258" y="36" data-z="潘家湾">Panjiawan</text><text x="352" y="36" data-z="五一路">Wuyi Rd</text>
-<text x="413" y="93" data-z="昆明站">Kunming Stn</text><text x="189" y="149" data-z="篆塘公园">Zhuantang</text><text x="202" y="223" data-z="渔户村">Yuhu</text><text x="335" y="192" data-z="双桥夜市">Shuangqiao</text>
-<text class="strong" x="12" y="184" data-z="大观公园">Daguan Park</text><text class="strong" x="411" y="136" data-z="官渡古镇">Guandu Old Town</text>
-</g>
-</svg>
-<div class="choices" role="group" aria-label="Compare routes">
-<button data-path="A" aria-pressed="false"><i>A</i><span data-z="超出预算">Over budget</span></button>
-<button data-path="B" aria-pressed="true"><i>B</i><span data-z="最快可行路线">Fastest feasible</span></button>
-<button data-path="C" aria-pressed="false"><i>C</i><span data-z="地点关闭">Closed stop</span></button>
-</div>
-<div aria-live="polite" id="outcome"></div>
-</div>
-</div>
-<div class="wrap stats">
-<a href="#tasks" data-mode=""><b>328</b><span data-z="张地铁与景区图">Real maps</span></a>
-<a href="#tasks" data-mode="C"><b>3,200</b><span data-z="道约束规划题">Constrained trips</span></a>
-<a href="#tasks" data-mode="Q"><b>5,248</b><span data-z="道诊断性问答题">Diagnostic questions</span></a>
-<a href="#leaderboard"><b>12</b><span data-z="类实验设置">Evaluation settings</span></a>
+<section id="film" aria-label="Benchmark video" data-aria="基准介绍视频">
+<video id="movie" width="1920" height="1080" controls playsinline preload="none" poster="assets/film/poster.jpg" aria-label="MapTab in 72 seconds" data-aria="72 秒了解 MapTab">
+<source src="assets/film/MapTab.mp4" type="video/mp4">
+<track kind="captions" srclang="en" label="English" src="assets/film/en.vtt" default>
+<track kind="captions" srclang="zh" label="简体中文" src="assets/film/zh.vtt">
+</video>
+<div id="chapters">
+<button data-sec="0"><time>00:00</time> <span data-z="任务介绍">The tasks</span></button>
+<button data-sec="22"><time>00:22</time> <span data-z="地铁换乘">Transfers</span></button>
+<button data-sec="29"><time>00:29</time> <span data-z="昆明改道">A detour</span></button>
+<button data-sec="48"><time>00:48</time> <span data-z="逐步核验">Verification</span></button>
+<button data-sec="57"><time>00:57</time> <span data-z="评测结果">Results</span></button>
 </div>
 </section>
-<div class="wrap">
 <section id="leaderboard">
-<p class="over" data-z="01　实验结果">01　RESULTS</p><h2 data-z="排行榜">Leaderboard</h2>
+<h2 data-z="排行榜">Leaderboard</h2>
+<div class="panel">
 <div class="tools"><div class="switch" id="which" role="group" aria-label="Task" data-aria="任务">
 <button data-tab="constrained" data-z="约束规划">Constrained</button>
 <button data-tab="skyline" data-z="加权规划">Skyline</button>
 <button data-tab="qa" data-z="诊断问答">QA</button></div>
 <div class="switch" id="domain" role="group" aria-label="Scene" data-aria="场景"><button data-domain="metromap">MetroMap</button><button data-domain="travelmap">TravelMap</button></div></div>
-<div class="row"><div id="explain"></div></div>
+<p id="explain"></p>
+<p class="swipe" data-z="左右滑动查看各项得分 →">Swipe to see the full breakdown →</p>
 <div class="scroll" tabindex="0"><table id="board" aria-describedby="explain"></table></div>
-<p class="note" data-z="点击列名排序。每列最高分以粗体标出。">Select a column to sort. The highest score in each column is in bold.</p>
+<p class="note" id="legend"></p>
+</div>
+</section>
+<section id="diversity">
+<h2 data-z="地图分布">Task diversity</h2>
+<div class="panel geography">
+<div class="planet">
+<canvas id="globe" tabindex="0" role="img" aria-label="Drag to rotate the globe or use the arrow keys. Select a country for its map counts." data-aria="拖动地球或按方向键旋转。选择国家可查看地图数量。"></canvas>
+<div id="pin" aria-live="polite"></div>
+<button id="spin" class="round"></button>
+</div>
+<div class="counts">
+<div id="geoIntro"></div>
+<div id="locations"></div>
+<p class="note" data-z="按两类地图总数排序。点击国家定位，点击数量筛选题目。">Ranked by total maps. Select a country to locate it, or a count to browse its tasks.</p>
+</div>
+</div>
+</section>
+
+<section id="examples">
+<h2 data-z="一张地图，三类问题">One map, three tasks</h2>
+<div class="panel lab">
+<div class="labTop"><div><span class="station"></span><b data-z="昆明">Kunming</b><span class="place">TravelMap　/　0015</span></div>
+<div class="switch" id="labTabs" role="group" aria-label="Examples" data-aria="示例">
+<button data-kind="C" data-z="约束规划">Constrained</button>
+<button data-kind="S" data-z="加权规划">Skyline</button>
+<button data-kind="Q" data-z="诊断问答">QA</button></div></div>
+<div class="labGrid">
+<div class="diagram">
+<svg id="network" viewBox="0 0 660 374" role="img" aria-label="Three routes between Daguan Park and Guandu Old Town" data-aria="大观公园与官渡古镇之间的三条候选路线">
+<defs>
+<pattern id="grid" x="0" y="0" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="currentColor" opacity=".11"/></pattern>
+<pattern id="lake" width="18" height="7" patternUnits="userSpaceOnUse"><path d="M-5 4Q0 1 5 4T15 4T25 4" fill="none" stroke="#739eae" opacity=".28" stroke-width="1"/></pattern>
+</defs>
+<rect width="660" height="374" fill="url(#grid)"/>
+<path class="water" d="M0 238 Q52 253 64 293T143 374H0Z M380 374 Q432 339 487 343T660 284V374Z"/>
+<path class="park" d="M26 0V36L47 57H134L163 28V0Z M557 0L590 35H660V0Z M471 253l-18 17v38h68l26-25v-30Z"/>
+<g class="spur"><path d="M208 92V37H292"/><circle cx="292" cy="37" r="6"/></g>
+<g class="route shared"><path d="M342 92H459L535 168L579 212"/><circle cx="342" cy="92" r="7"/><circle cx="459" cy="92" r="7"/><circle cx="535" cy="168" r="7"/></g>
+<g class="route A"><path d="M72 212H222L342 92"/><circle cx="222" cy="212" r="7"/></g>
+<g class="route B"><path d="M72 212V150L130 92H342"/><circle cx="130" cy="92" r="7"/><circle cx="208" cy="92" r="7"/></g>
+<g class="route C"><path d="M72 212L163 303H378L469 212H579"/><circle cx="163" cy="303" r="7"/><circle cx="378" cy="303" r="7"/></g>
+<g class="qaPath"><path d="M130 92H342 M208 92V37H292"/><circle cx="130" cy="92" r="7"/><circle cx="342" cy="92" r="7"/><circle cx="292" cy="37" r="7"/><circle cx="208" cy="92" r="11"/></g>
+<g class="ends"><circle cx="342" cy="92" r="7" style="fill:var(--bg);stroke:var(--d)"/><circle cx="72" cy="212" r="11"/><circle cx="579" cy="212" r="11"/></g>
+<g class="mapText">
+<text x="95" y="69" data-z="西山">Xishan</text><text x="212" y="128" data-z="圆通山">Yuantong Hill</text><text x="384" y="43" data-z="南强集市">Nanqiang Market</text><text x="342" y="74" data-z="潘家湾">Panjiawan</text>
+<text x="464" y="74" data-z="五一路">Wuyi Rd</text><text x="591" y="155" data-z="昆明站">Kunming Stn</text>
+<text x="227" y="245" data-z="篆塘公园">Zhuantang</text><text x="163" y="334" data-z="渔户村">Yuhu</text><text x="378" y="334" data-z="双桥夜市">Shuangqiao</text>
+<text class="terminus" x="85" y="192" data-z="大观公园">Daguan Park</text>
+<text class="terminus" x="556" y="242" data-z="官渡古镇">Guandu Old Town</text>
+</g>
+<g class="badge A" transform="translate(292 142)"><circle r="14"/><text y="6">A</text></g>
+<g class="badge B" transform="translate(105 117)"><circle r="14"/><text y="6">B</text></g>
+<g class="badge C" transform="translate(272 303)"><circle r="14"/><text y="6">C</text></g>
+</svg>
+<div id="diagramFoot"><span id="mapHint"></span><a href="assets/maps/263.webp" target="_blank" rel="noopener" data-z="查看全图 ↗">Full map ↗</a></div>
+</div>
+<div class="exercise"><h3 id="prompt"></h3><p id="clue"></p><div id="limits" role="group" aria-label="Try a different value" data-aria="切换数值"></div><div id="options" role="group" aria-label="Compare routes" data-aria="比较路线"></div><div id="outcome" aria-live="polite"></div></div>
+</div></div>
 </section>
 <section id="tasks">
-<p class="over" data-z="02　题库">02　COLLECTION</p><h2 data-z="浏览题目">Explore the tasks</h2>
+<h2 data-z="浏览题目">Explore the tasks</h2>
 <p data-z="8,448 道主评测题包括约束规划与诊断问答。题库还收录了 3,200 道加权选路对照题。">Browse the 8,448 core questions or explore 3,200 additional weighted route controls.</p>
 <div class="tools"><label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="text" type="search" aria-label="Filter tasks" placeholder="Map, place or question"></label>
 <select id="region" aria-label="Domain" data-aria="场景"><option value="" data-z="全部地图">All maps</option><option value="metromap">MetroMap</option><option value="travelmap">TravelMap</option></select>
-<select id="task" aria-label="Task" data-aria="任务"><option value="" data-z="全部题型">All tasks</option><option value="C" data-z="约束规划">Constrained</option><option value="S" data-z="多目标规划">Skyline</option><option value="Q" data-z="问答">QA</option></select>
+<select id="task" aria-label="Task" data-aria="任务"><option value="" data-z="全部题型">All tasks</option><option value="C" data-z="约束规划">Constrained</option><option value="S" data-z="加权规划">Skyline</option><option value="Q" data-z="问答">QA</option></select>
 <button id="clear" class="pill" data-z="清空筛选">Reset</button></div>
 <p id="found" aria-live="polite"></p><div id="cards"></div>
 <div class="pages"><button id="prev" class="round" aria-label="Previous page" data-aria="上一页">←</button><span id="page"></span><button class="round" id="next" aria-label="Next page" data-aria="下一页">→</button></div>
 </section>
-<section id="suite">
-<p class="over" data-z="03　评测设计">03　BENCHMARK</p><h2 data-z="同一张地图，三种决策">One map, three decisions</h2>
-<div class="suite">
-<article><img src="assets/maps/11s.webp" alt="" loading="lazy"><h3 data-z="最快的路能走吗？">Which routes are feasible?</h3><p data-z="给起终点、点表和地图或边表。检查预算、舒适度和开放状态，再选择总耗时最少的路线。每个场景有 720 道可沿用原路、720 道必须改道、160 道无解。">Use the map or edge list with the vertex table. Check budget, comfort and availability before minimizing time. In each domain 720 routes can stay unchanged, 720 require a detour and 160 tasks have no feasible route.</p><a href="#tasks" data-mode="C" data-z="查看约束题 →">View constrained tasks →</a></article>
-<article><img src="assets/maps/242s.webp" alt="" loading="lazy"><h3 data-z="权重变了，该怎么选？">How do priorities change a route?</h3><p data-z="给时间、价格、舒适度和可靠性四项权重。比较候选路线的加权代价，提交代价最低的路线。">Use the four weights assigned to time, price, comfort and reliability. Compare routes and return the one with the lowest weighted cost.</p><a href="#tasks" data-mode="S" data-z="查看多目标题 →">View Skyline tasks →</a></article>
-<article><img src="assets/maps/3s.webp" alt="" loading="lazy"><h3 data-z="哪一步出了错？">Where does reasoning break down?</h3><p data-z="问答分别考查视觉感知、空间定位、表格理解、图文对齐、拓扑推理、数值推理、路径规划和全局推理。">Probe visual perception, spatial localization, table understanding, cross-modal alignment, topology, numerical reasoning, planning and global reasoning separately.</p><a href="#tasks" data-mode="Q" data-z="查看问答 →">View QA tasks →</a></article>
-</div></section>
-<section id="start"><p class="over" data-z="04　生成新题">04　DATA ENGINE</p><h2 data-z="在本地生成和核验题目">MapTab-C Studio</h2>
+<section id="start"><h2 data-z="在本地生成和核验题目">MapTab-C Studio</h2>
 <p data-z="选择场景，调整预算与改道比例，生成带参考答案的题目。引擎在本地运行，生成和核验都不调用模型。">Choose a map collection and set the share of trips that require a detour. The engine generates questions and checks each answer locally, without a model call.</p>
 <div class="tools"><a class="pill primary" href="https://github.com/Ziqiao-Shang/MapTab#quick-start" data-z="安装引擎 ↗">Set up the engine ↗</a>
 <a class="pill" href="https://github.com/Ziqiao-Shang/MapTab#inference" data-z="推理文档 ↗">Run inference ↗</a>
 <a id="studio" class="pill" href="http://127.0.0.1:7860/" data-z="打开本地引擎 ↗">Open local engine ↗</a></div>
-<div class="terminal"><i>$</i><code id="cmd">python run_ui.py --port 7860</code><button class="round" id="copy" aria-label="Copy command" data-aria="复制命令">⧉</button></div>
-<button id="port" class="pill" data-z="切换本地端口">Change local port</button>
+<div class="command"><code id="cmd2"></code><button id="port" class="pill" data-z="切换本地端口">Change local port</button></div>
 <a class="screenshot" href="assets/studio.png"><img alt="MapTab-C Studio with generation settings and quota preview" src="assets/studio.png" loading="lazy"></a>
 </section>
-<section id="team"><p class="over" data-z="05　研究团队">05　TEAM</p><h2 data-z="研究团队">Authors</h2>
-<div id="authors">
-<p class="byline">Ziqiao Shang<sup>1†</sup>, Lingyue Ge<sup>1†</sup>, Zian Xu<sup>1</sup>, Zi-Jian Cheng<sup>1</sup>, Shi-Yu Tian<sup>1</sup>, Yang Chen<sup>1</sup>, Zhenyu Huang<sup>1</sup>, Wenbo Fu<sup>1</sup>, Xiangwen Zhang<sup>2</sup>, Yulan Hu<sup>2</sup>, Lan-Zhe Guo<sup>1*</sup></p>
-<p>¹ Nanjing University　 ² AMAP</p><p data-z="† 共同第一作者　 * 通讯作者">† Equal contribution　 * Corresponding author</p></div></section>
-<section id="citation"><p class="over" data-z="06　引用">06　REFERENCE</p><h2 data-z="引用">Citation</h2>
-<div class="tools">
-<a class="pill" href="https://arxiv.org/abs/2602.18600v6" data-z="新版 MapTab-C（v6）↗">MapTab-C (v6) ↗</a>
-<a class="pill" href="https://arxiv.org/abs/2602.18600v5" data-z="原版 MapTab（v5）↗">Original MapTab (v5) ↗</a>
-</div>
-<pre id="cite">@misc{shang2026maptab,
-  title={MapTab-C: A Diagnostic Benchmark for Long-Horizon Multi-Constraint
-         Multimodal Planning on Heterogeneous Topological Graphs},
-  author={Shang, Ziqiao and Ge, Lingyue and Xu, Zian and Cheng, Zi-Jian
-          and Tian, Shi-Yu and Chen, Yang and Huang, Zhenyu and Fu, Wenbo
-          and Zhang, Xiangwen and Hu, Yulan and Guo, Lan-Zhe},
-  year={2026},
-  eprint={2602.18600v6},
-  url={https://arxiv.org/abs/2602.18600v6},
-  archivePrefix={arXiv}
-}</pre>
-<button class="pill" id="copyRef" data-z="复制引文">Copy BibTeX</button></section>
-<footer><a class="brand" href="#home"><img src="assets/mark.svg" width="25" height="25" alt="">MapTab-C</a>
+
+<footer><a class="brand" href="#home"><img src="assets/mark.svg" width="25" height="25" alt="">MapTab-C</a><div>
+<a href="https://github.com/Ziqiao-Shang/MapTab">GitHub ↗</a>
+<a href="https://huggingface.co/datasets/szq-nju/MapTab-C">Hugging Face ↗</a>
+<a href="https://arxiv.org/abs/2602.18600v5">MapTab v5 ↗</a><a href="https://arxiv.org/abs/2602.18600v6">MapTab-C v6 ↗</a>
 <a href="https://github.com/Ziqiao-Shang/MapTab-Leaderboard" data-z="网站源码 ↗">Website source ↗</a>
-<a href="#home" data-z="返回顶部 ↑">Back to top ↑</a></footer>
+<a href="#home" data-z="返回顶部 ↑">Back to top ↑</a></div></footer>
 </div></main>
 <dialog id="detail"><button class="round" id="close" aria-label="Close" data-aria="关闭">×</button><div id="inside"></div></dialog>
 </body></html>

@@ -2,352 +2,464 @@ window.board = {
   "metromap": {
     "constrained": {
       "qwen-vl": {
-        "accuracy": 0.5
+        "correct": 8,
+        "accuracy": 0.5,
+        "original": 0,
+        "detour": 0,
+        "infeasible": 8
       },
       "qwen9": {
-        "accuracy": 3.94
+        "correct": 63,
+        "accuracy": 3.9375,
+        "original": 0,
+        "detour": 0,
+        "infeasible": 63
       },
       "qwen27": {
-        "accuracy": 9.12
+        "correct": 146,
+        "accuracy": 9.125,
+        "original": 0,
+        "detour": 0,
+        "infeasible": 146
       },
       "qwen27-think": {
-        "accuracy": 7.12
+        "correct": 114,
+        "accuracy": 7.124999999999999,
+        "original": 0,
+        "detour": 0,
+        "infeasible": 114
       },
       "qwen-flash": {
-        "accuracy": 9.81
+        "correct": 157,
+        "accuracy": 9.8125,
+        "original": 52,
+        "detour": 3,
+        "infeasible": 102
       },
       "deepseek": {
-        "accuracy": 45.94
+        "correct": 735,
+        "accuracy": 45.9375,
+        "original": 375,
+        "detour": 232,
+        "infeasible": 128
       },
       "kimi": {
-        "accuracy": 47.88
+        "correct": 766,
+        "accuracy": 47.875,
+        "original": 371,
+        "detour": 255,
+        "infeasible": 140
       },
       "minimax": {
-        "accuracy": 4.94
+        "correct": 79,
+        "accuracy": 4.9375,
+        "original": 5,
+        "detour": 3,
+        "infeasible": 71
       },
       "gemini": {
-        "accuracy": 80.25
+        "correct": 1284,
+        "accuracy": 80.25,
+        "original": 600,
+        "detour": 530,
+        "infeasible": 154
       },
       "gpt": {
-        "accuracy": 63.44
+        "correct": 1015,
+        "accuracy": 63.4375,
+        "original": 515,
+        "detour": 357,
+        "infeasible": 143
       },
       "codex": {
-        "accuracy": 90.0
+        "correct": 1440,
+        "accuracy": 90.0,
+        "original": 649,
+        "detour": 634,
+        "infeasible": 157
       },
       "claude-code": {
-        "accuracy": 23.44
+        "correct": 375,
+        "accuracy": 23.4375,
+        "original": 200,
+        "detour": 42,
+        "infeasible": 133
       }
     },
     "skyline": {
       "qwen9": {
-        "accuracy": 0.5
+        "correct": 8,
+        "accuracy": 0.5,
+        "partial": 6.508898920382259
       },
       "qwen27-think": {
-        "accuracy": 4.0625
+        "correct": 65,
+        "accuracy": 4.0625,
+        "partial": 13.799303407708083
       },
       "gemini": {
-        "accuracy": 81.75
+        "correct": 1308,
+        "accuracy": 81.75,
+        "partial": 87.61798023142325
       },
       "codex": {
-        "accuracy": 86.125
+        "correct": 1378,
+        "accuracy": 86.125,
+        "partial": 89.66368779811343
       }
     },
     "qa": {
       "qwen-vl": {
-        "VP": 24.06,
-        "TU": 17.5,
-        "CA": 31.25,
-        "GT": 9.06,
-        "SL": 32.5,
-        "NR": 1.56,
-        "PP": 25.0,
-        "GR": 3.75
+        "VP": 77,
+        "TU": 56,
+        "CA": 100,
+        "GT": 29,
+        "SL": 104,
+        "NR": 5,
+        "PP": 80,
+        "GR": 12
       },
       "qwen9": {
-        "VP": 25.31,
-        "TU": 23.12,
-        "CA": 39.69,
-        "GT": 9.38,
-        "SL": 46.56,
-        "NR": 0.62,
-        "PP": 18.12,
-        "GR": 4.69
+        "VP": 81,
+        "TU": 74,
+        "CA": 127,
+        "GT": 30,
+        "SL": 149,
+        "NR": 2,
+        "PP": 58,
+        "GR": 15
       },
       "qwen27": {
-        "VP": 24.38,
-        "TU": 92.81,
-        "CA": 52.19,
-        "GT": 86.25,
-        "SL": 43.12,
-        "NR": 81.88,
-        "PP": 75.31,
-        "GR": 10.31
+        "VP": 78,
+        "TU": 297,
+        "CA": 167,
+        "GT": 276,
+        "SL": 138,
+        "NR": 262,
+        "PP": 241,
+        "GR": 33
       },
       "qwen27-think": {
-        "VP": 56.25,
-        "TU": 100.0,
-        "CA": 76.88,
-        "GT": 97.19,
-        "SL": 71.25,
-        "NR": 96.25,
-        "PP": 96.88,
-        "GR": 30.31
+        "VP": 180,
+        "TU": 320,
+        "CA": 246,
+        "GT": 311,
+        "SL": 228,
+        "NR": 308,
+        "PP": 310,
+        "GR": 97
       },
       "qwen-flash": {
-        "VP": 65.62,
-        "TU": 99.06,
-        "CA": 80.62,
-        "GT": 97.5,
-        "SL": 83.75,
-        "NR": 98.75,
-        "PP": 97.81,
-        "GR": 40.0
+        "VP": 210,
+        "TU": 317,
+        "CA": 258,
+        "GT": 312,
+        "SL": 268,
+        "NR": 316,
+        "PP": 313,
+        "GR": 128
       },
       "deepseek": {
-        "VP": 87.5,
-        "TU": 99.69,
-        "CA": 95.94,
-        "GT": 98.44,
-        "SL": 90.62,
-        "NR": 99.38,
-        "PP": 99.38,
-        "GR": 70.0
+        "VP": 280,
+        "TU": 319,
+        "CA": 307,
+        "GT": 315,
+        "SL": 290,
+        "NR": 318,
+        "PP": 318,
+        "GR": 224
       },
       "kimi": {
-        "VP": 85.94,
-        "TU": 99.38,
-        "CA": 91.25,
-        "GT": 96.25,
-        "SL": 90.94,
-        "NR": 92.5,
-        "PP": 95.31,
-        "GR": 74.38
+        "VP": 275,
+        "TU": 318,
+        "CA": 292,
+        "GT": 308,
+        "SL": 291,
+        "NR": 296,
+        "PP": 305,
+        "GR": 238
       },
       "minimax": {
-        "VP": 51.56,
-        "TU": 82.19,
-        "CA": 69.69,
-        "GT": 81.25,
-        "SL": 68.75,
-        "NR": 70.62,
-        "PP": 87.19,
-        "GR": 29.06
+        "VP": 165,
+        "TU": 263,
+        "CA": 223,
+        "GT": 260,
+        "SL": 220,
+        "NR": 226,
+        "PP": 279,
+        "GR": 93
       },
       "gemini": {
-        "VP": 95.62,
-        "TU": 100.0,
-        "CA": 98.75,
-        "GT": 99.69,
-        "SL": 95.94,
-        "NR": 99.38,
-        "PP": 98.12,
-        "GR": 84.38
+        "VP": 306,
+        "TU": 320,
+        "CA": 316,
+        "GT": 319,
+        "SL": 307,
+        "NR": 318,
+        "PP": 314,
+        "GR": 270
       },
       "gpt": {
-        "VP": 92.19,
-        "TU": 100.0,
-        "CA": 97.81,
-        "GT": 100.0,
-        "SL": 96.56,
-        "NR": 100.0,
-        "PP": 99.69,
-        "GR": 80.0
+        "VP": 295,
+        "TU": 320,
+        "CA": 313,
+        "GT": 320,
+        "SL": 309,
+        "NR": 320,
+        "PP": 319,
+        "GR": 256
       },
       "codex": {
-        "VP": 95.94,
-        "TU": 100.0,
-        "CA": 99.69,
-        "GT": 100.0,
-        "SL": 95.0,
-        "NR": 100.0,
-        "PP": 99.06,
-        "GR": 83.44
+        "VP": 307,
+        "TU": 320,
+        "CA": 319,
+        "GT": 320,
+        "SL": 304,
+        "NR": 320,
+        "PP": 317,
+        "GR": 267
       },
       "claude-code": {
-        "VP": 86.56,
-        "TU": 100.0,
-        "CA": 93.75,
-        "GT": 100.0,
-        "SL": 93.44,
-        "NR": 95.62,
-        "PP": 99.06,
-        "GR": 55.31
+        "VP": 277,
+        "TU": 320,
+        "CA": 300,
+        "GT": 320,
+        "SL": 299,
+        "NR": 306,
+        "PP": 317,
+        "GR": 177
       }
     }
   },
   "travelmap": {
     "constrained": {
       "qwen-vl": {
-        "accuracy": 0.44
+        "correct": 7,
+        "accuracy": 0.43750000000000006,
+        "original": 6,
+        "detour": 0,
+        "infeasible": 1
       },
       "qwen9": {
-        "accuracy": 7.38
+        "correct": 118,
+        "accuracy": 7.375,
+        "original": 6,
+        "detour": 1,
+        "infeasible": 111
       },
       "qwen27": {
-        "accuracy": 10.19
+        "correct": 163,
+        "accuracy": 10.1875,
+        "original": 17,
+        "detour": 0,
+        "infeasible": 146
       },
       "qwen27-think": {
-        "accuracy": 18.75
+        "correct": 300,
+        "accuracy": 18.75,
+        "original": 193,
+        "detour": 38,
+        "infeasible": 69
       },
       "qwen-flash": {
-        "accuracy": 18.62
+        "correct": 298,
+        "accuracy": 18.625,
+        "original": 188,
+        "detour": 47,
+        "infeasible": 63
       },
       "deepseek": {
-        "accuracy": 32.81
+        "correct": 525,
+        "accuracy": 32.8125,
+        "original": 313,
+        "detour": 129,
+        "infeasible": 83
       },
       "kimi": {
-        "accuracy": 43.25
+        "correct": 692,
+        "accuracy": 43.25,
+        "original": 379,
+        "detour": 184,
+        "infeasible": 129
       },
       "minimax": {
-        "accuracy": 25.37
+        "correct": 406,
+        "accuracy": 25.374999999999996,
+        "original": 255,
+        "detour": 84,
+        "infeasible": 67
       },
       "gemini": {
-        "accuracy": 70.38
+        "correct": 1126,
+        "accuracy": 70.375,
+        "original": 562,
+        "detour": 419,
+        "infeasible": 145
       },
       "gpt": {
-        "accuracy": 76.31
+        "correct": 1221,
+        "accuracy": 76.3125,
+        "original": 621,
+        "detour": 452,
+        "infeasible": 148
       },
       "codex": {
-        "accuracy": 88.38
+        "correct": 1414,
+        "accuracy": 88.375,
+        "original": 676,
+        "detour": 585,
+        "infeasible": 153
       },
       "claude-code": {
-        "accuracy": 46.88
+        "correct": 750,
+        "accuracy": 46.875,
+        "original": 449,
+        "detour": 177,
+        "infeasible": 124
       }
     },
     "skyline": {
       "qwen9": {
-        "accuracy": 2.5625
+        "correct": 41,
+        "accuracy": 2.5625,
+        "partial": 21.82909634558084
       },
       "qwen27-think": {
-        "accuracy": 35.4375
+        "correct": 567,
+        "accuracy": 35.4375,
+        "partial": 54.10650909699717
       },
       "gemini": {
-        "accuracy": 84.0625
+        "correct": 1345,
+        "accuracy": 84.0625,
+        "partial": 89.81590192805457
       },
       "codex": {
-        "accuracy": 88.9375
+        "correct": 1423,
+        "accuracy": 88.9375,
+        "partial": 92.65212658983071
       }
     },
     "qa": {
       "qwen-vl": {
-        "VP": 25.6,
-        "TU": 18.45,
-        "CA": 30.65,
-        "GT": 22.92,
-        "SL": 34.23,
-        "NR": 0.0,
-        "PP": 30.65,
-        "GR": 5.95
+        "VP": 86,
+        "TU": 62,
+        "CA": 103,
+        "GT": 77,
+        "SL": 115,
+        "NR": 0,
+        "PP": 103,
+        "GR": 20
       },
       "qwen9": {
-        "VP": 21.13,
-        "TU": 21.43,
-        "CA": 36.9,
-        "GT": 21.43,
-        "SL": 47.92,
-        "NR": 0.3,
-        "PP": 27.98,
-        "GR": 6.55
+        "VP": 71,
+        "TU": 72,
+        "CA": 124,
+        "GT": 72,
+        "SL": 161,
+        "NR": 1,
+        "PP": 94,
+        "GR": 22
       },
       "qwen27": {
-        "VP": 28.27,
-        "TU": 97.32,
-        "CA": 53.57,
-        "GT": 88.1,
-        "SL": 43.45,
-        "NR": 94.94,
-        "PP": 88.39,
-        "GR": 9.23
+        "VP": 95,
+        "TU": 327,
+        "CA": 180,
+        "GT": 296,
+        "SL": 146,
+        "NR": 319,
+        "PP": 297,
+        "GR": 31
       },
       "qwen27-think": {
-        "VP": 73.21,
-        "TU": 99.4,
-        "CA": 91.96,
-        "GT": 99.4,
-        "SL": 88.69,
-        "NR": 99.7,
-        "PP": 99.4,
-        "GR": 52.08
+        "VP": 246,
+        "TU": 334,
+        "CA": 309,
+        "GT": 334,
+        "SL": 298,
+        "NR": 335,
+        "PP": 334,
+        "GR": 175
       },
       "qwen-flash": {
-        "VP": 72.32,
-        "TU": 99.4,
-        "CA": 91.07,
-        "GT": 99.4,
-        "SL": 88.1,
-        "NR": 100.0,
-        "PP": 99.4,
-        "GR": 51.19
+        "VP": 243,
+        "TU": 334,
+        "CA": 306,
+        "GT": 334,
+        "SL": 296,
+        "NR": 336,
+        "PP": 334,
+        "GR": 172
       },
       "deepseek": {
-        "VP": 76.19,
-        "TU": 99.4,
-        "CA": 95.24,
-        "GT": 99.4,
-        "SL": 93.15,
-        "NR": 99.7,
-        "PP": 100.0,
-        "GR": 61.01
+        "VP": 256,
+        "TU": 334,
+        "CA": 320,
+        "GT": 334,
+        "SL": 313,
+        "NR": 335,
+        "PP": 336,
+        "GR": 205
       },
       "kimi": {
-        "VP": 83.93,
-        "TU": 99.11,
-        "CA": 97.02,
-        "GT": 99.7,
-        "SL": 91.96,
-        "NR": 99.7,
-        "PP": 95.54,
-        "GR": 66.96
+        "VP": 282,
+        "TU": 333,
+        "CA": 326,
+        "GT": 335,
+        "SL": 309,
+        "NR": 335,
+        "PP": 321,
+        "GR": 225
       },
       "minimax": {
-        "VP": 73.21,
-        "TU": 96.13,
-        "CA": 94.35,
-        "GT": 96.13,
-        "SL": 88.69,
-        "NR": 97.92,
-        "PP": 96.43,
-        "GR": 61.9
+        "VP": 246,
+        "TU": 323,
+        "CA": 317,
+        "GT": 323,
+        "SL": 298,
+        "NR": 329,
+        "PP": 324,
+        "GR": 208
       },
       "gemini": {
-        "VP": 88.39,
-        "TU": 100.0,
-        "CA": 97.92,
-        "GT": 100.0,
-        "SL": 95.24,
-        "NR": 100.0,
-        "PP": 100.0,
-        "GR": 75.3
+        "VP": 297,
+        "TU": 336,
+        "CA": 329,
+        "GT": 336,
+        "SL": 320,
+        "NR": 336,
+        "PP": 336,
+        "GR": 253
       },
       "gpt": {
-        "VP": 92.86,
-        "TU": 100.0,
-        "CA": 98.21,
-        "GT": 100.0,
-        "SL": 96.43,
-        "NR": 100.0,
-        "PP": 99.7,
-        "GR": 85.12
+        "VP": 312,
+        "TU": 336,
+        "CA": 330,
+        "GT": 336,
+        "SL": 324,
+        "NR": 336,
+        "PP": 335,
+        "GR": 286
       },
       "codex": {
-        "VP": 92.26,
-        "TU": 100.0,
-        "CA": 98.51,
-        "GT": 100.0,
-        "SL": 96.73,
-        "NR": 99.4,
-        "PP": 100.0,
-        "GR": 88.69
+        "VP": 310,
+        "TU": 336,
+        "CA": 331,
+        "GT": 336,
+        "SL": 325,
+        "NR": 334,
+        "PP": 336,
+        "GR": 298
       },
       "claude-code": {
-        "VP": 84.23,
-        "TU": 100.0,
-        "CA": 96.73,
-        "GT": 100.0,
-        "SL": 95.83,
-        "NR": 97.62,
-        "PP": 100.0,
-        "GR": 72.32
+        "VP": 283,
+        "TU": 336,
+        "CA": 325,
+        "GT": 336,
+        "SL": 322,
+        "NR": 328,
+        "PP": 336,
+        "GR": 243
       }
     }
   }
