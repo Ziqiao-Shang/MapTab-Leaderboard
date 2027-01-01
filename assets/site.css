@@ -1,4 +1,4 @@
-@font-face{font-family:MapCJK;src:url(map-zh.woff?v=4) format("woff");font-display:swap;unicode-range:U+0080-FFFF}
+@font-face{font-family:MapCJK;src:url(map-zh.woff?v=5) format("woff");font-display:swap;unicode-range:U+0080-FFFF}
 @font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{--ink:#10151c;--muted:#4d5764;--accent:#b33d0e;--bg:white;--veil:#f5f7fa;--glass:#ffffffd9;--line:#dfe3e7;--grid:#333e500e;--bar:#fc784023;--shade:rgb(31 49 65 / .09);color-scheme:light;scroll-behavior:smooth;scroll-padding-top:95px}
 :root.dark{--ink:#fafbff;--muted:#b9c3ce;--accent:#ff9b63;--bg:#101418;--veil:#171c22;--glass:#14191fdf;--line:#373c45;--grid:#ffffff0c;--bar:#ffac6929;--shade:#0003;color-scheme:dark}
