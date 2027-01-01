@@ -1,6 +1,6 @@
 # MapTab-C · Leaderboard and task explorer
 
-[Website](https://ziqiao-shang.github.io/MapTab-Leaderboard/) · [Data engine and inference](https://github.com/Ziqiao-Shang/MapTab) · [Parquet data](https://huggingface.co/datasets/szq-nju/MapTab-C) · [Mobile preview](assets/mobile-preview.png)
+[MapTab-C (v6)](https://arxiv.org/abs/2602.18600v6) · [Original MapTab (v5)](https://arxiv.org/abs/2602.18600v5) · [Website](https://ziqiao-shang.github.io/MapTab-Leaderboard/) · [Data engine and inference](https://github.com/Ziqiao-Shang/MapTab) · [Parquet data](https://huggingface.co/datasets/szq-nju/MapTab-C) · [Mobile preview](assets/mobile-preview.png)
 
 Explore the Kunming example, compare models on MetroMap and TravelMap, and open individual questions. The site supports English and Chinese, light and dark themes, and small screens.
 
