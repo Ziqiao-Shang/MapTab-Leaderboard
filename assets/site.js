@@ -48,7 +48,7 @@ function filter(){
  if(s==='新疆')s='xinjiang';
  let groups=new Map();
  for(let row of window.catalog.rows){let [i,k,q,name]=row,[r,key]=window.catalog.maps[i];
-  if(filterCountry&&(filterCountry==='other'?topCodes.has(byMap[i]):byMap[i]!==filterCountry))continue;
+  if(filterCountry&&(filterCountry==='other'?!outsideTopFive(r,byMap[i]):byMap[i]!==filterCountry))continue;
   if((task&&task!==k)||(region&&r!==region)||(s&&!(key+' '+key.replaceAll('_',' ')+' '+q+' '+name).toLowerCase().includes(s)))continue;
   const group=k+r;if(!groups.has(group))groups.set(group,[]);groups.get(group).push(row)
  }

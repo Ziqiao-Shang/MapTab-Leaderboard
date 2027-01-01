@@ -38,13 +38,13 @@ Choose MetroMap or TravelMap. Constrained and Skyline each report exact route ac
 
 The second line under each model identifies direct inference or the harness and shows the reasoning setting when recorded. Skyline covers four settings. Constrained and QA cover twelve.
 
-**Input / trial** and **Output / trial** give the mean token counts for a question, rounded to whole tokens. For agents, this includes multiple calls within a trial. Codex has usage records for 1,599 of the 1,600 TravelMap constrained questions. Its accuracy includes all 1,600 questions.
+**Input tokens** and **Output tokens** give the mean token counts for a question, rounded to whole tokens. For agents, this includes multiple calls within a trial. Codex has usage records for 1,599 of the 1,600 TravelMap constrained questions. Its accuracy includes all 1,600 questions.
 
 ![Leaderboard with model settings and planning accuracy](assets/leaderboard.png)
 
 ## Task diversity
 
-The globe counts each map once and groups the 328 maps by country. The five largest groups appear individually. Others combines the remaining 51 countries. Rows are sorted by total map count in descending order, including Others. Choose a scene heading to sort by its count. Click a name to rotate the globe or a count to filter the question list. Dots indicate representative country locations.
+[Task diversity](https://ziqiao-shang.github.io/MapTab-Leaderboard/#diversity) ranks countries separately for MetroMap (160 maps) and TravelMap (168 maps). Each list shows its five largest countries by map count, with ties broken by English name. The sixth row, **Others**, groups the remaining countries in that collection. Each map counts once. Click a country to locate it on the globe or a count to explore the corresponding questions.
 
 ![Map counts for both scenes](assets/diversity.png)
 
@@ -69,6 +69,12 @@ Run the following commands from the website checkout with PyArrow and the [engin
 python tools/export_tasks.py --data ../Maptab-C-hug/data --code ../Maptab-C-git
 python tools/export_results.py --inputs /path/to/csv_directory --scores /path/to/verified/scores
 ~~~
+
+## Authors
+
+[Authors and affiliations](https://ziqiao-shang.github.io/MapTab-Leaderboard/#team)
+
+![MapTab-C authors from Nanjing University and AMAP](assets/authors.png)
 
 ## Files and credits
 

@@ -118,9 +118,8 @@ code{font-family:ui-monospace,'SFMono-Regular',Consolas,monospace}
 #board th[aria-sort] button:after{content:"↓";position:absolute;right:-10px;top:calc(50% - 8px)}
 #board th[aria-sort=ascending] button:after{content:"↑"}
 #board tr>*:first-child{position:sticky;left:0;padding-left:3px;text-align:left;background:var(--bg);z-index:1;width:24%}
-#board tr>*:nth-child(2){width:41%}
+#board tr>*:nth-child(2){width:47%}
 #board.qa tr>*:nth-child(2){width:18%}
-#board.skyline tr>*:nth-child(2){width:47%}
 #board tr:hover td{background:var(--veil)}
 #board td.best,.identity{font-weight:665;color:var(--ink)}
 #board.qa th{min-width:70px}
@@ -140,22 +139,43 @@ code{font-family:ui-monospace,'SFMono-Regular',Consolas,monospace}
 .score{font-size:14px;font-weight:610;color:var(--ink)}
 
 /* Map coverage */
-.geography{display:grid;grid-template-columns:46% 1fr;gap:4%;align-items:center}
+.geography{display:grid;grid-template-columns:42% minmax(0,1fr);gap:4%;align-items:center}
 .planet{position:relative}
 #globe{width:100%;height:auto;aspect-ratio:1;display:block;cursor:grab;touch-action:none}
 #globe:active{cursor:grabbing}
 #spin{position:absolute;right:0;bottom:0}
 #pin{display:flex;gap:10px;align-items:center;justify-content:center;font-size:13px;color:var(--muted);min-height:40px;padding:3px 38px;text-align:center}
 #pin b{color:var(--ink)}
-#geoIntro p{margin:13px 0 23px;font-size:14px}
-.country{display:grid;grid-template-columns:minmax(108px,1.35fr) 1fr 1fr .72fr;align-items:center;min-height:46px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
-.country>*{text-align:right;line-height:1.3;padding:10px 4px}
-.country>*:first-child{text-align:left;font-weight:585}
-.headerRow{font-size:13px;font-weight:550;color:var(--muted)}
-.headerRow span:nth-child(2):before,.headerRow span:nth-child(3):before{content:"";display:inline-block;background:#457d92;margin-right:5px;width:7px;height:7px;border-radius:50%;vertical-align:2px}
-.headerRow span:nth-child(3):before{background:#d4763a}
-.country button.total{font-weight:710}
+#geoIntro p{margin:11px 0 21px;font-size:14px;max-width:60ch}
+#locations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.4vw,36px)}
+.mapRanking{--signal:#417d93}
+.mapRanking[data-scene=travelmap]{--signal:#ba6028}
+.dark .mapRanking{--signal:#83c3da}
+.dark .mapRanking[data-scene=travelmap]{--signal:#ffaa72}
+.mapRanking h4{display:flex;align-items:center;gap:8px;margin:0;padding-bottom:10px;font-size:17px;letter-spacing:-.03em;border-bottom:1px solid var(--line)}
+.mapRanking h4:before{content:"";height:9px;width:9px;border-radius:50%;background:var(--signal)}
+.mapRanking h4 span{margin-left:auto;font-size:13px;font-weight:485;color:var(--muted);letter-spacing:0}
+.country{position:relative;display:flex;align-items:center;justify-content:space-between;min-height:48px;font-variant-numeric:tabular-nums}
+.country:not(.others):after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:2px;background:linear-gradient(to right,var(--signal) var(--share),var(--veil) var(--share))}
+.country button{font-size:14px;min-height:44px}
+.countryLabel{text-align:left;font-weight:520;flex:1}
+.mapCount{min-width:44px;text-align:right;font-weight:680}
+.others{color:var(--muted)}
 .country button:hover,.country button[aria-pressed=true]{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:540px){
+ #locations{gap:16px}
+ .mapRanking h4{display:block;font-size:15px}
+ .mapRanking h4:before{display:inline-block;margin-right:5px}
+ .mapRanking h4 span{display:block;font-size:12px;margin-top:2px}
+ .country{min-height:44px}
+ .country button{font-size:13px}
+ .mapCount{min-width:36px}
+}
+@media(max-width:350px){
+ #locations{grid-template-columns:1fr}
+ .mapRanking h4{display:flex}
+ .mapRanking h4 span{margin-left:auto}
+}
 
 /* One map, three tasks */
 .labTop{padding-bottom:22px;border-bottom:1px solid var(--line);gap:16px;flex-wrap:wrap}
@@ -226,18 +246,17 @@ footer div{display:flex;flex-wrap:wrap;color:var(--muted);font-size:13px;gap:14p
  #leaderboard:has(table.qa) .swipe{display:block;font-size:12px;text-align:right}
 }
 /* Small screens */
-@media(max-width:1040px){
+@media(max-width:1120px){
  #links a{padding:6px 7px;font-size:13px}
  .wrap{width:93%}
  .labGrid{grid-template-columns:48% 1fr}
- .geography{grid-template-columns:44% 1fr}
- .country{grid-template-columns:1.3fr 1fr 1fr .54fr}
+ .geography{grid-template-columns:38% minmax(0,1fr)}
  #board tr>*{padding-left:7px;padding-right:7px}
  .score,#board th:nth-child(2) button{grid-template-columns:minmax(125px,1fr) 72px}
  .identity{font-size:13px;gap:8px}
  #chapters button{font-size:13px}
 }
-@media(max-width:875px){
+@media(max-width:935px){
  #links{display:none;position:absolute;top:calc(100% + 8px);right:0;width:220px;padding:10px;border:1px solid var(--line);background:var(--bg);border-radius:20px;box-shadow:0 16px 24px var(--shade)}
  #links.show{display:grid}
  #links a{font-size:15px;padding:8px 14px}
@@ -304,10 +323,6 @@ footer div{display:flex;flex-wrap:wrap;color:var(--muted);font-size:13px;gap:14p
  .scale span:nth-child(even){display:none}
  .score i{height:8px}
  #pin{display:grid;gap:0}
- .country{font-size:13px;grid-template-columns:1.35fr 1fr 1fr .6fr}
- .headerRow{font-size:11px}
- .headerRow span:before{display:none}
- .country>*{padding:10px 0}
  .labTop{padding-bottom:13px;gap:12px}
  .labGrid{margin-top:12px}
  #diagramFoot{font-size:11px;margin:5px 10px 10px}
@@ -332,8 +347,6 @@ footer div{display:flex;flex-wrap:wrap;color:var(--muted);font-size:13px;gap:14p
  .buttons .pill,.switch button{padding:8px}
  .identity{width:120px}
  #limits button{font-size:11px}
- .headerRow{font-size:10px}
- .country{grid-template-columns:1.3fr 1fr 1fr .5fr}
 }
 @media(prefers-reduced-motion:reduce){
  :root{scroll-behavior:auto}
@@ -352,10 +365,10 @@ footer div{display:flex;flex-wrap:wrap;color:var(--muted);font-size:13px;gap:14p
 #board.qa th:nth-last-child(-n+2){min-width:72px}
 #board.qa :is(td,th):not(:first-child){padding-inline:5px}
 #board.qa th button{font-size:11px;overflow-wrap:normal}
+#board.qa:lang(zh) th:nth-child(6){min-width:70px}
 #board.qa th button:after{right:-9px;font-size:11px}
-#board.qa th:nth-last-child(-n+2) button{white-space:nowrap}
+#board.qa th:nth-last-child(-n+2) button{white-space:normal}
 #board.qa th:nth-child(2) button,.qa .score{grid-template-columns:minmax(74px,1fr) 68px}
-.headerRow button[aria-pressed=true]{font-weight:710;text-decoration:none;color:var(--ink)}
 #tasks .pages{gap:12px}
 #jump{border:1px solid var(--line);border-radius:10px;background:var(--bg);width:78px;padding:6px 0;text-align:center;font-variant-numeric:tabular-nums}
 #cards small{font-size:12px}
@@ -383,7 +396,6 @@ footer div{display:flex;flex-wrap:wrap;color:var(--muted);font-size:13px;gap:14p
  #inside code{font-size:12px}
  #detail{padding:20px}
  #tasks .tools select{max-width:100%}
- .headerRow button{padding-inline:0}
  #tasks .pages{gap:8px}
 }
 .pages[hidden]{display:none}

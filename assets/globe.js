@@ -19,7 +19,12 @@ const regions={
  nepal:['NP',28,84]
 };
 const countryOf=key=>regions[key.split('/')[0]==='korea'?'south_korea':key.split('/')[0]];
-const byCountry=new Map(), byMap=[],topCodes=new Set();
+const byCountry=new Map(), byMap=[];
+const scenes={metromap:'MetroMap',travelmap:'TravelMap'};
+const rankings=new Map(),highlightCodes=new Set();
+function outsideTopFive(scene,code){
+ return byCountry.get(code)[scene]>0 && !rankings.get(scene).leaders.has(code);
+}
 const namesFor=locale=>new Intl.DisplayNames([locale],{type:'region'});
 const countryNames=[namesFor('en'),namesFor('zh')];
 const countryName=code=>code==='other'?L('Others','其他'):countryNames[+zh].of(code);
@@ -32,7 +37,7 @@ const terrain=[];
 for(const [lat,spacing,...spans] of window.land){
  for(let k=0;k<spans.length;k+=2)for(let j=spans[k];j<=spans[k+1];j++)terrain.push(project(lat,j*spacing));
 }
-let sortedCountries=[],focused='',filterCountry='',globeActive=false,drag=null,spinning=!motionPref.matches;
+let sortedCountries=[],focused='',focusedScene='',filterCountry='',globeActive=false,drag=null,spinning=!motionPref.matches;
 let longitude=94,latitude=25,goal=null,frame=0,last=0,markers=[];
 function setupMap(){
  window.catalog.maps.forEach(([scene,key],i)=>{
@@ -42,43 +47,48 @@ function setupMap(){
   item[scene]++;item.total++;
  });
  sortedCountries=[...byCountry.values()].sort((a,b)=>b.total-a.total||a.code.localeCompare(b.code));
- sortedCountries.slice(0,5).forEach(r=>topCodes.add(r.code));
+ // Rank each collection independently. Keep the cutoff stable across translations.
+ for(const scene of Object.keys(scenes)){
+  const ranked=sortedCountries.filter(r=>r[scene]>0).sort((a,b)=>
+   b[scene]-a[scene]||countryNames[0].of(a.code).localeCompare(countryNames[0].of(b.code),'en'));
+  const top=ranked.slice(0,5),rest=ranked.slice(5);
+  for(const r of top)highlightCodes.add(r.code);
+  const sum=rows=>rows.reduce((n,r)=>n+r[scene],0);
+  rankings.set(scene,{leaders:new Set(top.map(r=>r.code)),total:sum(ranked),others:rest.length,
+   rows:[...top.map(r=>[r.code,r[scene]]),['other',sum(rest)]]});
+ }
  showCoverage();renderGlobe();
 }
-let geoOrder='total';
 function showCoverage(){
- if(!sortedCountries.length)return;
- const rows=sortedCountries.slice(0,5),rest=sortedCountries.slice(5);
- const count=key=>rest.reduce((n,r)=>n+r[key],0);
- rows.push({code:'other',metromap:count('metromap'),travelmap:count('travelmap'),total:count('total')});
- rows.sort((a,b)=>b[geoOrder]-a[geoOrder]||b.total-a.total||a.code.localeCompare(b.code));
- const n=byCountry.size;
- $('geoIntro').replaceChildren(el('h3',L('328 maps across '+n+' countries',n+' 个国家，328 张地图')),
-  el('p',L('160 metro networks and 168 tourist maps. Each map counts once, regardless of how many questions it supports.','包括 160 张地铁图和 168 张景区图。每张地图只统计一次，与题目数量无关。')));
+ if(!rankings.size)return;
+ const n=byCountry.size,total=byMap.length;
+ $('geoIntro').replaceChildren(el('h3',L(total+' maps across '+n+' countries',n+' 个国家，'+total+' 张地图')),
+  el('p',L('Top five countries by number of maps in each collection. Ties are ordered by English country name.',
+           '两类地图分别按数量降序列出前五个国家。数量相同时，按英文国名排序。')));
  const list=$('locations');list.replaceChildren();
- const head=el('div',undefined,'country headerRow');
- head.append(el('span',L('Country','国家')));
- for(const [key,name] of [['metromap','MetroMap'],['travelmap','TravelMap'],['total',L('Total','合计')]]){
-  const btn=el('button',name+(geoOrder===key?' ↓':''));
-  btn.dataset.order=key;btn.setAttribute('aria-pressed',geoOrder===key);
-  btn.onclick=()=>{geoOrder=key;showCoverage();document.querySelector('[data-order="'+key+'"]').focus({preventScroll:true})};
-  head.append(btn);
- }
- list.append(head);
- for(const r of rows){
-  const line=el('div',undefined,'country'),name=countryName(r.code),btn=el('button',name);
-  btn.dataset.iso=r.code;btn.onclick=()=>focusCountry(r.code);
-  line.append(btn);
-  for(const key of ['metromap','travelmap','total']){
-   const num=el('button',r[key],key);
-   num.setAttribute('aria-label',name+' · '+(key==='total'?L('All maps','全部地图'):key)+' · '+r[key]);
+ for(const [scene,title] of Object.entries(scenes)){
+  const {total,rows}=rankings.get(scene);
+  const group=el('div',undefined,'mapRanking'),head=el('h4',title);
+  group.dataset.scene=scene;
+  head.append(el('span',total+L(' maps',' 张地图')));
+  group.append(head);
+  for(const [code,count] of rows){
+   const line=el('div',undefined,'country'),name=countryName(code),num=el('button',count,'mapCount');
+   const label=el('button',name,'countryLabel');
+   label.dataset.iso=code;
+   label.setAttribute('aria-label',title+' · '+name);
+   label.onclick=()=>focusCountry(code,scene);
+   num.setAttribute('aria-label',title+' · '+name+' · '+count+L(' maps, explore tasks',' 张地图，查看题目'));
    num.onclick=()=>{
-    filterCountry=r.code;$('text').value='';$('task').value='';$('region').value=key==='total'?'':key;
+    filterCountry=code;$('text').value='';$('task').value='';$('region').value=scene;
     filter();location.hash='tasks';
    };
-   line.append(num);
+   if(code==='other')line.classList.add('others');
+   else line.style.setProperty('--share',count/total*100+'%');
+   line.append(label,num);
+   group.append(line);
   }
-  list.append(line);
+  list.append(group);
  }
  pinLabel();
 }
@@ -86,15 +96,21 @@ function pinLabel(){
  const pin=$('pin');pin.replaceChildren();
  const r=byCountry.get(focused);
  if(r)pin.append(el('b',countryName(focused)),el('span','MetroMap '+r.metromap+'  ·  TravelMap '+r.travelmap));
- else pin.textContent=focused==='other'?L('Other '+(byCountry.size-5)+' countries','其他 '+(byCountry.size-5)+' 个国家'):L('Drag to rotate','拖动旋转');
- for(const b of document.querySelectorAll('[data-iso]'))b.setAttribute('aria-pressed',b.dataset.iso===focused);
+ else if(focused==='other'){
+  const n=rankings.get(focusedScene).others;
+  pin.textContent=scenes[focusedScene]+' · '+L(n+' other countries','其他 '+n+' 个国家');
+ }else pin.textContent=L('Drag to rotate','拖动旋转');
+ for(const b of document.querySelectorAll('[data-iso]')){
+  const sameGroup=focused!=='other'||b.closest('[data-scene]').dataset.scene===focusedScene;
+  b.setAttribute('aria-pressed',b.dataset.iso===focused&&sameGroup);
+ }
  $('spin').textContent=spinning?'Ⅱ':'▶';
  $('spin').title=spinning?L('Pause rotation','暂停旋转'):L('Rotate globe','旋转地球');
  $('spin').setAttribute('aria-label',$('spin').title);
 }
-function focusCountry(code){
+function focusCountry(code,scene=''){
  const r=byCountry.get(code);
- focused=code;spinning=false;goal=null;
+ focused=code;focusedScene=scene;spinning=false;goal=null;
  if(r){
   const delta=((r.lon-longitude+540)%360+360)%360-180;
   if(motionPref.matches){longitude+=delta;latitude=r.lat}
@@ -147,8 +163,8 @@ function paint(){
  for(const o of sortedCountries.slice().reverse()){
   const [a,b,z]=point(o.p);
   if(z<.015)continue;
-  const chosen=focused===o.code||(focused==='other'&&!topCodes.has(o.code));
-  const selected=focused?chosen:topCodes.has(o.code);
+  const chosen=focused===o.code||(focused==='other'&&outsideTopFive(focusedScene,o.code));
+  const selected=focused?chosen:highlightCodes.has(o.code);
   const size=r*(.011+.0035*Math.sqrt(o.total));
   const color=selected?'#ee652e':(dark?'#c1dfef':'#243d54');
   if(selected)circle(a,b,size*1.75,'#f0753d3d');
