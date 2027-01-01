@@ -44,13 +44,13 @@ function selectTable(){
 function results(scene){
  const n=scene==='metromap'?320:336;
  return Object.entries(window.board[scene][tab]).map(([id,row])=>{
+  const cost=window.board[scene].usage[tab][id];
   if(tab==='qa'){
    const scores=Object.fromEntries(Object.keys(skills).map(k=>[k,100*row[k]/n]));
-   return {id,...scores,accuracy:100*Object.values(row).reduce((a,b)=>a+b,0)/(8*n)};
+   return {id,...cost,...scores,accuracy:100*Object.values(row).reduce((a,b)=>a+b,0)/(8*n)};
   }
-  const basic={id,accuracy:row.accuracy,correct:row.correct};
-  return tab==='skyline'?{...basic,partial:row.partial}:
-    {...basic,original:100*row.original/720,detour:100*row.detour/720,infeasible:100*row.infeasible/160};
+  const basic={id,...cost,accuracy:row.accuracy,correct:row.correct};
+  return tab==='skyline'?{...basic,partial:row.partial}:basic;
  });
 }
 function draw(){
@@ -64,12 +64,15 @@ function draw(){
   $('explain').textContent=L('Eight skills tested separately, with '+qaSize+' questions per skill. The bar shows overall QA accuracy.','每项能力各有 '+qaSize+' 道题。横条表示八项问答的总准确率。');
   $('legend').textContent=L('Each column shows accuracy for one skill. Select a column heading to rank by that skill.','各列为对应能力的问答准确率。点击列名可按该项能力排序。');
  }else{
-  labels.correct=L('1,600 tasks','1,600 道题');
-  if(isC)Object.assign(labels,{original:L('Same route','沿用原路'),detour:L('Reroute','必须改道'),infeasible:L('No route','无解')});
-  else labels.partial=L('Partial match','前缀匹配率');
+  labels.correct=L('Correct','答对题数');
+  if(!isC) labels.partial=L('Partial match','前缀匹配率');
   $('explain').textContent='Map + Tabular  ·  '+(isC?L('Find the fastest feasible route or report that no route meets all three constraints.','结合地图和点表找出满足三项约束的最快路线，或判定无解。'):L('Choose the route with the lowest weighted cost across time, price, comfort and reliability.','结合地图和点表，选出时间、费用、舒适度和可靠性四项加权代价最低的路线。'));
-  $('legend').textContent=isC?L('The last three columns show accuracy on 720 trips that keep the fastest route, 720 that require a detour and 160 with no feasible route.','后三列依次为可沿用原路线的 720 题、必须改道的 720 题和无解的 160 题的准确率。'):L('Accuracy requires an exact match. Partial match measures the share of the route matched from the start, averaged over the 1,600 trips.','准确率要求路线完全匹配。前缀匹配率衡量从起点开始连续选对的比例，取 1,600 道题的平均值。');
+  $('legend').textContent=isC?L('Each model answers 1,600 questions.','每个模型回答 1,600 道题。'):L('Accuracy requires an exact match. Partial match measures the share of the route matched from the start, averaged over the 1,600 trips.','准确率要求路线完全匹配。前缀匹配率衡量从起点开始连续选对的比例，取 1,600 道题的平均值。');
  }
+ Object.assign(labels,{input:L('Input / trial','每题输入'),output:L('Output / trial','每题输出')});
+ const n=isQA?qaSize*8:1600;
+ $('legend').textContent+=L(' Input and output are mean tokens per trial. For agents, counts span all calls in a trial.',' 输入和输出均为每题平均 token 数。智能体按同一道题的多次调用合计。');
+ for(const r of rows)if(r.n<n)$('legend').textContent+=' '+(models[r.id][3]||models[r.id][0])+L(' usage covers ',' 的用量统计覆盖 ')+fmt(r.n)+' / '+fmt(n)+L(' trials.',' 道题。');
  const columns=Object.keys(labels);
  tr.append(el('th',L('Model / Setting','模型与设置')));
  for(const key of columns){
@@ -91,12 +94,14 @@ function draw(){
   const rank=order.findIndex(r=>r[sort]===row[sort])+1;
   const line=el('tr');line.dataset.model=row.id;line.append(identity(row.id,rank));
   for(const k of columns){
-   const td=el('td',undefined,row[k]===best[k]?'best':'');
+   const usage=k==='input'||k==='output';
+   const td=el('td',undefined,usage?'usage':row[k]===best[k]?'best':'');
    if(k==='accuracy'){
     const bar=el('div',undefined,'score'),rail=el('i'),fill=el('i');
     fill.style.width=row.accuracy+'%';fill.style.opacity=1-(rank-1)*.047;
     rail.append(fill);bar.append(rail,el('span',pct(row.accuracy)));td.append(bar);
-   }else td.textContent=k==='correct'?fmt(row.correct)+'/1,600':pct(row[k]);
+   }else if(usage)td.textContent=fmt(row[k]);
+   else td.textContent=k==='correct'?fmt(row.correct)+'/1,600':pct(row[k]);
    line.append(td);
   }
   body.append(line);

@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Compare long-horizon route planning and multimodal reasoning across 328 metro and travel maps. Explore 8,448 core questions and 3,200 weighted controls.">
+<meta name="description" content="Compare long-horizon route planning and multimodal reasoning across 328 metro and travel maps. Explore 8,448 core questions and 16,000 control questions.">
 <title>MapTab-C · Multimodal Planning Under Constraints</title>
 <link rel="icon" href="assets/mark.svg">
 <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=atlas2">
-<script defer src="assets/board.js?v=atlas2"></script><script defer src="assets/land.js?v=atlas2"></script>
-<script defer src="assets/site.js?v=atlas2"></script>
-<script defer src="assets/leaderboard.js?v=atlas2"></script>
-<script defer src="assets/examples.js?v=atlas2"></script>
-<script defer src="assets/globe.js?v=atlas2"></script>
+<link rel="stylesheet" href="assets/site.css?v=atlas3">
+<script defer src="assets/board.js?v=atlas3"></script><script defer src="assets/land.js?v=atlas3"></script>
+<script defer src="assets/site.js?v=atlas3"></script>
+<script defer src="assets/leaderboard.js?v=atlas3"></script>
+<script defer src="assets/examples.js?v=atlas3"></script>
+<script defer src="assets/globe.js?v=atlas3"></script>
 </head>
 <body>
 <nav>
@@ -28,7 +28,7 @@
 <section id="home">
 <div id="wall" aria-hidden="true"></div><div class="wash"></div>
 <div class="wrap front">
-<div class="intro-line" id="team"><i></i> NANJING UNIVERSITY <span>×</span> AMAP</div>
+<div class="intro-line"><i></i> NANJING UNIVERSITY <span>×</span> AMAP</div>
 <p class="question"><span data-z="地图告诉你哪里能走，点表告诉你每一步要花多少。">Maps show the routes. Tables show the costs.</span>
 <strong data-z="如果最快的路线会超支，模型知道何时该改道吗？">If the fastest route costs too much, when should the model reroute?</strong></p>
 <h1>MapTab<span>-C</span></h1>
@@ -38,7 +38,7 @@
 <a class="pill" href="#examples" data-z="体验三类题目">Try the examples</a>
 <a class="pill" href="#film"><svg viewBox="0 0 24 24"><path d="M6 4L20 12L6 20Z"/></svg><span data-z="演示视频">Watch demo</span></a>
 <a class="pill" href="https://arxiv.org/abs/2602.18600v6">arXiv v6 ↗</a></div>
-<form id="quick" class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="q" type="search" aria-label="Search tasks" data-aria="搜索题库" placeholder="Search 11,648 tasks"><button aria-label="Search" data-aria="搜索">→</button></form>
+<form id="quick" class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="q" type="search" aria-label="Search tasks" data-aria="搜索题库" placeholder="Search 24,448 tasks"><button aria-label="Search" data-aria="搜索">→</button></form>
 <div class="news"><b data-z="最新动态">What's new</b><div>
 <a href="https://github.com/Ziqiao-Shang/MapTab"><time>2026-12-31</time><span data-z="MapTab-C 数据引擎、推理与评分代码">MapTab-C engine, inference and scoring tools</span> ↗</a>
 <a href="https://arxiv.org/abs/2602.18600v5"><time>2026-07-29</time><span data-z="原版 MapTab 论文（v5）">Original MapTab paper (v5)</span> ↗</a>
@@ -53,17 +53,17 @@
 <a href="#leaderboard"><b>12</b><span data-z="类实验设置">model settings</span></a>
 </div>
 <section id="film" aria-label="Benchmark video" data-aria="基准介绍视频">
-<video id="movie" width="1920" height="1080" controls playsinline preload="none" poster="assets/film/poster.jpg" aria-label="MapTab in 72 seconds" data-aria="72 秒了解 MapTab">
-<source src="assets/film/MapTab.mp4" type="video/mp4">
-<track kind="captions" srclang="en" label="English" src="assets/film/en.vtt" default>
-<track kind="captions" srclang="zh" label="简体中文" src="assets/film/zh.vtt">
+<video id="movie" width="1920" height="1080" controls playsinline preload="none" poster="assets/film/poster.jpg?v=3" aria-label="MapTab-C explained in 2 minutes 23 seconds" data-aria="2 分 23 秒了解 MapTab-C">
+<source src="assets/film/MapTab-C.mp4" type="video/mp4">
+<track kind="captions" srclang="en" label="English" src="assets/film/en.vtt?v=3" default>
+<track kind="captions" srclang="zh" label="简体中文" src="assets/film/zh.vtt?v=3">
 </video>
 <div id="chapters">
-<button data-sec="0"><time>00:00</time> <span data-z="任务介绍">The tasks</span></button>
-<button data-sec="22"><time>00:22</time> <span data-z="地铁换乘">Transfers</span></button>
-<button data-sec="29"><time>00:29</time> <span data-z="昆明改道">A detour</span></button>
-<button data-sec="48"><time>00:48</time> <span data-z="逐步核验">Verification</span></button>
-<button data-sec="57"><time>00:57</time> <span data-z="评测结果">Results</span></button>
+<button data-sec="0.0"><time>00:00</time> <span data-z="为什么要改道？">The detour</span></button>
+<button data-sec="13.78"><time>00:13</time> <span data-z="数据引擎">Data engine</span></button>
+<button data-sec="45.764"><time>00:45</time> <span data-z="任务设计">Task design</span></button>
+<button data-sec="69.289"><time>01:09</time> <span data-z="昆明案例">Kunming walkthrough</span></button>
+<button data-sec="111.908"><time>01:51</time> <span data-z="主要发现">Results</span></button>
 </div>
 </section>
 <section id="leaderboard">
@@ -91,7 +91,7 @@
 <div class="counts">
 <div id="geoIntro"></div>
 <div id="locations"></div>
-<p class="note" data-z="按两类地图总数排序。点击国家定位，点击数量筛选题目。">Ranked by total maps. Select a country to locate it, or a count to browse its tasks.</p>
+<p class="note" data-z="默认按总数降序排列。点击列名切换排序，点击数量查看题目。">Select a column to sort from highest to lowest. Select a count to browse the tasks.</p>
 </div>
 </div>
 </section>
@@ -139,13 +139,16 @@
 </section>
 <section id="tasks">
 <h2 data-z="浏览题目">Explore the tasks</h2>
-<p data-z="8,448 道主评测题包括约束规划与诊断问答。题库还收录了 3,200 道加权选路对照题。">Browse the 8,448 core questions or explore 3,200 additional weighted route controls.</p>
+<p data-z="共 8,448 道主评测题和 16,000 道对照题。点击任意题目查看它使用的地图或表格。">Explore all 8,448 benchmark questions and 16,000 controls. Open any question to see its inputs.</p>
 <div class="tools"><label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="text" type="search" aria-label="Filter tasks" placeholder="Map, place or question"></label>
 <select id="region" aria-label="Domain" data-aria="场景"><option value="" data-z="全部地图">All maps</option><option value="metromap">MetroMap</option><option value="travelmap">TravelMap</option></select>
-<select id="task" aria-label="Task" data-aria="任务"><option value="" data-z="全部题型">All tasks</option><option value="C" data-z="约束规划">Constrained</option><option value="S" data-z="加权规划">Skyline</option><option value="Q" data-z="问答">QA</option></select>
+<select id="task" aria-label="Task" data-aria="任务"><option value="" data-z="全部题型">All tasks</option><optgroup label="Benchmark" data-group="主评测"><option value="C" data-z="约束规划">Constrained</option><option value="Q" data-z="诊断问答">Diagnostic QA</option></optgroup><optgroup label="Controls" data-group="对照题">
+<option value="S" data-z="加权规划">Skyline</option><option value="P" data-z="最短路径 · 加权规划对照">Shortest · Skyline control</option>
+<option value="M" data-z="最短路径 · 仅地图">Shortest · Map only</option><option value="V" data-z="最短路径 · 地图和点表">Shortest · Map + table</option>
+<option value="T" data-z="无约束最快路线">Fastest · No constraints</option></optgroup></select>
 <button id="clear" class="pill" data-z="清空筛选">Reset</button></div>
 <p id="found" aria-live="polite"></p><div id="cards"></div>
-<div class="pages"><button id="prev" class="round" aria-label="Previous page" data-aria="上一页">←</button><span id="page"></span><button class="round" id="next" aria-label="Next page" data-aria="下一页">→</button></div>
+<div class="pages"><button id="prev" class="round" aria-label="Previous page" data-aria="上一页">←</button><input type="number" id="jump" min="1" value="1" aria-label="Go to page" data-aria="跳到指定页"><span id="page"></span><button class="round" id="next" aria-label="Next page" data-aria="下一页">→</button></div>
 </section>
 <section id="start"><h2 data-z="在本地生成和核验题目">MapTab-C Studio</h2>
 <p data-z="选择场景，调整预算与改道比例，生成带参考答案的题目。引擎在本地运行，生成和核验都不调用模型。">Choose a map collection and set the share of trips that require a detour. The engine generates questions and checks each answer locally, without a model call.</p>
@@ -156,6 +159,20 @@
 <a class="screenshot" href="assets/studio.png"><img alt="MapTab-C Studio with generation settings and quota preview" src="assets/studio.png" loading="lazy"></a>
 </section>
 
+<section id="team">
+<h2 data-z="论文作者">Authors</h2>
+<div class="panel">
+<div class="names">
+<span>Ziqiao Shang<sup>1,*</sup></span><span>Lingyue Ge<sup>1,*</sup></span><span>Zian Xu<sup>1</sup></span><span>Zi-Jian Cheng<sup>1</sup></span><span>Shi-Yu Tian<sup>1</sup></span>
+<span>Yang Chen<sup>1</sup></span><span>Zhenyu Huang<sup>1</sup></span><span>Wenbo Fu<sup>1</sup></span><span>Xiangwen Zhang<sup>2</sup></span><span>Yulan Hu<sup>2</sup></span><span>Lan-Zhe Guo<sup>1,†</sup></span>
+</div>
+<p class="note" data-z="¹ 南京大学　 ² 高德地图　 ·　 * 共同第一作者　 † 通讯作者">¹ Nanjing University　 ² AMAP　 ·　 * Equal contribution　 † Corresponding author</p>
+<div class="marks">
+<a href="https://www.nju.edu.cn/"><img src="assets/nju_logo.jpg" alt="Nanjing University" loading="lazy"></a>
+<a href="https://www.amap.com/"><img src="assets/amap_logo.png" alt="AMAP" loading="lazy"></a>
+</div>
+</div>
+</section>
 <footer><a class="brand" href="#home"><img src="assets/mark.svg" width="25" height="25" alt="">MapTab-C</a><div>
 <a href="https://github.com/Ziqiao-Shang/MapTab">GitHub ↗</a>
 <a href="https://huggingface.co/datasets/szq-nju/MapTab-C">Hugging Face ↗</a>

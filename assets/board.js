@@ -3,87 +3,51 @@ window.board = {
     "constrained": {
       "qwen-vl": {
         "correct": 8,
-        "accuracy": 0.5,
-        "original": 0,
-        "detour": 0,
-        "infeasible": 8
+        "accuracy": 0.5
       },
       "qwen9": {
         "correct": 63,
-        "accuracy": 3.9375,
-        "original": 0,
-        "detour": 0,
-        "infeasible": 63
+        "accuracy": 3.9375
       },
       "qwen27": {
         "correct": 146,
-        "accuracy": 9.125,
-        "original": 0,
-        "detour": 0,
-        "infeasible": 146
+        "accuracy": 9.125
       },
       "qwen27-think": {
         "correct": 114,
-        "accuracy": 7.124999999999999,
-        "original": 0,
-        "detour": 0,
-        "infeasible": 114
+        "accuracy": 7.124999999999999
       },
       "qwen-flash": {
         "correct": 157,
-        "accuracy": 9.8125,
-        "original": 52,
-        "detour": 3,
-        "infeasible": 102
+        "accuracy": 9.8125
       },
       "deepseek": {
         "correct": 735,
-        "accuracy": 45.9375,
-        "original": 375,
-        "detour": 232,
-        "infeasible": 128
+        "accuracy": 45.9375
       },
       "kimi": {
         "correct": 766,
-        "accuracy": 47.875,
-        "original": 371,
-        "detour": 255,
-        "infeasible": 140
+        "accuracy": 47.875
       },
       "minimax": {
         "correct": 79,
-        "accuracy": 4.9375,
-        "original": 5,
-        "detour": 3,
-        "infeasible": 71
+        "accuracy": 4.9375
       },
       "gemini": {
         "correct": 1284,
-        "accuracy": 80.25,
-        "original": 600,
-        "detour": 530,
-        "infeasible": 154
+        "accuracy": 80.25
       },
       "gpt": {
         "correct": 1015,
-        "accuracy": 63.4375,
-        "original": 515,
-        "detour": 357,
-        "infeasible": 143
+        "accuracy": 63.4375
       },
       "codex": {
         "correct": 1440,
-        "accuracy": 90.0,
-        "original": 649,
-        "detour": 634,
-        "infeasible": 157
+        "accuracy": 90.0
       },
       "claude-code": {
         "correct": 375,
-        "accuracy": 23.4375,
-        "original": 200,
-        "detour": 42,
-        "infeasible": 133
+        "accuracy": 23.4375
       }
     },
     "skyline": {
@@ -229,93 +193,205 @@ window.board = {
         "PP": 317,
         "GR": 177
       }
+    },
+    "usage": {
+      "constrained": {
+        "qwen-vl": {
+          "input": 5942,
+          "output": 3353,
+          "n": 1600
+        },
+        "qwen9": {
+          "input": 5934,
+          "output": 3691,
+          "n": 1600
+        },
+        "qwen27": {
+          "input": 5945,
+          "output": 346,
+          "n": 1600
+        },
+        "qwen27-think": {
+          "input": 5981,
+          "output": 18585,
+          "n": 1600
+        },
+        "qwen-flash": {
+          "input": 5981,
+          "output": 31634,
+          "n": 1600
+        },
+        "deepseek": {
+          "input": 5194,
+          "output": 27008,
+          "n": 1600
+        },
+        "kimi": {
+          "input": 5951,
+          "output": 8412,
+          "n": 1600
+        },
+        "minimax": {
+          "input": 5915,
+          "output": 34252,
+          "n": 1600
+        },
+        "gemini": {
+          "input": 6818,
+          "output": 15098,
+          "n": 1600
+        },
+        "gpt": {
+          "input": 5214,
+          "output": 2441,
+          "n": 1600
+        },
+        "codex": {
+          "input": 262892,
+          "output": 4533,
+          "n": 1600
+        },
+        "claude-code": {
+          "input": 649422,
+          "output": 31238,
+          "n": 1600
+        }
+      },
+      "skyline": {
+        "qwen9": {
+          "input": 7580,
+          "output": 2053,
+          "n": 1600
+        },
+        "qwen27-think": {
+          "input": 7627,
+          "output": 19310,
+          "n": 1600
+        },
+        "gemini": {
+          "input": 7929,
+          "output": 10870,
+          "n": 1600
+        },
+        "codex": {
+          "input": 281048,
+          "output": 4318,
+          "n": 1600
+        }
+      },
+      "qa": {
+        "qwen-vl": {
+          "input": 2183,
+          "output": 12,
+          "n": 2560
+        },
+        "qwen9": {
+          "input": 2169,
+          "output": 20,
+          "n": 2560
+        },
+        "qwen27": {
+          "input": 2180,
+          "output": 1824,
+          "n": 2560
+        },
+        "qwen27-think": {
+          "input": 2216,
+          "output": 6816,
+          "n": 2560
+        },
+        "qwen-flash": {
+          "input": 2217,
+          "output": 7057,
+          "n": 2560
+        },
+        "deepseek": {
+          "input": 1988,
+          "output": 3619,
+          "n": 2560
+        },
+        "kimi": {
+          "input": 2384,
+          "output": 1145,
+          "n": 2560
+        },
+        "minimax": {
+          "input": 2464,
+          "output": 3142,
+          "n": 2560
+        },
+        "gemini": {
+          "input": 2367,
+          "output": 1734,
+          "n": 2560
+        },
+        "gpt": {
+          "input": 2167,
+          "output": 109,
+          "n": 2560
+        },
+        "codex": {
+          "input": 42199,
+          "output": 444,
+          "n": 2560
+        },
+        "claude-code": {
+          "input": 172546,
+          "output": 7128,
+          "n": 2560
+        }
+      }
     }
   },
   "travelmap": {
     "constrained": {
       "qwen-vl": {
         "correct": 7,
-        "accuracy": 0.43750000000000006,
-        "original": 6,
-        "detour": 0,
-        "infeasible": 1
+        "accuracy": 0.43750000000000006
       },
       "qwen9": {
         "correct": 118,
-        "accuracy": 7.375,
-        "original": 6,
-        "detour": 1,
-        "infeasible": 111
+        "accuracy": 7.375
       },
       "qwen27": {
         "correct": 163,
-        "accuracy": 10.1875,
-        "original": 17,
-        "detour": 0,
-        "infeasible": 146
+        "accuracy": 10.1875
       },
       "qwen27-think": {
         "correct": 300,
-        "accuracy": 18.75,
-        "original": 193,
-        "detour": 38,
-        "infeasible": 69
+        "accuracy": 18.75
       },
       "qwen-flash": {
         "correct": 298,
-        "accuracy": 18.625,
-        "original": 188,
-        "detour": 47,
-        "infeasible": 63
+        "accuracy": 18.625
       },
       "deepseek": {
         "correct": 525,
-        "accuracy": 32.8125,
-        "original": 313,
-        "detour": 129,
-        "infeasible": 83
+        "accuracy": 32.8125
       },
       "kimi": {
         "correct": 692,
-        "accuracy": 43.25,
-        "original": 379,
-        "detour": 184,
-        "infeasible": 129
+        "accuracy": 43.25
       },
       "minimax": {
         "correct": 406,
-        "accuracy": 25.374999999999996,
-        "original": 255,
-        "detour": 84,
-        "infeasible": 67
+        "accuracy": 25.374999999999996
       },
       "gemini": {
         "correct": 1126,
-        "accuracy": 70.375,
-        "original": 562,
-        "detour": 419,
-        "infeasible": 145
+        "accuracy": 70.375
       },
       "gpt": {
         "correct": 1221,
-        "accuracy": 76.3125,
-        "original": 621,
-        "detour": 452,
-        "infeasible": 148
+        "accuracy": 76.3125
       },
       "codex": {
         "correct": 1414,
-        "accuracy": 88.375,
-        "original": 676,
-        "detour": 585,
-        "infeasible": 153
+        "accuracy": 88.375
       },
       "claude-code": {
         "correct": 750,
-        "accuracy": 46.875,
-        "original": 449,
-        "detour": 177,
-        "infeasible": 124
+        "accuracy": 46.875
       }
     },
     "skyline": {
@@ -460,6 +536,154 @@ window.board = {
         "NR": 328,
         "PP": 336,
         "GR": 243
+      }
+    },
+    "usage": {
+      "constrained": {
+        "qwen-vl": {
+          "input": 2623,
+          "output": 2982,
+          "n": 1600
+        },
+        "qwen9": {
+          "input": 2646,
+          "output": 3117,
+          "n": 1600
+        },
+        "qwen27": {
+          "input": 2656,
+          "output": 103,
+          "n": 1600
+        },
+        "qwen27-think": {
+          "input": 2693,
+          "output": 15749,
+          "n": 1600
+        },
+        "qwen-flash": {
+          "input": 2693,
+          "output": 28447,
+          "n": 1600
+        },
+        "deepseek": {
+          "input": 2104,
+          "output": 32515,
+          "n": 1600
+        },
+        "kimi": {
+          "input": 2854,
+          "output": 7284,
+          "n": 1600
+        },
+        "minimax": {
+          "input": 2877,
+          "output": 19601,
+          "n": 1600
+        },
+        "gemini": {
+          "input": 3592,
+          "output": 13108,
+          "n": 1600
+        },
+        "gpt": {
+          "input": 2177,
+          "output": 1472,
+          "n": 1600
+        },
+        "codex": {
+          "input": 130988,
+          "output": 2371,
+          "n": 1599
+        },
+        "claude-code": {
+          "input": 703626,
+          "output": 31107,
+          "n": 1600
+        }
+      },
+      "skyline": {
+        "qwen9": {
+          "input": 2039,
+          "output": 248,
+          "n": 1600
+        },
+        "qwen27-think": {
+          "input": 2086,
+          "output": 12358,
+          "n": 1600
+        },
+        "gemini": {
+          "input": 2260,
+          "output": 7139,
+          "n": 1600
+        },
+        "codex": {
+          "input": 86750,
+          "output": 1274,
+          "n": 1600
+        }
+      },
+      "qa": {
+        "qwen-vl": {
+          "input": 1055,
+          "output": 12,
+          "n": 2688
+        },
+        "qwen9": {
+          "input": 1058,
+          "output": 13,
+          "n": 2688
+        },
+        "qwen27": {
+          "input": 1070,
+          "output": 1065,
+          "n": 2688
+        },
+        "qwen27-think": {
+          "input": 1098,
+          "output": 3174,
+          "n": 2688
+        },
+        "qwen-flash": {
+          "input": 1107,
+          "output": 4034,
+          "n": 2688
+        },
+        "deepseek": {
+          "input": 861,
+          "output": 3912,
+          "n": 2688
+        },
+        "kimi": {
+          "input": 1219,
+          "output": 996,
+          "n": 2688
+        },
+        "minimax": {
+          "input": 1187,
+          "output": 3072,
+          "n": 2688
+        },
+        "gemini": {
+          "input": 1247,
+          "output": 1638,
+          "n": 2688
+        },
+        "gpt": {
+          "input": 1169,
+          "output": 51,
+          "n": 2688
+        },
+        "codex": {
+          "input": 36803,
+          "output": 400,
+          "n": 2688
+        },
+        "claude-code": {
+          "input": 169962,
+          "output": 6427,
+          "n": 2688
+        }
       }
     }
   }

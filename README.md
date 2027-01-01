@@ -4,7 +4,9 @@
 
 [MapTab-C (v6)](https://arxiv.org/abs/2602.18600v6) · [Original MapTab (v5)](https://arxiv.org/abs/2602.18600v5) · [Task explorer](https://ziqiao-shang.github.io/MapTab-Leaderboard/#tasks) · [Mobile preview](assets/mobile-preview.png)
 
-Watch the [72-second demo](assets/film/MapTab.mp4), compare results on MetroMap and TravelMap, or use the globe to find tasks by country. The site supports English and Chinese, light and dark themes, and small screens.
+Watch the [2 min 23 s film](assets/film/MapTab-C.mp4), compare results on MetroMap and TravelMap, or use the globe to find tasks by country. The site supports English and Chinese, light and dark themes, and small screens.
+
+The [video chapters](https://ziqiao-shang.github.io/MapTab-Leaderboard/#film) follow the paper from the Kunming detour through question generation, task design and results. The walkthrough shows why the model loses points at Yuantong Hill and earns full credit for the following step. Switch the site language to read English or Chinese captions. The [author list](https://ziqiao-shang.github.io/MapTab-Leaderboard/#team) follows the paper.
 
 ![MapTab-C homepage with real metro and tourist maps](assets/preview.png)
 
@@ -34,23 +36,45 @@ The diagram shows selected connections. Open the full map for context. The two c
 
 Choose MetroMap or TravelMap. Constrained and Skyline each report exact route accuracy over 1,600 questions per scene using the map and vertex table (Map + Tabular). QA reports accuracy for eight skills across 160 metro maps and 168 tourist maps. Select any score heading to sort the rows.
 
-The second line under each model identifies direct inference or the harness and shows the reasoning setting when recorded. The constrained breakdown uses 720 unchanged routes, 720 detours and 160 infeasible trips per scene. Skyline has results for four settings. The QA ranking covers all eight skills.
+The second line under each model identifies direct inference or the harness and shows the reasoning setting when recorded. Skyline covers four settings. Constrained and QA cover twelve.
+
+**Input / trial** and **Output / trial** give the mean token counts for a question, rounded to whole tokens. For agents, this includes multiple calls within a trial. Codex has usage records for 1,599 of the 1,600 TravelMap constrained questions. Its accuracy includes all 1,600 questions.
 
 ![Leaderboard with model settings and planning accuracy](assets/leaderboard.png)
 
 ## Task diversity
 
-The globe counts each map once and groups the 328 maps by country. The five largest groups appear individually. Others combines the remaining 51 countries. Click a name to rotate the globe or a count to filter the question list. Dots indicate representative country locations.
+The globe counts each map once and groups the 328 maps by country. The five largest groups appear individually. Others combines the remaining 51 countries. Rows are sorted by total map count in descending order, including Others. Choose a scene heading to sort by its count. Click a name to rotate the globe or a count to filter the question list. Dots indicate representative country locations.
 
 ![Map counts for both scenes](assets/diversity.png)
 
-The task explorer includes the 3,200 constrained trips and 5,248 diagnostic questions, plus 3,200 weighted queries for comparison. Each question links back to its local preview command. Run that command from a prepared MapTab-C workspace. Weighted queries require the controls download.
+## Explore the tasks
+
+Search all 24,448 questions by map, place or ID. Select a question to inspect its inputs. Tables load on demand for the selected map. The preview command works in a [MapTab-C workspace](https://github.com/Ziqiao-Shang/MapTab) with the corresponding data splits.
+
+| Split | Contents | Questions |
+| --- | --- | ---: |
+| planning | Constrained planning | 3,200 |
+| qa | Diagnostic QA across eight skills | 5,248 |
+| weighted | Weighted routes and shortest paths on the same endpoint pairs | 6,400 |
+| paired | Shortest paths with and without a vertex table, plus fastest routes without constraints | 9,600 |
+
+The first two splits form the 8,448 benchmark questions. The other splits provide 16,000 comparison questions. Download the controls as well to preview these locally.
+
+## Rebuild the website data
+
+Run the following commands from the website checkout with PyArrow and the [engine dependencies](https://github.com/Ziqiao-Shang/MapTab) installed. The task exporter uses the existing map index to keep the preview filenames stable. The leaderboard exporter requires the manuscript CSVs T1, T2 and A3 and verified per-trial scores. It only publishes aggregate statistics.
+
+~~~sh
+python tools/export_tasks.py --data ../Maptab-C-hug/data --code ../Maptab-C-git
+python tools/export_results.py --inputs /path/to/csv_directory --scores /path/to/verified/scores
+~~~
 
 ## Files and credits
 
 - `index.html`, `assets/site.css` and `assets/site.js` control layout, language and task browsing. The page loads the map previews and scripts locally.
-- `assets/examples.js` runs the Kunming example and video chapters. The original MapTab film and bilingual WebVTT captions are in `assets/film/`.
-- `assets/leaderboard.js` reads `assets/board.js`. To rebuild the snapshot from the manuscript results, run `python tools/export_results.py --inputs /path/to/csv_directory` with T1, T2, T3 and A3 in CSV format.
+- `assets/examples.js` runs the Kunming example and video chapters. The narrated MapTab-C film and bilingual WebVTT captions are in `assets/film/`. The synthetic English narration uses the [Piper Lessac voice](https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/lessac/medium).
+- `assets/leaderboard.js` reads `assets/board.js`. The task explorer reads `assets/tasks.js` and the per-map tables in `assets/samples/`.
 - `assets/globe.js` computes map counts from `assets/tasks.js`. The land mask in `assets/land.js` uses [Natural Earth land at 1:110m](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/).
 - `assets/maps/` contains display previews. Use the original PNGs from the dataset for evaluation. Map rights remain with their owners.
 - The layout draws inspiration from [Embodied First Exam](https://www.embodied-first-exam.ai/). Model and navigation icons come from [Lobe Icons](https://github.com/lobehub/lobe-icons) under the [MIT license](assets/icons/LICENSE). Fonts are distributed with the Inter and Noto license files in the assets directory.

@@ -45,17 +45,25 @@ function setupMap(){
  sortedCountries.slice(0,5).forEach(r=>topCodes.add(r.code));
  showCoverage();renderGlobe();
 }
+let geoOrder='total';
 function showCoverage(){
  if(!sortedCountries.length)return;
  const rows=sortedCountries.slice(0,5),rest=sortedCountries.slice(5);
  const count=key=>rest.reduce((n,r)=>n+r[key],0);
  rows.push({code:'other',metromap:count('metromap'),travelmap:count('travelmap'),total:count('total')});
+ rows.sort((a,b)=>b[geoOrder]-a[geoOrder]||b.total-a.total||a.code.localeCompare(b.code));
  const n=byCountry.size;
  $('geoIntro').replaceChildren(el('h3',L('328 maps across '+n+' countries',n+' 个国家，328 张地图')),
   el('p',L('160 metro networks and 168 tourist maps. Each map counts once, regardless of how many questions it supports.','包括 160 张地铁图和 168 张景区图。每张地图只统计一次，与题目数量无关。')));
  const list=$('locations');list.replaceChildren();
  const head=el('div',undefined,'country headerRow');
- for(const txt of [L('Country','国家'),'MetroMap','TravelMap',L('Total','合计')])head.append(el('span',txt));
+ head.append(el('span',L('Country','国家')));
+ for(const [key,name] of [['metromap','MetroMap'],['travelmap','TravelMap'],['total',L('Total','合计')]]){
+  const btn=el('button',name+(geoOrder===key?' ↓':''));
+  btn.dataset.order=key;btn.setAttribute('aria-pressed',geoOrder===key);
+  btn.onclick=()=>{geoOrder=key;showCoverage();document.querySelector('[data-order="'+key+'"]').focus({preventScroll:true})};
+  head.append(btn);
+ }
  list.append(head);
  for(const r of rows){
   const line=el('div',undefined,'country'),name=countryName(r.code),btn=el('button',name);
