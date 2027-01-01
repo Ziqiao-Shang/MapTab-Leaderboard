@@ -80,6 +80,31 @@ $('network').addEventListener('click',e=>{
  }
 });
 const movie=$('movie');
+// Some Chromium builds decode H.264 video without decoding the AAC audio.
+const sources=movie.querySelectorAll('source');
+if(!movie.canPlayType('audio/mp4; codecs="mp4a.40.2"') && movie.canPlayType('video/webm; codecs="vp9, opus"')){
+ movie.insertBefore(sources[1],sources[0]);
+ movie.load();
+}
+function soundLabel(){
+ const silent=movie.muted||movie.volume===0;
+ $('soundLabel').textContent=movie.paused?L('Play with sound','有声播放'):
+  silent?L('Unmute','开启声音'):L('Mute','静音');
+}
+function playNarration(){
+ ++requestedChapter;
+ movie.removeAttribute('aria-busy');
+ movie.muted=false;
+ if(movie.volume===0)movie.volume=1;
+ if(movie.paused)movie.play().catch(soundLabel);
+}
+$('watch').addEventListener('click',playNarration);
+$('sound').onclick=()=>{
+ if(!movie.paused&&!movie.muted&&movie.volume>0)movie.muted=true;
+ else playNarration();
+};
+for(const id of ['listen','alternate'])$(id).onclick=()=>movie.pause();
+for(const event of ['volumechange','play','pause','ended'])movie.addEventListener(event,soundLabel);
 let tracksReady=false;
 function captions(){
  for(const track of movie.textTracks)track.mode=track.language===(zh?'zh':'en')?'showing':'disabled';
@@ -89,7 +114,7 @@ movie.addEventListener('loadedmetadata',()=>{tracksReady=true;captions()});
 // the entire MP4 for a range request, so keep that response as a seekable blob.
 let requestedChapter=0,seekSource;
 async function chapterSource(){
- const url=movie.querySelector('source').src;
+ const url=movie.currentSrc||movie.querySelector('source').src;
  const response=await fetch(url,{headers:{Range:'bytes=0-0'}});
  if(response.status===200)return URL.createObjectURL(await response.blob());
  return url;

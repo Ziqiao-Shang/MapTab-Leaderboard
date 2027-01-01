@@ -1,4 +1,4 @@
-@font-face{font-family:MapCJK;src:url(map-zh.woff?v=3) format("woff");font-display:swap;unicode-range:U+0080-FFFF}
+@font-face{font-family:MapCJK;src:url(map-zh.woff?v=4) format("woff");font-display:swap;unicode-range:U+0080-FFFF}
 @font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{--ink:#10151c;--muted:#4d5764;--accent:#b33d0e;--bg:white;--veil:#f5f7fa;--glass:#ffffffd9;--line:#dfe3e7;--grid:#333e500e;--bar:#fc784023;--shade:rgb(31 49 65 / .09);color-scheme:light;scroll-behavior:smooth;scroll-padding-top:95px}
 :root.dark{--ink:#fafbff;--muted:#b9c3ce;--accent:#ff9b63;--bg:#101418;--veil:#171c22;--glass:#14191fdf;--line:#373c45;--grid:#ffffff0c;--bar:#ffac6929;--shade:#0003;color-scheme:dark}
@@ -86,6 +86,19 @@ code{font-family:ui-monospace,'SFMono-Regular',Consolas,monospace}
 .stats b{font-size:clamp(36px,4.5vw,62px);letter-spacing:-.065em;line-height:1.25;font-weight:710}
 .stats span{color:var(--muted);font-size:16px}
 #film{margin:65px auto 0;max-width:1000px}
+#film .filmAudio,.voiceLinks{display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+#film .filmAudio{justify-content:space-between;margin-bottom:15px}
+#film .voiceLinks{color:var(--muted);font-size:13px}
+.voiceLinks a{font-weight:570;color:var(--ink)}
+.voiceLinks a:hover{text-decoration:underline}
+#sound{display:inline-flex;align-items:center}
+#sound svg{width:17px;height:17px}
+@media(max-width:600px){
+ #film .filmAudio{margin-bottom:12px;gap:9px}
+ #film .voiceLinks{gap:12px;font-size:12px}
+ #film .voiceLinks span{display:none}
+ #sound{height:36px;padding:0 12px;font-size:13px}
+}
 #movie::cue{font:clamp(12px,1.35vw,18px)/1.2 Inter,"PingFang SC","Microsoft YaHei",MapCJK,sans-serif;background-color:#111c;color:white}
 #movie{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:20px;box-shadow:0 14px 28px var(--shade);background:#111}
 #chapters{display:flex;justify-content:space-between;gap:10px;margin-top:18px}

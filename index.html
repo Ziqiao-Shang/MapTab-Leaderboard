@@ -7,12 +7,12 @@
 <title>MapTab-C · Multimodal Planning Under Constraints</title>
 <link rel="icon" href="assets/mark.svg">
 <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=atlas3">
-<script defer src="assets/board.js?v=atlas3"></script><script defer src="assets/land.js?v=atlas3"></script>
-<script defer src="assets/site.js?v=atlas3"></script>
-<script defer src="assets/leaderboard.js?v=atlas3"></script>
-<script defer src="assets/examples.js?v=atlas3"></script>
-<script defer src="assets/globe.js?v=atlas3"></script>
+<link rel="stylesheet" href="assets/site.css?v=atlas4">
+<script defer src="assets/board.js?v=atlas4"></script><script defer src="assets/land.js?v=atlas4"></script>
+<script defer src="assets/site.js?v=atlas4"></script>
+<script defer src="assets/leaderboard.js?v=atlas4"></script>
+<script defer src="assets/examples.js?v=atlas4"></script>
+<script defer src="assets/globe.js?v=atlas4"></script>
 </head>
 <body>
 <nav>
@@ -36,7 +36,7 @@
 <div class="terminal"><i>$</i><code id="cmd">python run_ui.py --port 7860</code><button class="round" id="copy" aria-label="Copy command" data-aria="复制命令"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="3"/><path d="M5 16H4V4h12v1"/></svg></button></div>
 <div class="buttons"><a class="pill primary" href="#leaderboard" data-z="查看排行榜　→">See the leaderboard　→</a>
 <a class="pill" href="#examples" data-z="体验三类题目">Try the examples</a>
-<a class="pill" href="#film"><svg viewBox="0 0 24 24"><path d="M6 4L20 12L6 20Z"/></svg><span data-z="演示视频">Watch demo</span></a>
+<a class="pill" id="watch" href="#film"><svg viewBox="0 0 24 24"><path d="M6 4L20 12L6 20Z"/></svg><span data-z="演示视频">Watch demo</span></a>
 <a class="pill" href="https://arxiv.org/abs/2602.18600v6">arXiv v6 ↗</a></div>
 <form id="quick" class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="q" type="search" aria-label="Search tasks" data-aria="搜索题库" placeholder="Search 24,448 tasks"><button aria-label="Search" data-aria="搜索">→</button></form>
 <div class="news"><b data-z="最新动态">What's new</b><div>
@@ -53,8 +53,18 @@
 <a href="#leaderboard"><b>12</b><span data-z="类实验设置">model settings</span></a>
 </div>
 <section id="film" aria-label="Benchmark video" data-aria="基准介绍视频">
+<div class="filmAudio">
+<button class="pill primary" type="button" id="sound">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></svg>
+<span id="soundLabel">Play with sound</span></button>
+<div class="voiceLinks"><span data-z="英文 AI 女声">English AI narration</span>
+<a id="listen" href="assets/film/MapTab-C-en.mp3" target="_blank" rel="noopener" aria-label="Listen to the narration in MP3" data-aria="单独播放 MP3 旁白">MP3 ↗</a>
+<a id="alternate" href="assets/film/MapTab-C.webm" target="_blank" rel="noopener" aria-label="Open the alternative video in WebM" data-aria="打开备用 WebM 视频">WebM ↗</a>
+</div>
+</div>
 <video id="movie" width="1920" height="1080" controls playsinline preload="none" poster="assets/film/poster.jpg?v=3" aria-label="MapTab-C explained in 2 minutes 23 seconds" data-aria="2 分 23 秒了解 MapTab-C">
-<source src="assets/film/MapTab-C.mp4" type="video/mp4">
+<source src="assets/film/MapTab-C.mp4?v=stereo1" type="video/mp4">
+<source src="assets/film/MapTab-C.webm" type="video/webm">
 <track kind="captions" srclang="en" label="English" src="assets/film/en.vtt?v=3" default>
 <track kind="captions" srclang="zh" label="简体中文" src="assets/film/zh.vtt?v=3">
 </video>

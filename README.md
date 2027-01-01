@@ -6,7 +6,7 @@
 
 Watch the [2 min 23 s film](assets/film/MapTab-C.mp4), compare results on MetroMap and TravelMap, or use the globe to find tasks by country. The site supports English and Chinese, light and dark themes, and small screens.
 
-The [video chapters](https://ziqiao-shang.github.io/MapTab-Leaderboard/#film) follow the paper from the Kunming detour through question generation, task design and results. The walkthrough shows why the model loses points at Yuantong Hill and earns full credit for the following step. Switch the site language to read English or Chinese captions. The [author list](https://ziqiao-shang.github.io/MapTab-Leaderboard/#team) follows the paper.
+The [video chapters](https://ziqiao-shang.github.io/MapTab-Leaderboard/#film) follow the paper from the Kunming detour through question generation, task design and results. The walkthrough shows why the model loses points at Yuantong Hill and earns full credit for the following step. Choose **Play with sound** to hear the English AI voice. Switch the site language for English or Chinese captions. For devices without AAC audio support, open the [WebM video with Opus audio](assets/film/MapTab-C.webm) or [listen to the MP3 narration](assets/film/MapTab-C-en.mp3). The [author list](https://ziqiao-shang.github.io/MapTab-Leaderboard/#team) follows the paper.
 
 ![MapTab-C homepage with real metro and tourist maps](assets/preview.png)
 

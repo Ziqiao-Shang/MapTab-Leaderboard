@@ -152,7 +152,7 @@ function language(){
  $('text').placeholder=L('Map, place or question','地图名、地点或题目');
  for(const id of ['text'])$(id).setAttribute('aria-label',$(id).placeholder);
  $('q').placeholder=L('Search 24,448 tasks','搜索 24,448 道题');
- setMotion();selectTable();example();showCoverage();
+ setMotion();soundLabel();selectTable();example();showCoverage();
  if(window.catalog)cards();
  if(tracksReady)captions();
 }
