@@ -1,107 +1,224 @@
 WEBVTT
 
-00:00:00.250 --> 00:00:05.048
-In Kunming, the fastest route costs four
-hundred and one. You have four hundred.
+00:00:00.740 --> 00:00:02.348
+Fancy a day in Kunming?
 
-00:00:05.148 --> 00:00:09.343
-You only go over budget at the last
-step. So when do you need to turn?
+00:00:02.348 --> 00:00:05.503
+Let's head from Daguan
+Park to Guandu Old Town.
 
-00:00:09.443 --> 00:00:13.440
-Right at the start. Taking the first
-turn leaves too little money to finish.
+00:00:05.603 --> 00:00:08.869
+We have a budget of 400.
+Which way would you go?
 
-00:00:14.030 --> 00:00:18.391
-MapTab-C tests whether models can
-anticipate decisions like this.
+00:00:08.969 --> 00:00:11.418
+The fastest route costs 401.
 
-00:00:18.491 --> 00:00:23.074
-We start with 160 metro maps and 168 tourist maps.
+00:00:11.418 --> 00:00:14.058
+We go over budget on the very last step.
 
-00:00:23.174 --> 00:00:28.475
-We check each direct connection against an edge
-table, then match each location to its attributes.
+00:00:14.158 --> 00:00:16.476
+Could we take a cheaper turn along the way?
 
-00:00:28.575 --> 00:00:33.715
-Our engine solves each trip twice, first without
-restrictions, then with three constraints.
+00:00:16.576 --> 00:00:20.360
+Well, by the first stop, we've spent 55.
 
-00:00:33.815 --> 00:00:40.522
-Every stop must be open, comfort must exceed
-0.4, and the total cost must stay within budget.
+00:00:20.360 --> 00:00:22.222
+That leaves us 345.
 
-00:00:40.622 --> 00:00:45.424
-An independent verifier solves the trip again
-and checks the time and cost at each step.
+00:00:22.322 --> 00:00:26.822
+From here, even the cheapest
+way to finish costs 346.
 
-00:00:46.014 --> 00:00:51.026
-Of 3,200 planning questions, half
-the solvable trips require a detour.
+00:00:26.922 --> 00:00:28.072
+We're just one short.
 
-00:00:51.126 --> 00:00:56.307
-The other half keep the original route.
-For 320 more trips, no route works.
+00:00:28.072 --> 00:00:31.349
+And the only time we could change
+course was right at the start.
 
-00:00:56.407 --> 00:01:00.293
-What if a model can read a table,
-but struggles to connect it to a map?
+00:00:32.129 --> 00:00:33.753
+What if we just count steps?
 
-00:01:00.393 --> 00:01:04.720
-We test eight skills separately, with
-two questions per skill on every map.
+00:00:33.753 --> 00:00:36.637
+This shortcut goes straight
+through a closed market.
 
-00:01:04.820 --> 00:01:08.949
-That gives us 5,248 diagnostic questions.
+00:00:36.737 --> 00:00:38.940
+A map shows which places connect.
 
-00:01:09.539 --> 00:01:13.819
-Back in Kunming, the three-step
-shortcut passes through a closed market.
+00:00:38.940 --> 00:00:42.185
+To see which ones are open,
+we need the table too.
 
-00:01:13.919 --> 00:01:20.598
-The fastest route breaks the budget. Going via Western
-Hills takes six steps and costs exactly four hundred.
+00:00:42.285 --> 00:00:44.596
+That's the challenge behind MapTab-C.
 
-00:01:20.698 --> 00:01:27.370
-Gemini picked that optimal route, but
-reported a travel time of 255 instead of 285.
+00:00:44.596 --> 00:00:47.420
+Find the fastest route that
+meets every condition.
 
-00:01:27.470 --> 00:01:31.344
-At step three, a third connection
-makes Yuantong Hill a junction.
+00:00:47.520 --> 00:00:50.385
+Stay within budget, visit only open places,
 
-00:01:31.444 --> 00:01:35.504
-The model counted the base time
-of 33, but missed a delay of 30.
+00:00:50.385 --> 00:00:53.217
+and keep comfort above 0.40 at every stop.
 
-00:01:35.604 --> 00:01:40.704
-At the next step, both records add
-72. The earlier error carries forward.
+00:00:53.317 --> 00:00:56.021
+This time, let's turn
+toward the Western Hills.
 
-00:01:40.804 --> 00:01:46.241
-Our rubric gives that step full credit. It also
-catches a missing neighbor at the destination.
+00:00:56.021 --> 00:00:59.079
+We make it to the old town with exactly 400.
 
-00:01:46.341 --> 00:01:51.568
-The route earns full marks. The complete
-answer scores 90.12 out of a hundred.
+00:00:59.859 --> 00:01:02.705
+So how do we tell if a
+model actually plans ahead,
 
-00:01:52.158 --> 00:01:57.913
-Across twelve settings, models did best when
-both connections and attributes came in tables.
+00:01:02.705 --> 00:01:04.279
+or just gets lucky?
 
-00:01:58.013 --> 00:02:03.687
-Replacing the edge table with a map cut mean
-accuracy from about 72 percent to 34 percent.
+00:01:04.379 --> 00:01:07.688
+In our data engine,
+researchers can choose maps
 
-00:02:03.787 --> 00:02:08.973
-Even with both tables, adding a map hurt
-accuracy in sixteen of twenty-four comparisons.
+00:01:07.688 --> 00:01:09.413
+and set how often a detour is needed.
 
-00:02:09.073 --> 00:02:15.988
-With a map and location table, accuracy fell from
-37 percent to 24 percent when a detour was required.
+00:01:09.513 --> 00:01:12.266
+For each trip, a solver
+finds the fastest route,
 
-00:02:16.088 --> 00:02:21.622
-MapTab-C shows both when a plan fails, and
-what can go wrong even when the route is right.
+00:01:12.266 --> 00:01:14.630
+then solves it again with the constraints.
+
+00:01:14.730 --> 00:01:16.959
+A separate program checks the answer,
+
+00:01:16.959 --> 00:01:19.498
+right down to the time
+and cost of each step.
+
+00:01:19.598 --> 00:01:21.892
+Across 3,200 planning questions,
+
+00:01:21.892 --> 00:01:24.505
+some trips have no feasible route at all.
+
+00:01:24.605 --> 00:01:28.067
+Of the trips we can finish,
+exactly half require a detour.
+
+00:01:28.067 --> 00:01:31.040
+Guessing the fastest route
+works on the other half.
+
+00:01:31.820 --> 00:01:35.568
+Back in Kunming, Gemini 4
+Hydrogen picked the right route.
+
+00:01:35.568 --> 00:01:37.350
+But look at the travel time.
+
+00:01:37.450 --> 00:01:39.717
+It reported 255.
+
+00:01:39.717 --> 00:01:44.194
+The trip actually takes 285.
+Where did thirty go?
+
+00:01:44.294 --> 00:01:46.126
+Let's try a smaller question.
+
+00:01:46.126 --> 00:01:49.440
+How many places connect
+directly to Yuantong Hill?
+
+00:01:49.540 --> 00:01:50.726
+Two are on our route.
+
+00:01:50.726 --> 00:01:54.060
+The third is Nanqiang Market,
+just off the route.
+
+00:01:54.160 --> 00:01:55.636
+That makes this a junction.
+
+00:01:55.636 --> 00:01:58.633
+The table says to add 30
+extra time units here.
+
+00:01:58.733 --> 00:02:02.086
+At step three, the model
+counted only the base time.
+
+00:02:02.086 --> 00:02:04.007
+That's where the gap begins.
+
+00:02:04.107 --> 00:02:07.407
+On the next step, both totals go up by 72.
+
+00:02:07.407 --> 00:02:10.461
+The model gets full credit
+for that calculation.
+
+00:02:10.561 --> 00:02:13.569
+Our rubric separates the route
+from the work behind it.
+
+00:02:13.569 --> 00:02:16.091
+A perfect route can still hide mistakes.
+
+00:02:16.191 --> 00:02:17.869
+To test individual skills,
+
+00:02:17.869 --> 00:02:22.120
+we also ask over five thousand questions
+across the same collection of maps.
+
+00:02:22.220 --> 00:02:23.562
+They test eight skills,
+
+00:02:23.562 --> 00:02:26.930
+from spotting a connection to matching
+a place with its table entry.
+
+00:02:27.710 --> 00:02:30.516
+How much does it matter where
+the connections are shown?
+
+00:02:30.516 --> 00:02:33.425
+We tested twelve settings
+on two kinds of maps.
+
+00:02:33.525 --> 00:02:37.315
+With both tables, average
+accuracy was nearly 72%.
+
+00:02:37.315 --> 00:02:41.052
+Replacing the connection table
+with a map cut it to 34%.
+
+00:02:41.152 --> 00:02:43.808
+Even adding the map alongside both tables
+
+00:02:43.808 --> 00:02:46.535
+hurt accuracy in 16 of 24 comparisons.
+
+00:02:46.635 --> 00:02:49.333
+And remember that first turn?
+
+00:02:49.333 --> 00:02:54.916
+With a map and a location table, accuracy fell
+from 37% to 24% when a detour was necessary.
+
+00:02:55.016 --> 00:02:56.274
+Try the trip yourself.
+
+00:02:56.274 --> 00:02:59.780
+Give us one more unit, and see
+how the best route changes.
+
+00:02:59.880 --> 00:03:03.510
+Then build a challenge of your own
+with the MapTab-C data engine.

@@ -4,9 +4,9 @@
 
 [MapTab-C (v6)](https://arxiv.org/abs/2602.18600v6) · [Original MapTab (v5)](https://arxiv.org/abs/2602.18600v5) · [Task explorer](https://ziqiao-shang.github.io/MapTab-Leaderboard/#tasks) · [Mobile preview](assets/mobile-preview.png)
 
-Watch the [2 min 23 s film](assets/film/MapTab-C.mp4), compare results on MetroMap and TravelMap, or use the globe to find tasks by country. The site supports English and Chinese, light and dark themes, and small screens.
+Watch the [3 min 06 s film](assets/film/MapTab-C.mp4), compare results on MetroMap and TravelMap, or use the globe to find tasks by country. The site supports English and Chinese, light and dark themes, and small screens.
 
-The [video chapters](https://ziqiao-shang.github.io/MapTab-Leaderboard/#film) follow the paper from the Kunming detour through question generation, task design and results. The walkthrough shows why the model loses points at Yuantong Hill and earns full credit for the following step. Choose **Play with sound** to hear the English AI voice. Switch the site language for English or Chinese captions. For devices without AAC audio support, open the [WebM video with Opus audio](assets/film/MapTab-C.webm) or [listen to the MP3 narration](assets/film/MapTab-C-en.mp3). The [author list](https://ziqiao-shang.github.io/MapTab-Leaderboard/#team) follows the paper.
+Why does a trip that goes over budget on the last step require a detour at the very first turn? The [film](https://ziqiao-shang.github.io/MapTab-Leaderboard/#film) follows one Kunming trip through route selection, the data engine, a real model response and the experimental findings. Choose **Play with sound** for English AI narration and an original instrumental score. Switch the site language for English or Chinese captions. For devices without AAC audio support, open the [WebM video with Opus audio](assets/film/MapTab-C.webm) or [listen to the MP3 soundtrack](assets/film/MapTab-C-en.mp3). The [author list](https://ziqiao-shang.github.io/MapTab-Leaderboard/#team) follows the paper.
 
 ![MapTab-C homepage with real metro and tourist maps](assets/preview.png)
 
