@@ -97,3 +97,7 @@ nav{max-width:1320px;box-shadow:0 3px 24px #182e3910}
 @media(max-width:1100px){.front{gap:3%}.choices button{font-size:11px}.lead p{font-size:16px}.buttons .pill{padding:8px 12px;font-size:13px}#home .stats a{gap:5px;flex-direction:column}}
 @media(max-width:900px){.front{grid-template-columns:1fr;gap:36px;max-width:660px}.lead p,.lead h2{max-width:none}#home{padding:108px 0 0}#home .stats{margin:40px auto 0}.choices button{font-size:13px}#home .stats span{font-size:12px}.lead h1{font-size:76px}}
 @media(max-width:580px){.eyebrow{font-size:9px;gap:7px}.lead h1{font-size:62px;margin:14px 0}.lead h2{font-size:22px}.lead p{font-size:15px;margin:12px 0}.buttons{margin-top:18px;gap:6px}.buttons .pill{font-size:12px;padding:8px 10px;min-height:35px}.demoTop{font-size:13px;padding:12px}.demoTop span{font-size:11px}.choices{padding:12px 9px 0;gap:4px}.choices button{font-size:10px;gap:4px;min-height:45px}.choices i{font-size:11px}#outcome{font-size:11px;gap:9px;padding:14px 11px}#outcome b{white-space:nowrap}#home .stats{grid-template-columns:1fr 1fr;row-gap:24px;margin-top:30px}#home .stats a:nth-child(3){border:0}.front{gap:26px}.map-label{font-size:13px}#start .terminal{max-width:100%}#start code{font-size:12px}}
+
+@media (max-width: 450px) {
+  #home .buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
