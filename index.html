@@ -7,8 +7,8 @@
 <title>MapTab-C · Multimodal Planning Under Constraints</title>
 <link rel="icon" href="assets/mark.svg">
 <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css">
-<script defer src="assets/board.js"></script><script defer src="assets/site.js"></script>
+<link rel="stylesheet" href="assets/site.css?v=map-tabular">
+<script defer src="assets/board.js?v=map-tabular"></script><script defer src="assets/site.js?v=map-tabular"></script>
 </head>
 <body>
 <nav>
@@ -70,11 +70,14 @@
 <div class="wrap">
 <section id="leaderboard">
 <p class="over" data-z="01　实验结果">01　RESULTS</p><h2 data-z="排行榜">Leaderboard</h2>
-<div class="tools"><div class="switch" id="which"><button data-tab="T1" data-z="约束规划">Constrained</button><button data-tab="T3" data-z="改道">Detours</button><button data-tab="T2" data-z="问答">QA</button><button data-tab="T4" data-z="过程诊断">Rubric</button><button data-tab="A3" data-z="多目标与最短路">Skyline & shortest</button><button data-tab="A4" data-z="分辨率">Resolution</button></div>
-<div class="switch" id="domain"><button data-domain="metromap">MetroMap</button><button data-domain="travelmap">TravelMap</button></div></div>
-<div class="row"><div id="explain"></div><select id="metric" aria-label="Metric" data-aria="指标"></select></div>
-<div class="scroll" tabindex="0"><table id="board"></table></div>
-<p class="note" data-z="点击列名排序。Rubric 满分为 100，First 以步为单位，其余项为百分比。">Select a column to sort. Rubric scores are out of 100. First is measured in steps. Other values are percentages.</p>
+<div class="tools"><div class="switch" id="which" role="group" aria-label="Task" data-aria="任务">
+<button data-tab="constrained" data-z="约束规划">Constrained</button>
+<button data-tab="skyline" data-z="加权规划">Skyline</button>
+<button data-tab="qa" data-z="诊断问答">QA</button></div>
+<div class="switch" id="domain" role="group" aria-label="Scene" data-aria="场景"><button data-domain="metromap">MetroMap</button><button data-domain="travelmap">TravelMap</button></div></div>
+<div class="row"><div id="explain"></div></div>
+<div class="scroll" tabindex="0"><table id="board" aria-describedby="explain"></table></div>
+<p class="note" data-z="点击列名排序。每列最高分以粗体标出。">Select a column to sort. The highest score in each column is in bold.</p>
 </section>
 <section id="tasks">
 <p class="over" data-z="02　题库">02　COLLECTION</p><h2 data-z="浏览题目">Explore the tasks</h2>

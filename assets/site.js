@@ -30,62 +30,56 @@ $('copy').onclick=()=>copy('cmd','copy');$('copyRef').onclick=()=>copy('cite','c
 $('menu').onclick=()=>$('menu').setAttribute('aria-expanded',$('links').classList.toggle('show'));
 $('links').onclick=()=>{$('links').classList.remove('show');$('menu').setAttribute('aria-expanded',false)};
 const labels={'qwen-vl':'Qwen3-VL-8B-Instruct',qwen9:'Qwen3.5-9B',qwen27:'Qwen3.8-27B (no thinking)','qwen27-think':'Qwen3.8-27B (thinking)','qwen-flash':'Qwen3.8-Flash',deepseek:'DeepSeek-V4.1-Flash',kimi:'Kimi K3.1 Pro',minimax:'MiniMax-M3.1-Flash',gemini:'Gemini 4 Hydrogen',gpt:'GPT-6.2-Sol (medium)',codex:'Codex','claude-code':'Claude Code'};
-let tab='T1',domain='metromap',sort='',asc=false;
+let tab='constrained',domain='metromap',sort='accuracy',asc=false;
 function selectTable(){
  for(const btn of document.querySelectorAll('.switch button'))btn.setAttribute('aria-pressed',btn.dataset.tab===tab||btn.dataset.domain===domain);
- const metrics=[...new Set(window.board[tab].map(a=>a[2]))];
- const sel=$('metric');const selected=sel.value;
- sel.replaceChildren(...metrics.map(key=>new Option(key.replaceAll('_',' '),key)));
- if(metrics.includes(selected))sel.value=selected;
- sel.hidden=metrics.length<=1||tab==='T4';
  draw();
 }
 function draw(){
- const metric=$('metric').value, values=new Map(), heads=new Set();
- const txt={
- T1:L('Every setting includes a vertex table. Compare the map, edge table and combined inputs.','三组都提供点表，分别补充地图、边表，或两者一起提供。'),
- T3:L('Each column covers 720 trips. SP minimizes steps and C minimizes time under constraints. M is the map and V is the vertex table.','每列 720 道题。SP 求最少步数，C 求约束下的最短用时。M 表示地图，V 表示点表。'),
- T2:L('Accuracy by skill. Hover over a heading for the full skill name.','分能力统计正确率。将鼠标悬停在表头可查看全称。'),
- T4:L('Full is the share passing every check. First shows the average step of the first recorded error.','Full 是整份核验通过率。First 是首次出错的平均步数，单位为步。'),
- A3:L('SP uses the fewest segments. Skyline minimizes weighted cost.','SP 比较路段数量，Skyline 比较四项指标的加权代价。'),
- A4:L('200 matched tasks per domain at five square image sizes.','每个场景的同一批 200 道题分别使用五种正方形图像。')};
- $('explain').textContent=txt[tab];
- for(let [model,col,m,num,n,total] of window.board[tab]){
-  if(tab==='A3'){if(!model.startsWith(domain+'/'))continue;model=model.split('/')[1]}
-  else{if(col.split('/')[0]!==domain)continue;col=col.split('/')[1]}
-  if(tab==='T4')col=m;else if(metric!==m)continue;
-  if(!values.has(model))values.set(model,new Map());
-  values.get(model).set(col,{num,n,total});heads.add(col);
- }
- const names={...Object.fromEntries(['SP-M','SP-MV','C-MV'].flatMap(k=>[['Same '+k,L('Same · ','原路 · ')+k],['Change '+k,L('Detour · ','改道 · ')+k]])),image:L('Map','地图'),table:L('Edges','边表'),both:L('Both','两者'),Verified_Success:'Full',Mean_First_Error_Step:'First'};
- const long={VP:L('Visual perception','视觉感知'),SL:L('Spatial localization','空间定位'),TU:L('Table understanding','表格理解'),CA:L('Cross-modal alignment','图文对齐'),GT:L('Graph topology','图拓扑推理'),NR:L('Numerical reasoning','数值推理'),PP:L('Path planning','路径规划'),GR:L('Global reasoning','全局推理')};
- const head=c=>tab==='A4'?c+' px':tab==='A3'?(c.startsWith('sp/')?'SP':'Skyline')+' · '+names[c.split('/')[1]]:names[c]||c;
- const table=$('board'),tr=el('tr'),list=[...heads];
- if(tab==='A4')list.sort((a,b)=>Number(a)-Number(b));
- if(!heads.has(sort))sort=tab==='T3'?'Change C-MV':heads.has('image')?'image':list[0];
+ const rows=Object.entries(window.board[domain][tab]);
+ const isQA=tab==='qa';
+ const headings=isQA?{
+  VP:L('Visual perception','视觉感知'),SL:L('Spatial localization','空间定位'),
+  TU:L('Table understanding','表格理解'),CA:L('Cross-modal alignment','跨模态对齐'),
+  GT:L('Graph topology','图拓扑推理'),NR:L('Numerical reasoning','数值推理'),
+  PP:L('Path planning','路径规划'),GR:L('Global reasoning','全局推理')
+ }:{accuracy:L('Route accuracy','路线准确率')};
+ const columns=Object.keys(headings);
+ if(!columns.includes(sort))sort=columns[0];
+ const descriptions={
+  constrained:L('Map + Tabular · Find the fastest route that meets all constraints, or report that none exists.','地图 + 点表 · 找出满足全部约束的最快路线，或判定无解。'),
+  skyline:L('Map + Tabular · Find the route with the lowest weighted cost.','地图 + 点表 · 找出加权代价最低的路线。'),
+  qa:L('Accuracy on each of the eight diagnostic skills.','分别统计八项能力的问答准确率。')
+ };
+ $('explain').textContent=descriptions[tab];
+ const table=$('board'),header=el('thead'),tr=el('tr'),body=el('tbody');
+ table.className=isQA?'skills':'routes';
  tr.append(el('th',L('Model or harness','模型或框架')));
  const best={};
- for(const c of list){const th=el('th'),btn=el('button',head(c)+(sort===c?(asc?' ↑':' ↓'):''));
-  if(long[c])btn.title=long[c];
+ for(const c of columns){
+  const th=el('th'),btn=el('button',headings[c]);
+  th.scope='col';
   if(c===sort)th.setAttribute('aria-sort',asc?'ascending':'descending');
-  btn.onclick=()=>{asc=sort===c?!asc:false;sort=c;draw()};th.append(btn);tr.append(th);
-  best[c]=Math.max(...[...values.values()].map(v=>v.get(c)?.num??-1));
+  btn.onclick=()=>{asc=sort===c?!asc:false;sort=c;draw()};
+  th.append(btn);tr.append(th);
+  best[c]=Math.max(...rows.map(([,row])=>row[c]));
  }
- const body=el('tbody'),header=el('thead');header.append(tr);table.replaceChildren(header,body);
- for(const [id,r] of [...values].sort((a,b)=>{let x=a[1].get(sort)?.num,y=b[1].get(sort)?.num;return x==null?(y==null?0:1):y==null?-1:(x-y)*(asc?1:-1)})){
+ header.append(tr);
+ rows.sort(([,a],[,b])=>(a[sort]-b[sort])*(asc?1:-1));
+ for(const [id,row] of rows){
   const line=el('tr');line.append(el('td',labels[id]||id));
-  for(const c of list){const td=el('td'),z=r.get(c);
-   if(!z)td.textContent='—';
-   else if(z.num===null)td.append(el('small',z.n===z.total?'—':fmt(z.n)+' / '+fmt(z.total)));
-   else{const step=c==='Mean_First_Error_Step',s=el('span',z.num.toFixed(2)+(step||metric==='Rubric_Score'?'':'%'),!step&&z.num===best[c]?'best':'');
-    s.style.setProperty('--pct',(step?0:Math.max(0,Math.min(100,z.num)))+'%');td.append(s)}
-   line.append(td)
-  }body.append(line)
+  for(const c of columns){
+   const td=el('td'),value=row[c];
+   const score=el('span',value.toFixed(2)+'%',value===best[c]?'best':'');
+   score.style.setProperty('--pct',value+'%');
+   td.append(score);line.append(td);
+  }
+  body.append(line);
  }
+ table.replaceChildren(header,body);
 }
 $('which').onclick=e=>{if(e.target.dataset.tab){tab=e.target.dataset.tab;sort='';asc=false;selectTable()}};
 $('domain').onclick=e=>{if(e.target.dataset.domain){domain=e.target.dataset.domain;selectTable()}};
-$('metric').onchange=draw;
 let index=[],page=0;const pageSize=6;
 const kind=k=>({C:L('Constrained','约束规划'),Q:L('QA','问答'),S:L('Skyline','多目标规划')})[k];
 const area=i=>window.catalog.maps[i][0]==='metromap'?'MetroMap':'TravelMap';

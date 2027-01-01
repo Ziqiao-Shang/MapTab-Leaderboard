@@ -1,1 +1,354 @@
-window.board={"T1":[["qwen-vl","metromap/table","All_Acc",2.19,1600,1600],["qwen-vl","metromap/table","Rubric_Score",3.05,1600,1600],["qwen-vl","metromap/image","All_Acc",0.5,1600,1600],["qwen-vl","metromap/image","Rubric_Score",2.3,1600,1600],["qwen-vl","metromap/both","All_Acc",1.25,1600,1600],["qwen-vl","metromap/both","Rubric_Score",3.35,1600,1600],["qwen-vl","travelmap/table","All_Acc",5.25,1600,1600],["qwen-vl","travelmap/table","Rubric_Score",10.18,1600,1600],["qwen-vl","travelmap/image","All_Acc",0.44,1600,1600],["qwen-vl","travelmap/image","Rubric_Score",4.63,1600,1600],["qwen-vl","travelmap/both","All_Acc",4.38,1600,1600],["qwen-vl","travelmap/both","Rubric_Score",11.26,1600,1600],["qwen9","metromap/table","All_Acc",5.19,1600,1600],["qwen9","metromap/table","Rubric_Score",6.5,1600,1600],["qwen9","metromap/image","All_Acc",3.94,1600,1600],["qwen9","metromap/image","Rubric_Score",1.39,1600,1600],["qwen9","metromap/both","All_Acc",6.25,1600,1600],["qwen9","metromap/both","Rubric_Score",7.38,1600,1600],["qwen9","travelmap/table","All_Acc",7.25,1600,1600],["qwen9","travelmap/table","Rubric_Score",6.37,1600,1600],["qwen9","travelmap/image","All_Acc",7.38,1600,1600],["qwen9","travelmap/image","Rubric_Score",2.1,1600,1600],["qwen9","travelmap/both","All_Acc",10.94,1600,1600],["qwen9","travelmap/both","Rubric_Score",9.17,1600,1600],["qwen27","metromap/table","All_Acc",19.75,1600,1600],["qwen27","metromap/table","Rubric_Score",23.29,1600,1600],["qwen27","metromap/image","All_Acc",9.12,1600,1600],["qwen27","metromap/image","Rubric_Score",1.67,1600,1600],["qwen27","metromap/both","All_Acc",12.19,1600,1600],["qwen27","metromap/both","Rubric_Score",13.09,1600,1600],["qwen27","travelmap/table","All_Acc",41.25,1600,1600],["qwen27","travelmap/table","Rubric_Score",45.6,1600,1600],["qwen27","travelmap/image","All_Acc",10.19,1600,1600],["qwen27","travelmap/image","Rubric_Score",7.47,1600,1600],["qwen27","travelmap/both","All_Acc",13.25,1600,1600],["qwen27","travelmap/both","Rubric_Score",18.43,1600,1600],["qwen27-think","metromap/table","All_Acc",84.94,1600,1600],["qwen27-think","metromap/table","Rubric_Score",91.37,1600,1600],["qwen27-think","metromap/image","All_Acc",7.12,1600,1600],["qwen27-think","metromap/image","Rubric_Score",4.09,1600,1600],["qwen27-think","metromap/both","All_Acc",66.0,1600,1600],["qwen27-think","metromap/both","Rubric_Score",84.15,1600,1600],["qwen27-think","travelmap/table","All_Acc",98.12,1600,1600],["qwen27-think","travelmap/table","Rubric_Score",98.52,1600,1600],["qwen27-think","travelmap/image","All_Acc",18.75,1600,1600],["qwen27-think","travelmap/image","Rubric_Score",28.88,1600,1600],["qwen27-think","travelmap/both","All_Acc",85.69,1600,1600],["qwen27-think","travelmap/both","Rubric_Score",96.48,1600,1600],["qwen-flash","metromap/table","All_Acc",62.56,1600,1600],["qwen-flash","metromap/table","Rubric_Score",75.42,1600,1600],["qwen-flash","metromap/image","All_Acc",9.81,1600,1600],["qwen-flash","metromap/image","Rubric_Score",12.27,1600,1600],["qwen-flash","metromap/both","All_Acc",85.56,1600,1600],["qwen-flash","metromap/both","Rubric_Score",92.91,1600,1600],["qwen-flash","travelmap/table","All_Acc",98.5,1600,1600],["qwen-flash","travelmap/table","Rubric_Score",99.05,1600,1600],["qwen-flash","travelmap/image","All_Acc",18.62,1600,1600],["qwen-flash","travelmap/image","Rubric_Score",29.03,1600,1600],["qwen-flash","travelmap/both","All_Acc",98.19,1600,1600],["qwen-flash","travelmap/both","Rubric_Score",98.81,1600,1600],["deepseek","metromap/table","All_Acc",83.88,1600,1600],["deepseek","metromap/table","Rubric_Score",85.98,1600,1600],["deepseek","metromap/image","All_Acc",45.94,1600,1600],["deepseek","metromap/image","Rubric_Score",52.34,1600,1600],["deepseek","metromap/both","All_Acc",94.75,1600,1600],["deepseek","metromap/both","Rubric_Score",97.77,1600,1600],["deepseek","travelmap/table","All_Acc",99.69,1600,1600],["deepseek","travelmap/table","Rubric_Score",99.91,1600,1600],["deepseek","travelmap/image","All_Acc",32.81,1600,1600],["deepseek","travelmap/image","Rubric_Score",46.81,1600,1600],["deepseek","travelmap/both","All_Acc",99.12,1600,1600],["deepseek","travelmap/both","Rubric_Score",99.44,1600,1600],["kimi","metromap/table","All_Acc",82.0,1600,1600],["kimi","metromap/table","Rubric_Score",93.23,1600,1600],["kimi","metromap/image","All_Acc",47.88,1600,1600],["kimi","metromap/image","Rubric_Score",55.26,1600,1600],["kimi","metromap/both","All_Acc",87.56,1600,1600],["kimi","metromap/both","Rubric_Score",96.2,1600,1600],["kimi","travelmap/table","All_Acc",93.12,1600,1600],["kimi","travelmap/table","Rubric_Score",98.44,1600,1600],["kimi","travelmap/image","All_Acc",43.25,1600,1600],["kimi","travelmap/image","Rubric_Score",56.22,1600,1600],["kimi","travelmap/both","All_Acc",89.31,1600,1600],["kimi","travelmap/both","Rubric_Score",97.16,1600,1600],["minimax","metromap/table","All_Acc",59.0,1600,1600],["minimax","metromap/table","Rubric_Score",76.59,1600,1600],["minimax","metromap/image","All_Acc",4.94,1600,1600],["minimax","metromap/image","Rubric_Score",5.56,1600,1600],["minimax","metromap/both","All_Acc",57.25,1600,1600],["minimax","metromap/both","Rubric_Score",72.77,1600,1600],["minimax","travelmap/table","All_Acc",88.0,1600,1600],["minimax","travelmap/table","Rubric_Score",93.57,1600,1600],["minimax","travelmap/image","All_Acc",25.37,1600,1600],["minimax","travelmap/image","Rubric_Score",35.68,1600,1600],["minimax","travelmap/both","All_Acc",77.38,1600,1600],["minimax","travelmap/both","Rubric_Score",88.25,1600,1600],["gemini","metromap/table","All_Acc",98.06,1600,1600],["gemini","metromap/table","Rubric_Score",99.24,1600,1600],["gemini","metromap/image","All_Acc",80.25,1600,1600],["gemini","metromap/image","Rubric_Score",83.88,1600,1600],["gemini","metromap/both","All_Acc",98.25,1600,1600],["gemini","metromap/both","Rubric_Score",99.66,1600,1600],["gemini","travelmap/table","All_Acc",97.19,1600,1600],["gemini","travelmap/table","Rubric_Score",98.19,1600,1600],["gemini","travelmap/image","All_Acc",70.38,1600,1600],["gemini","travelmap/image","Rubric_Score",76.97,1600,1600],["gemini","travelmap/both","All_Acc",98.88,1600,1600],["gemini","travelmap/both","Rubric_Score",99.34,1600,1600],["gpt","metromap/table","All_Acc",97.38,1600,1600],["gpt","metromap/table","Rubric_Score",99.58,1600,1600],["gpt","metromap/image","All_Acc",63.44,1600,1600],["gpt","metromap/image","Rubric_Score",69.94,1600,1600],["gpt","metromap/both","All_Acc",97.44,1600,1600],["gpt","metromap/both","Rubric_Score",99.4,1600,1600],["gpt","travelmap/table","All_Acc",98.88,1600,1600],["gpt","travelmap/table","Rubric_Score",99.85,1600,1600],["gpt","travelmap/image","All_Acc",76.31,1600,1600],["gpt","travelmap/image","Rubric_Score",87.27,1600,1600],["gpt","travelmap/both","All_Acc",98.62,1600,1600],["gpt","travelmap/both","Rubric_Score",99.84,1600,1600],["codex","metromap/table","All_Acc",99.94,1600,1600],["codex","metromap/table","Rubric_Score",99.81,1600,1600],["codex","metromap/image","All_Acc",90.0,1600,1600],["codex","metromap/image","Rubric_Score",91.0,1600,1600],["codex","metromap/both","All_Acc",99.81,1600,1600],["codex","metromap/both","Rubric_Score",99.38,1600,1600],["codex","travelmap/table","All_Acc",100.0,1600,1600],["codex","travelmap/table","Rubric_Score",100.0,1600,1600],["codex","travelmap/image","All_Acc",88.38,1600,1600],["codex","travelmap/image","Rubric_Score",92.06,1600,1600],["codex","travelmap/both","All_Acc",99.81,1600,1600],["codex","travelmap/both","Rubric_Score",99.88,1600,1600],["claude-code","metromap/table","All_Acc",98.19,1600,1600],["claude-code","metromap/table","Rubric_Score",98.58,1600,1600],["claude-code","metromap/image","All_Acc",23.44,1600,1600],["claude-code","metromap/image","Rubric_Score",28.89,1600,1600],["claude-code","metromap/both","All_Acc",95.62,1600,1600],["claude-code","metromap/both","Rubric_Score",97.19,1600,1600],["claude-code","travelmap/table","All_Acc",99.75,1600,1600],["claude-code","travelmap/table","Rubric_Score",99.75,1600,1600],["claude-code","travelmap/image","All_Acc",46.88,1600,1600],["claude-code","travelmap/image","Rubric_Score",59.96,1600,1600],["claude-code","travelmap/both","All_Acc",97.12,1600,1600],["claude-code","travelmap/both","Rubric_Score",98.58,1600,1600]],"T2":[["qwen-vl","metromap/VP","QA_Acc",24.06,320,320],["qwen-vl","metromap/TU","QA_Acc",17.5,320,320],["qwen-vl","metromap/CA","QA_Acc",31.25,320,320],["qwen-vl","metromap/GT","QA_Acc",9.06,320,320],["qwen-vl","metromap/SL","QA_Acc",32.5,320,320],["qwen-vl","metromap/NR","QA_Acc",1.56,320,320],["qwen-vl","metromap/PP","QA_Acc",25.0,320,320],["qwen-vl","metromap/GR","QA_Acc",3.75,320,320],["qwen-vl","travelmap/VP","QA_Acc",25.6,336,336],["qwen-vl","travelmap/TU","QA_Acc",18.45,336,336],["qwen-vl","travelmap/CA","QA_Acc",30.65,336,336],["qwen-vl","travelmap/GT","QA_Acc",22.92,336,336],["qwen-vl","travelmap/SL","QA_Acc",34.23,336,336],["qwen-vl","travelmap/NR","QA_Acc",0.0,336,336],["qwen-vl","travelmap/PP","QA_Acc",30.65,336,336],["qwen-vl","travelmap/GR","QA_Acc",5.95,336,336],["qwen9","metromap/VP","QA_Acc",25.31,320,320],["qwen9","metromap/TU","QA_Acc",23.12,320,320],["qwen9","metromap/CA","QA_Acc",39.69,320,320],["qwen9","metromap/GT","QA_Acc",9.38,320,320],["qwen9","metromap/SL","QA_Acc",46.56,320,320],["qwen9","metromap/NR","QA_Acc",0.62,320,320],["qwen9","metromap/PP","QA_Acc",18.12,320,320],["qwen9","metromap/GR","QA_Acc",4.69,320,320],["qwen9","travelmap/VP","QA_Acc",21.13,336,336],["qwen9","travelmap/TU","QA_Acc",21.43,336,336],["qwen9","travelmap/CA","QA_Acc",36.9,336,336],["qwen9","travelmap/GT","QA_Acc",21.43,336,336],["qwen9","travelmap/SL","QA_Acc",47.92,336,336],["qwen9","travelmap/NR","QA_Acc",0.3,336,336],["qwen9","travelmap/PP","QA_Acc",27.98,336,336],["qwen9","travelmap/GR","QA_Acc",6.55,336,336],["qwen27","metromap/VP","QA_Acc",24.38,320,320],["qwen27","metromap/TU","QA_Acc",92.81,320,320],["qwen27","metromap/CA","QA_Acc",52.19,320,320],["qwen27","metromap/GT","QA_Acc",86.25,320,320],["qwen27","metromap/SL","QA_Acc",43.12,320,320],["qwen27","metromap/NR","QA_Acc",81.88,320,320],["qwen27","metromap/PP","QA_Acc",75.31,320,320],["qwen27","metromap/GR","QA_Acc",10.31,320,320],["qwen27","travelmap/VP","QA_Acc",28.27,336,336],["qwen27","travelmap/TU","QA_Acc",97.32,336,336],["qwen27","travelmap/CA","QA_Acc",53.57,336,336],["qwen27","travelmap/GT","QA_Acc",88.1,336,336],["qwen27","travelmap/SL","QA_Acc",43.45,336,336],["qwen27","travelmap/NR","QA_Acc",94.94,336,336],["qwen27","travelmap/PP","QA_Acc",88.39,336,336],["qwen27","travelmap/GR","QA_Acc",9.23,336,336],["qwen27-think","metromap/VP","QA_Acc",56.25,320,320],["qwen27-think","metromap/TU","QA_Acc",100.0,320,320],["qwen27-think","metromap/CA","QA_Acc",76.88,320,320],["qwen27-think","metromap/GT","QA_Acc",97.19,320,320],["qwen27-think","metromap/SL","QA_Acc",71.25,320,320],["qwen27-think","metromap/NR","QA_Acc",96.25,320,320],["qwen27-think","metromap/PP","QA_Acc",96.88,320,320],["qwen27-think","metromap/GR","QA_Acc",30.31,320,320],["qwen27-think","travelmap/VP","QA_Acc",73.21,336,336],["qwen27-think","travelmap/TU","QA_Acc",99.4,336,336],["qwen27-think","travelmap/CA","QA_Acc",91.96,336,336],["qwen27-think","travelmap/GT","QA_Acc",99.4,336,336],["qwen27-think","travelmap/SL","QA_Acc",88.69,336,336],["qwen27-think","travelmap/NR","QA_Acc",99.7,336,336],["qwen27-think","travelmap/PP","QA_Acc",99.4,336,336],["qwen27-think","travelmap/GR","QA_Acc",52.08,336,336],["qwen-flash","metromap/VP","QA_Acc",65.62,320,320],["qwen-flash","metromap/TU","QA_Acc",99.06,320,320],["qwen-flash","metromap/CA","QA_Acc",80.62,320,320],["qwen-flash","metromap/GT","QA_Acc",97.5,320,320],["qwen-flash","metromap/SL","QA_Acc",83.75,320,320],["qwen-flash","metromap/NR","QA_Acc",98.75,320,320],["qwen-flash","metromap/PP","QA_Acc",97.81,320,320],["qwen-flash","metromap/GR","QA_Acc",40.0,320,320],["qwen-flash","travelmap/VP","QA_Acc",72.32,336,336],["qwen-flash","travelmap/TU","QA_Acc",99.4,336,336],["qwen-flash","travelmap/CA","QA_Acc",91.07,336,336],["qwen-flash","travelmap/GT","QA_Acc",99.4,336,336],["qwen-flash","travelmap/SL","QA_Acc",88.1,336,336],["qwen-flash","travelmap/NR","QA_Acc",100.0,336,336],["qwen-flash","travelmap/PP","QA_Acc",99.4,336,336],["qwen-flash","travelmap/GR","QA_Acc",51.19,336,336],["deepseek","metromap/VP","QA_Acc",87.5,320,320],["deepseek","metromap/TU","QA_Acc",99.69,320,320],["deepseek","metromap/CA","QA_Acc",95.94,320,320],["deepseek","metromap/GT","QA_Acc",98.44,320,320],["deepseek","metromap/SL","QA_Acc",90.62,320,320],["deepseek","metromap/NR","QA_Acc",99.38,320,320],["deepseek","metromap/PP","QA_Acc",99.38,320,320],["deepseek","metromap/GR","QA_Acc",70.0,320,320],["deepseek","travelmap/VP","QA_Acc",76.19,336,336],["deepseek","travelmap/TU","QA_Acc",99.4,336,336],["deepseek","travelmap/CA","QA_Acc",95.24,336,336],["deepseek","travelmap/GT","QA_Acc",99.4,336,336],["deepseek","travelmap/SL","QA_Acc",93.15,336,336],["deepseek","travelmap/NR","QA_Acc",99.7,336,336],["deepseek","travelmap/PP","QA_Acc",100.0,336,336],["deepseek","travelmap/GR","QA_Acc",61.01,336,336],["kimi","metromap/VP","QA_Acc",85.94,320,320],["kimi","metromap/TU","QA_Acc",99.38,320,320],["kimi","metromap/CA","QA_Acc",91.25,320,320],["kimi","metromap/GT","QA_Acc",96.25,320,320],["kimi","metromap/SL","QA_Acc",90.94,320,320],["kimi","metromap/NR","QA_Acc",92.5,320,320],["kimi","metromap/PP","QA_Acc",95.31,320,320],["kimi","metromap/GR","QA_Acc",74.38,320,320],["kimi","travelmap/VP","QA_Acc",83.93,336,336],["kimi","travelmap/TU","QA_Acc",99.11,336,336],["kimi","travelmap/CA","QA_Acc",97.02,336,336],["kimi","travelmap/GT","QA_Acc",99.7,336,336],["kimi","travelmap/SL","QA_Acc",91.96,336,336],["kimi","travelmap/NR","QA_Acc",99.7,336,336],["kimi","travelmap/PP","QA_Acc",95.54,336,336],["kimi","travelmap/GR","QA_Acc",66.96,336,336],["minimax","metromap/VP","QA_Acc",51.56,320,320],["minimax","metromap/TU","QA_Acc",82.19,320,320],["minimax","metromap/CA","QA_Acc",69.69,320,320],["minimax","metromap/GT","QA_Acc",81.25,320,320],["minimax","metromap/SL","QA_Acc",68.75,320,320],["minimax","metromap/NR","QA_Acc",70.62,320,320],["minimax","metromap/PP","QA_Acc",87.19,320,320],["minimax","metromap/GR","QA_Acc",29.06,320,320],["minimax","travelmap/VP","QA_Acc",73.21,336,336],["minimax","travelmap/TU","QA_Acc",96.13,336,336],["minimax","travelmap/CA","QA_Acc",94.35,336,336],["minimax","travelmap/GT","QA_Acc",96.13,336,336],["minimax","travelmap/SL","QA_Acc",88.69,336,336],["minimax","travelmap/NR","QA_Acc",97.92,336,336],["minimax","travelmap/PP","QA_Acc",96.43,336,336],["minimax","travelmap/GR","QA_Acc",61.9,336,336],["gemini","metromap/VP","QA_Acc",95.62,320,320],["gemini","metromap/TU","QA_Acc",100.0,320,320],["gemini","metromap/CA","QA_Acc",98.75,320,320],["gemini","metromap/GT","QA_Acc",99.69,320,320],["gemini","metromap/SL","QA_Acc",95.94,320,320],["gemini","metromap/NR","QA_Acc",99.38,320,320],["gemini","metromap/PP","QA_Acc",98.12,320,320],["gemini","metromap/GR","QA_Acc",84.38,320,320],["gemini","travelmap/VP","QA_Acc",88.39,336,336],["gemini","travelmap/TU","QA_Acc",100.0,336,336],["gemini","travelmap/CA","QA_Acc",97.92,336,336],["gemini","travelmap/GT","QA_Acc",100.0,336,336],["gemini","travelmap/SL","QA_Acc",95.24,336,336],["gemini","travelmap/NR","QA_Acc",100.0,336,336],["gemini","travelmap/PP","QA_Acc",100.0,336,336],["gemini","travelmap/GR","QA_Acc",75.3,336,336],["gpt","metromap/VP","QA_Acc",92.19,320,320],["gpt","metromap/TU","QA_Acc",100.0,320,320],["gpt","metromap/CA","QA_Acc",97.81,320,320],["gpt","metromap/GT","QA_Acc",100.0,320,320],["gpt","metromap/SL","QA_Acc",96.56,320,320],["gpt","metromap/NR","QA_Acc",100.0,320,320],["gpt","metromap/PP","QA_Acc",99.69,320,320],["gpt","metromap/GR","QA_Acc",80.0,320,320],["gpt","travelmap/VP","QA_Acc",92.86,336,336],["gpt","travelmap/TU","QA_Acc",100.0,336,336],["gpt","travelmap/CA","QA_Acc",98.21,336,336],["gpt","travelmap/GT","QA_Acc",100.0,336,336],["gpt","travelmap/SL","QA_Acc",96.43,336,336],["gpt","travelmap/NR","QA_Acc",100.0,336,336],["gpt","travelmap/PP","QA_Acc",99.7,336,336],["gpt","travelmap/GR","QA_Acc",85.12,336,336],["codex","metromap/VP","QA_Acc",95.94,320,320],["codex","metromap/TU","QA_Acc",100.0,320,320],["codex","metromap/CA","QA_Acc",99.69,320,320],["codex","metromap/GT","QA_Acc",100.0,320,320],["codex","metromap/SL","QA_Acc",95.0,320,320],["codex","metromap/NR","QA_Acc",100.0,320,320],["codex","metromap/PP","QA_Acc",99.06,320,320],["codex","metromap/GR","QA_Acc",83.44,320,320],["codex","travelmap/VP","QA_Acc",92.26,336,336],["codex","travelmap/TU","QA_Acc",100.0,336,336],["codex","travelmap/CA","QA_Acc",98.51,336,336],["codex","travelmap/GT","QA_Acc",100.0,336,336],["codex","travelmap/SL","QA_Acc",96.73,336,336],["codex","travelmap/NR","QA_Acc",99.4,336,336],["codex","travelmap/PP","QA_Acc",100.0,336,336],["codex","travelmap/GR","QA_Acc",88.69,336,336],["claude-code","metromap/VP","QA_Acc",86.56,320,320],["claude-code","metromap/TU","QA_Acc",100.0,320,320],["claude-code","metromap/CA","QA_Acc",93.75,320,320],["claude-code","metromap/GT","QA_Acc",100.0,320,320],["claude-code","metromap/SL","QA_Acc",93.44,320,320],["claude-code","metromap/NR","QA_Acc",95.62,320,320],["claude-code","metromap/PP","QA_Acc",99.06,320,320],["claude-code","metromap/GR","QA_Acc",55.31,320,320],["claude-code","travelmap/VP","QA_Acc",84.23,336,336],["claude-code","travelmap/TU","QA_Acc",100.0,336,336],["claude-code","travelmap/CA","QA_Acc",96.73,336,336],["claude-code","travelmap/GT","QA_Acc",100.0,336,336],["claude-code","travelmap/SL","QA_Acc",95.83,336,336],["claude-code","travelmap/NR","QA_Acc",97.62,336,336],["claude-code","travelmap/PP","QA_Acc",100.0,336,336],["claude-code","travelmap/GR","QA_Acc",72.32,336,336]],"T4":[["qwen-vl","metromap","End",0.98,1600,1600],["qwen9","metromap","End",1.73,1600,1600],["qwen27","metromap","End",13.82,1600,1600],["qwen27-think","metromap","End",22.77,1600,1600],["qwen-flash","metromap","End",52.29,1600,1600],["deepseek","metromap","End",86.0,1600,1600],["kimi","metromap","End",87.17,1600,1600],["minimax","metromap","End",24.89,1600,1600],["gemini","metromap","End",97.62,1600,1600],["gpt","metromap","End",93.61,1600,1600],["codex","metromap","End",97.83,1600,1600],["claude-code","metromap","End",81.99,1600,1600],["qwen-vl","metromap","Topo",5.61,1600,1600],["qwen9","metromap","Topo",11.16,1600,1600],["qwen27","metromap","Topo",17.39,1600,1600],["qwen27-think","metromap","Topo",24.89,1600,1600],["qwen-flash","metromap","Topo",59.05,1600,1600],["deepseek","metromap","Topo",90.3,1600,1600],["kimi","metromap","Topo",92.03,1600,1600],["minimax","metromap","Topo",29.28,1600,1600],["gemini","metromap","Topo",97.71,1600,1600],["gpt","metromap","Topo",95.39,1600,1600],["codex","metromap","Topo",98.5,1600,1600],["claude-code","metromap","Topo",80.47,1600,1600],["qwen-vl","metromap","Event",96.27,1600,1600],["qwen9","metromap","Event",96.93,1600,1600],["qwen27","metromap","Event",93.94,1600,1600],["qwen27-think","metromap","Event",97.65,1600,1600],["qwen-flash","metromap","Event",97.61,1600,1600],["deepseek","metromap","Event",99.75,1600,1600],["kimi","metromap","Event",99.39,1600,1600],["minimax","metromap","Event",97.81,1600,1600],["gemini","metromap","Event",99.8,1600,1600],["gpt","metromap","Event",99.78,1600,1600],["codex","metromap","Event",99.9,1600,1600],["claude-code","metromap","Event",98.63,1600,1600],["qwen-vl","metromap","Calc",58.63,1600,1600],["qwen9","metromap","Calc",71.37,1600,1600],["qwen27","metromap","Calc",85.61,1600,1600],["qwen27-think","metromap","Calc",96.47,1600,1600],["qwen-flash","metromap","Calc",95.37,1600,1600],["deepseek","metromap","Calc",99.74,1600,1600],["kimi","metromap","Calc",98.66,1600,1600],["minimax","metromap","Calc",94.28,1600,1600],["gemini","metromap","Calc",99.79,1600,1600],["gpt","metromap","Calc",99.77,1600,1600],["codex","metromap","Calc",99.9,1600,1600],["claude-code","metromap","Calc",93.43,1600,1600],["qwen-vl","metromap","Const",0.0,1600,1600],["qwen9","metromap","Const",0.0,1600,1600],["qwen27","metromap","Const",0.0,1600,1600],["qwen27-think","metromap","Const",0.0,1600,1600],["qwen-flash","metromap","Const",4.24,1600,1600],["deepseek","metromap","Const",46.46,1600,1600],["kimi","metromap","Const",49.03,1600,1600],["minimax","metromap","Const",0.62,1600,1600],["gemini","metromap","Const",81.46,1600,1600],["gpt","metromap","Const",65.69,1600,1600],["codex","metromap","Const",90.97,1600,1600],["claude-code","metromap","Const",19.93,1600,1600],["qwen-vl","metromap","Consist",44.03,1600,1600],["qwen9","metromap","Consist",24.44,1600,1600],["qwen27","metromap","Consist",6.04,1600,1600],["qwen27-think","metromap","Consist",36.74,1600,1600],["qwen-flash","metromap","Consist",63.12,1600,1600],["deepseek","metromap","Consist",87.22,1600,1600],["kimi","metromap","Consist",87.5,1600,1600],["minimax","metromap","Consist",51.18,1600,1600],["gemini","metromap","Consist",98.19,1600,1600],["gpt","metromap","Consist",96.39,1600,1600],["codex","metromap","Consist",96.39,1600,1600],["claude-code","metromap","Consist",71.81,1600,1600],["qwen-vl","metromap","Verified_Success",0.0,1600,1600],["qwen9","metromap","Verified_Success",0.0,1600,1600],["qwen27","metromap","Verified_Success",0.0,1600,1600],["qwen27-think","metromap","Verified_Success",0.0,1600,1600],["qwen-flash","metromap","Verified_Success",1.94,1600,1600],["deepseek","metromap","Verified_Success",33.68,1600,1600],["kimi","metromap","Verified_Success",36.53,1600,1600],["minimax","metromap","Verified_Success",0.35,1600,1600],["gemini","metromap","Verified_Success",74.31,1600,1600],["gpt","metromap","Verified_Success",54.72,1600,1600],["codex","metromap","Verified_Success",83.06,1600,1600],["claude-code","metromap","Verified_Success",9.17,1600,1600],["qwen-vl","metromap","Mean_First_Error_Step",0.56,1600,1600],["qwen9","metromap","Mean_First_Error_Step",0.33,1600,1600],["qwen27","metromap","Mean_First_Error_Step",0.01,1600,1600],["qwen27-think","metromap","Mean_First_Error_Step",0.57,1600,1600],["qwen-flash","metromap","Mean_First_Error_Step",1.63,1600,1600],["deepseek","metromap","Mean_First_Error_Step",4.14,1600,1600],["kimi","metromap","Mean_First_Error_Step",4.06,1600,1600],["minimax","metromap","Mean_First_Error_Step",0.77,1600,1600],["gemini","metromap","Mean_First_Error_Step",6.16,1600,1600],["gpt","metromap","Mean_First_Error_Step",5.55,1600,1600],["codex","metromap","Mean_First_Error_Step",4.84,1600,1600],["claude-code","metromap","Mean_First_Error_Step",3.21,1600,1600],["qwen-vl","travelmap","End",9.4,1600,1600],["qwen9","travelmap","End",15.36,1600,1600],["qwen27","travelmap","End",59.45,1600,1600],["qwen27-think","travelmap","End",78.08,1600,1600],["qwen-flash","travelmap","End",79.57,1600,1600],["deepseek","travelmap","End",81.57,1600,1600],["kimi","travelmap","End",88.4,1600,1600],["minimax","travelmap","End",77.3,1600,1600],["gemini","travelmap","End",95.28,1600,1600],["gpt","travelmap","End",97.93,1600,1600],["codex","travelmap","End",99.11,1600,1600],["claude-code","travelmap","End",90.68,1600,1600],["qwen-vl","travelmap","Topo",44.88,1600,1600],["qwen9","travelmap","Topo",56.2,1600,1600],["qwen27","travelmap","Topo",62.79,1600,1600],["qwen27-think","travelmap","Topo",73.78,1600,1600],["qwen-flash","travelmap","Topo",75.08,1600,1600],["deepseek","travelmap","Topo",88.58,1600,1600],["kimi","travelmap","Topo",91.35,1600,1600],["minimax","travelmap","Topo",79.82,1600,1600],["gemini","travelmap","Topo",95.66,1600,1600],["gpt","travelmap","Topo",98.09,1600,1600],["codex","travelmap","Topo",98.97,1600,1600],["claude-code","travelmap","Topo",91.52,1600,1600],["qwen-vl","travelmap","Event",56.75,1600,1600],["qwen9","travelmap","Event",54.02,1600,1600],["qwen27","travelmap","Event",64.78,1600,1600],["qwen27-think","travelmap","Event",83.06,1600,1600],["qwen-flash","travelmap","Event",82.41,1600,1600],["deepseek","travelmap","Event",86.97,1600,1600],["kimi","travelmap","Event",89.89,1600,1600],["minimax","travelmap","Event",84.84,1600,1600],["gemini","travelmap","Event",97.23,1600,1600],["gpt","travelmap","Event",97.65,1600,1600],["codex","travelmap","Event",99.25,1600,1600],["claude-code","travelmap","Event",93.04,1600,1600],["qwen-vl","travelmap","Calc",17.48,1600,1600],["qwen9","travelmap","Calc",9.44,1600,1600],["qwen27","travelmap","Calc",41.54,1600,1600],["qwen27-think","travelmap","Calc",81.39,1600,1600],["qwen-flash","travelmap","Calc",79.12,1600,1600],["deepseek","travelmap","Calc",86.84,1600,1600],["kimi","travelmap","Calc",88.75,1600,1600],["minimax","travelmap","Calc",81.14,1600,1600],["gemini","travelmap","Calc",97.21,1600,1600],["gpt","travelmap","Calc",97.64,1600,1600],["codex","travelmap","Calc",99.23,1600,1600],["claude-code","travelmap","Calc",89.01,1600,1600],["qwen-vl","travelmap","Const",0.49,1600,1600],["qwen9","travelmap","Const",0.49,1600,1600],["qwen27","travelmap","Const",1.32,1600,1600],["qwen27-think","travelmap","Const",21.04,1600,1600],["qwen-flash","travelmap","Const",21.04,1600,1600],["deepseek","travelmap","Const",43.82,1600,1600],["kimi","travelmap","Const",54.31,1600,1600],["minimax","travelmap","Const",31.25,1600,1600],["gemini","travelmap","Const",75.42,1600,1600],["gpt","travelmap","Const",87.5,1600,1600],["codex","travelmap","Const",91.32,1600,1600],["claude-code","travelmap","Const",57.57,1600,1600],["qwen-vl","travelmap","Consist",67.36,1600,1600],["qwen9","travelmap","Consist",6.6,1600,1600],["qwen27","travelmap","Consist",10.83,1600,1600],["qwen27-think","travelmap","Consist",93.33,1600,1600],["qwen-flash","travelmap","Consist",96.18,1600,1600],["deepseek","travelmap","Consist",91.53,1600,1600],["kimi","travelmap","Consist",91.32,1600,1600],["minimax","travelmap","Consist",86.25,1600,1600],["gemini","travelmap","Consist",96.11,1600,1600],["gpt","travelmap","Consist",98.96,1600,1600],["codex","travelmap","Consist",99.38,1600,1600],["claude-code","travelmap","Consist",94.93,1600,1600],["qwen-vl","travelmap","Verified_Success",0.0,1600,1600],["qwen9","travelmap","Verified_Success",0.0,1600,1600],["qwen27","travelmap","Verified_Success",0.0,1600,1600],["qwen27-think","travelmap","Verified_Success",4.31,1600,1600],["qwen-flash","travelmap","Verified_Success",4.24,1600,1600],["deepseek","travelmap","Verified_Success",13.68,1600,1600],["kimi","travelmap","Verified_Success",22.36,1600,1600],["minimax","travelmap","Verified_Success",6.11,1600,1600],["gemini","travelmap","Verified_Success",53.61,1600,1600],["gpt","travelmap","Verified_Success",63.75,1600,1600],["codex","travelmap","Verified_Success",84.79,1600,1600],["claude-code","travelmap","Verified_Success",23.54,1600,1600],["qwen-vl","travelmap","Mean_First_Error_Step",0.76,1600,1600],["qwen9","travelmap","Mean_First_Error_Step",0.07,1600,1600],["qwen27","travelmap","Mean_First_Error_Step",0.0,1600,1600],["qwen27-think","travelmap","Mean_First_Error_Step",2.24,1600,1600],["qwen-flash","travelmap","Mean_First_Error_Step",2.4,1600,1600],["deepseek","travelmap","Mean_First_Error_Step",2.88,1600,1600],["kimi","travelmap","Mean_First_Error_Step",3.2,1600,1600],["minimax","travelmap","Mean_First_Error_Step",1.71,1600,1600],["gemini","travelmap","Mean_First_Error_Step",4.06,1600,1600],["gpt","travelmap","Mean_First_Error_Step",4.91,1600,1600],["codex","travelmap","Mean_First_Error_Step",4.82,1600,1600],["claude-code","travelmap","Mean_First_Error_Step",3.25,1600,1600]],"A3":[["metromap/qwen9","sp/image","All_Acc",0.43750000000000006,1600,1600],["metromap/qwen9","sp/image","Part_Acc",6.97648381806937,1600,1600],["metromap/qwen9","sp/table","All_Acc",5.125,1600,1600],["metromap/qwen9","sp/table","Part_Acc",16.140946051302315,1600,1600],["metromap/qwen9","sp/both","All_Acc",5.0,1600,1600],["metromap/qwen9","sp/both","Part_Acc",15.592715143035585,1600,1600],["metromap/qwen9","skyline/image","All_Acc",0.5,1600,1600],["metromap/qwen9","skyline/image","Part_Acc",6.508898920382259,1600,1600],["metromap/qwen9","skyline/table","All_Acc",5.0,1600,1600],["metromap/qwen9","skyline/table","Part_Acc",14.832146339442218,1600,1600],["metromap/qwen9","skyline/both","All_Acc",5.1875,1600,1600],["metromap/qwen9","skyline/both","Part_Acc",14.835561698150567,1600,1600],["metromap/qwen27-think","sp/image","All_Acc",2.25,1600,1600],["metromap/qwen27-think","sp/image","Part_Acc",11.31778827466411,1600,1600],["metromap/qwen27-think","sp/table","All_Acc",92.4375,1600,1600],["metromap/qwen27-think","sp/table","Part_Acc",94.77147155739213,1600,1600],["metromap/qwen27-think","sp/both","All_Acc",78.5,1600,1600],["metromap/qwen27-think","sp/both","Part_Acc",84.02096046859862,1600,1600],["metromap/qwen27-think","skyline/image","All_Acc",4.0625,1600,1600],["metromap/qwen27-think","skyline/image","Part_Acc",13.799303407708083,1600,1600],["metromap/qwen27-think","skyline/table","All_Acc",88.875,1600,1600],["metromap/qwen27-think","skyline/table","Part_Acc",92.20720059047513,1600,1600],["metromap/qwen27-think","skyline/both","All_Acc",76.875,1600,1600],["metromap/qwen27-think","skyline/both","Part_Acc",82.55650550339345,1600,1600],["metromap/gemini","sp/image","All_Acc",49.1875,1600,1600],["metromap/gemini","sp/image","Part_Acc",63.97426300211227,1600,1600],["metromap/gemini","sp/table","All_Acc",98.4375,1600,1600],["metromap/gemini","sp/table","Part_Acc",99.01182713431649,1600,1600],["metromap/gemini","sp/both","All_Acc",98.3125,1600,1600],["metromap/gemini","sp/both","Part_Acc",98.83142651793726,1600,1600],["metromap/gemini","skyline/image","All_Acc",81.75,1600,1600],["metromap/gemini","skyline/image","Part_Acc",87.61798023142325,1600,1600],["metromap/gemini","skyline/table","All_Acc",93.625,1600,1600],["metromap/gemini","skyline/table","Part_Acc",94.67514817688854,1600,1600],["metromap/gemini","skyline/both","All_Acc",98.8125,1600,1600],["metromap/gemini","skyline/both","Part_Acc",99.08892927818478,1600,1600],["metromap/codex","sp/image","All_Acc",61.68749999999999,1600,1600],["metromap/codex","sp/image","Part_Acc",72.47546509567358,1600,1600],["metromap/codex","sp/table","All_Acc",99.9375,1600,1600],["metromap/codex","sp/table","Part_Acc",99.9407894736842,1600,1600],["metromap/codex","sp/both","All_Acc",99.75,1600,1600],["metromap/codex","sp/both","Part_Acc",99.91121031746032,1600,1600],["metromap/codex","skyline/image","All_Acc",86.125,1600,1600],["metromap/codex","skyline/image","Part_Acc",89.66368779811343,1600,1600],["metromap/codex","skyline/table","All_Acc",99.9375,1600,1600],["metromap/codex","skyline/table","Part_Acc",99.98958333333333,1600,1600],["metromap/codex","skyline/both","All_Acc",99.4375,1600,1600],["metromap/codex","skyline/both","Part_Acc",99.66461632730015,1600,1600],["travelmap/qwen9","sp/image","All_Acc",13.1875,1600,1600],["travelmap/qwen9","sp/image","Part_Acc",33.75897180319256,1600,1600],["travelmap/qwen9","sp/table","All_Acc",23.8125,1600,1600],["travelmap/qwen9","sp/table","Part_Acc",42.195343827920674,1600,1600],["travelmap/qwen9","sp/both","All_Acc",35.875,1600,1600],["travelmap/qwen9","sp/both","Part_Acc",53.39300972800385,1600,1600],["travelmap/qwen9","skyline/image","All_Acc",2.5625,1600,1600],["travelmap/qwen9","skyline/image","Part_Acc",21.82909634558084,1600,1600],["travelmap/qwen9","skyline/table","All_Acc",12.937499999999998,1600,1600],["travelmap/qwen9","skyline/table","Part_Acc",33.8451639151671,1600,1600],["travelmap/qwen9","skyline/both","All_Acc",13.9375,1600,1600],["travelmap/qwen9","skyline/both","Part_Acc",34.808794856371094,1600,1600],["travelmap/qwen27-think","sp/image","All_Acc",42.375,1600,1600],["travelmap/qwen27-think","sp/image","Part_Acc",58.923267047280206,1600,1600],["travelmap/qwen27-think","sp/table","All_Acc",98.3125,1600,1600],["travelmap/qwen27-think","sp/table","Part_Acc",98.94973086124402,1600,1600],["travelmap/qwen27-think","sp/both","All_Acc",97.125,1600,1600],["travelmap/qwen27-think","sp/both","Part_Acc",98.13129387973137,1600,1600],["travelmap/qwen27-think","skyline/image","All_Acc",35.4375,1600,1600],["travelmap/qwen27-think","skyline/image","Part_Acc",54.10650909699717,1600,1600],["travelmap/qwen27-think","skyline/table","All_Acc",99.125,1600,1600],["travelmap/qwen27-think","skyline/table","Part_Acc",99.39285714285714,1600,1600],["travelmap/qwen27-think","skyline/both","All_Acc",95.5625,1600,1600],["travelmap/qwen27-think","skyline/both","Part_Acc",96.87270365186555,1600,1600],["travelmap/gemini","sp/image","All_Acc",73.75,1600,1600],["travelmap/gemini","sp/image","Part_Acc",82.1810901540947,1600,1600],["travelmap/gemini","sp/table","All_Acc",99.9375,1600,1600],["travelmap/gemini","sp/table","Part_Acc",99.95982142857143,1600,1600],["travelmap/gemini","sp/both","All_Acc",99.9375,1600,1600],["travelmap/gemini","sp/both","Part_Acc",99.96634615384616,1600,1600],["travelmap/gemini","skyline/image","All_Acc",84.0625,1600,1600],["travelmap/gemini","skyline/image","Part_Acc",89.81590192805457,1600,1600],["travelmap/gemini","skyline/table","All_Acc",99.75,1600,1600],["travelmap/gemini","skyline/table","Part_Acc",99.85416666666667,1600,1600],["travelmap/gemini","skyline/both","All_Acc",99.875,1600,1600],["travelmap/gemini","skyline/both","Part_Acc",99.9203125,1600,1600],["travelmap/codex","sp/image","All_Acc",84.0625,1600,1600],["travelmap/codex","sp/image","Part_Acc",89.52290732385305,1600,1600],["travelmap/codex","sp/table","All_Acc",99.9375,1600,1600],["travelmap/codex","sp/table","Part_Acc",99.94642857142857,1600,1600],["travelmap/codex","sp/both","All_Acc",99.6875,1600,1600],["travelmap/codex","sp/both","Part_Acc",99.8203125,1600,1600],["travelmap/codex","skyline/image","All_Acc",88.9375,1600,1600],["travelmap/codex","skyline/image","Part_Acc",92.65212658983071,1600,1600],["travelmap/codex","skyline/table","All_Acc",100.0,1600,1600],["travelmap/codex","skyline/table","Part_Acc",100.0,1600,1600],["travelmap/codex","skyline/both","All_Acc",99.6875,1600,1600],["travelmap/codex","skyline/both","Part_Acc",99.82894345238095,1600,1600]],"A4":[["qwen9","metromap/250","All_Acc",6.5,200,200],["qwen9","metromap/500","All_Acc",7.5,200,200],["qwen9","metromap/1000","All_Acc",6.5,200,200],["qwen9","metromap/2000","All_Acc",2.5,200,200],["qwen9","metromap/4000","All_Acc",4.0,200,200],["qwen9","travelmap/250","All_Acc",6.0,200,200],["qwen9","travelmap/500","All_Acc",5.0,200,200],["qwen9","travelmap/1000","All_Acc",8.0,200,200],["qwen9","travelmap/2000","All_Acc",6.5,200,200],["qwen9","travelmap/4000","All_Acc",6.0,200,200],["qwen-flash","metromap/250","All_Acc",10.0,200,200],["qwen-flash","metromap/500","All_Acc",11.0,200,200],["qwen-flash","metromap/1000","All_Acc",7.5,200,200],["qwen-flash","metromap/2000","All_Acc",12.0,200,200],["qwen-flash","metromap/4000","All_Acc",10.5,200,200],["qwen-flash","travelmap/250","All_Acc",3.5000000000000004,200,200],["qwen-flash","travelmap/500","All_Acc",8.0,200,200],["qwen-flash","travelmap/1000","All_Acc",20.5,200,200],["qwen-flash","travelmap/2000","All_Acc",28.499999999999996,200,200],["qwen-flash","travelmap/4000","All_Acc",31.5,200,200],["deepseek","metromap/250","All_Acc",47.0,200,200],["deepseek","metromap/500","All_Acc",50.5,200,200],["deepseek","metromap/1000","All_Acc",44.0,200,200],["deepseek","metromap/2000","All_Acc",51.5,200,200],["deepseek","metromap/4000","All_Acc",44.0,200,200],["deepseek","travelmap/250","All_Acc",14.000000000000002,200,200],["deepseek","travelmap/500","All_Acc",16.5,200,200],["deepseek","travelmap/1000","All_Acc",32.5,200,200],["deepseek","travelmap/2000","All_Acc",28.499999999999996,200,200],["deepseek","travelmap/4000","All_Acc",36.0,200,200],["codex","metromap/250","All_Acc",74.0,200,200],["codex","metromap/500","All_Acc",83.0,200,200],["codex","metromap/1000","All_Acc",88.0,200,200],["codex","metromap/2000","All_Acc",87.5,200,200],["codex","metromap/4000","All_Acc",87.5,200,200],["codex","travelmap/250","All_Acc",83.5,200,200],["codex","travelmap/500","All_Acc",86.5,200,200],["codex","travelmap/1000","All_Acc",88.0,200,200],["codex","travelmap/2000","All_Acc",86.0,200,200],["codex","travelmap/4000","All_Acc",82.5,200,200]],"T3":[["qwen-vl","metromap/Same SP-M","All_Acc",0.0,720,720],["qwen-vl","metromap/Same SP-MV","All_Acc",0.0,720,720],["qwen-vl","metromap/Same C-MV","All_Acc",0.0,720,720],["qwen-vl","metromap/Change SP-M","All_Acc",0.0,720,720],["qwen-vl","metromap/Change SP-MV","All_Acc",0.0,720,720],["qwen-vl","metromap/Change C-MV","All_Acc",0.0,720,720],["qwen-vl","travelmap/Same SP-M","All_Acc",1.39,720,720],["qwen-vl","travelmap/Same SP-MV","All_Acc",0.83,720,720],["qwen-vl","travelmap/Same C-MV","All_Acc",0.83,720,720],["qwen-vl","travelmap/Change SP-M","All_Acc",0.69,720,720],["qwen-vl","travelmap/Change SP-MV","All_Acc",0.28,720,720],["qwen-vl","travelmap/Change C-MV","All_Acc",0.0,720,720],["qwen9","metromap/Same SP-M","All_Acc",0.0,720,720],["qwen9","metromap/Same SP-MV","All_Acc",0.0,720,720],["qwen9","metromap/Same C-MV","All_Acc",0.0,720,720],["qwen9","metromap/Change SP-M","All_Acc",0.0,720,720],["qwen9","metromap/Change SP-MV","All_Acc",0.0,720,720],["qwen9","metromap/Change C-MV","All_Acc",0.0,720,720],["qwen9","travelmap/Same SP-M","All_Acc",3.89,720,720],["qwen9","travelmap/Same SP-MV","All_Acc",2.92,720,720],["qwen9","travelmap/Same C-MV","All_Acc",0.83,720,720],["qwen9","travelmap/Change SP-M","All_Acc",1.94,720,720],["qwen9","travelmap/Change SP-MV","All_Acc",1.25,720,720],["qwen9","travelmap/Change C-MV","All_Acc",0.14,720,720],["qwen27","metromap/Same SP-M","All_Acc",0.0,720,720],["qwen27","metromap/Same SP-MV","All_Acc",0.0,720,720],["qwen27","metromap/Same C-MV","All_Acc",0.0,720,720],["qwen27","metromap/Change SP-M","All_Acc",0.0,720,720],["qwen27","metromap/Change SP-MV","All_Acc",0.0,720,720],["qwen27","metromap/Change C-MV","All_Acc",0.0,720,720],["qwen27","travelmap/Same SP-M","All_Acc",8.61,720,720],["qwen27","travelmap/Same SP-MV","All_Acc",10.83,720,720],["qwen27","travelmap/Same C-MV","All_Acc",2.36,720,720],["qwen27","travelmap/Change SP-M","All_Acc",7.08,720,720],["qwen27","travelmap/Change SP-MV","All_Acc",9.58,720,720],["qwen27","travelmap/Change C-MV","All_Acc",0.0,720,720],["qwen27-think","metromap/Same SP-M","All_Acc",0.14,720,720],["qwen27-think","metromap/Same SP-MV","All_Acc",0.0,720,720],["qwen27-think","metromap/Same C-MV","All_Acc",0.0,720,720],["qwen27-think","metromap/Change SP-M","All_Acc",0.0,720,720],["qwen27-think","metromap/Change SP-MV","All_Acc",0.0,720,720],["qwen27-think","metromap/Change C-MV","All_Acc",0.0,720,720],["qwen27-think","travelmap/Same SP-M","All_Acc",23.89,720,720],["qwen27-think","travelmap/Same SP-MV","All_Acc",22.5,720,720],["qwen27-think","travelmap/Same C-MV","All_Acc",26.81,720,720],["qwen27-think","travelmap/Change SP-M","All_Acc",21.25,720,720],["qwen27-think","travelmap/Change SP-MV","All_Acc",22.92,720,720],["qwen27-think","travelmap/Change C-MV","All_Acc",5.28,720,720],["qwen-flash","metromap/Same SP-M","All_Acc",3.33,720,720],["qwen-flash","metromap/Same SP-MV","All_Acc",6.67,720,720],["qwen-flash","metromap/Same C-MV","All_Acc",7.22,720,720],["qwen-flash","metromap/Change SP-M","All_Acc",2.08,720,720],["qwen-flash","metromap/Change SP-MV","All_Acc",3.06,720,720],["qwen-flash","metromap/Change C-MV","All_Acc",0.42,720,720],["qwen-flash","travelmap/Same SP-M","All_Acc",24.58,720,720],["qwen-flash","travelmap/Same SP-MV","All_Acc",27.08,720,720],["qwen-flash","travelmap/Same C-MV","All_Acc",26.11,720,720],["qwen-flash","travelmap/Change SP-M","All_Acc",21.25,720,720],["qwen-flash","travelmap/Change SP-MV","All_Acc",24.31,720,720],["qwen-flash","travelmap/Change C-MV","All_Acc",6.53,720,720],["deepseek","metromap/Same SP-M","All_Acc",27.5,720,720],["deepseek","metromap/Same SP-MV","All_Acc",47.36,720,720],["deepseek","metromap/Same C-MV","All_Acc",52.08,720,720],["deepseek","metromap/Change SP-M","All_Acc",23.47,720,720],["deepseek","metromap/Change SP-MV","All_Acc",39.31,720,720],["deepseek","metromap/Change C-MV","All_Acc",32.22,720,720],["deepseek","travelmap/Same SP-M","All_Acc",42.08,720,720],["deepseek","travelmap/Same SP-MV","All_Acc",35.69,720,720],["deepseek","travelmap/Same C-MV","All_Acc",43.47,720,720],["deepseek","travelmap/Change SP-M","All_Acc",37.36,720,720],["deepseek","travelmap/Change SP-MV","All_Acc",28.61,720,720],["deepseek","travelmap/Change C-MV","All_Acc",17.92,720,720],["kimi","metromap/Same SP-M","All_Acc",37.36,720,720],["kimi","metromap/Same SP-MV","All_Acc",65.14,720,720],["kimi","metromap/Same C-MV","All_Acc",51.53,720,720],["kimi","metromap/Change SP-M","All_Acc",30.0,720,720],["kimi","metromap/Change SP-MV","All_Acc",57.36,720,720],["kimi","metromap/Change C-MV","All_Acc",35.42,720,720],["kimi","travelmap/Same SP-M","All_Acc",45.42,720,720],["kimi","travelmap/Same SP-MV","All_Acc",61.11,720,720],["kimi","travelmap/Same C-MV","All_Acc",52.64,720,720],["kimi","travelmap/Change SP-M","All_Acc",45.97,720,720],["kimi","travelmap/Change SP-MV","All_Acc",57.64,720,720],["kimi","travelmap/Change C-MV","All_Acc",25.56,720,720],["minimax","metromap/Same SP-M","All_Acc",0.69,720,720],["minimax","metromap/Same SP-MV","All_Acc",1.39,720,720],["minimax","metromap/Same C-MV","All_Acc",0.69,720,720],["minimax","metromap/Change SP-M","All_Acc",0.0,720,720],["minimax","metromap/Change SP-MV","All_Acc",0.69,720,720],["minimax","metromap/Change C-MV","All_Acc",0.42,720,720],["minimax","travelmap/Same SP-M","All_Acc",29.17,720,720],["minimax","travelmap/Same SP-MV","All_Acc",37.92,720,720],["minimax","travelmap/Same C-MV","All_Acc",35.42,720,720],["minimax","travelmap/Change SP-M","All_Acc",29.44,720,720],["minimax","travelmap/Change SP-MV","All_Acc",36.25,720,720],["minimax","travelmap/Change C-MV","All_Acc",11.67,720,720],["gemini","metromap/Same SP-M","All_Acc",43.89,720,720],["gemini","metromap/Same SP-MV","All_Acc",83.75,720,720],["gemini","metromap/Same C-MV","All_Acc",83.33,720,720],["gemini","metromap/Change SP-M","All_Acc",40.42,720,720],["gemini","metromap/Change SP-MV","All_Acc",76.81,720,720],["gemini","metromap/Change C-MV","All_Acc",73.61,720,720],["gemini","travelmap/Same SP-M","All_Acc",59.44,720,720],["gemini","travelmap/Same SP-MV","All_Acc",77.78,720,720],["gemini","travelmap/Same C-MV","All_Acc",78.06,720,720],["gemini","travelmap/Change SP-M","All_Acc",53.06,720,720],["gemini","travelmap/Change SP-MV","All_Acc",78.33,720,720],["gemini","travelmap/Change C-MV","All_Acc",58.19,720,720],["gpt","metromap/Same SP-M","All_Acc",43.06,720,720],["gpt","metromap/Same SP-MV","All_Acc",73.19,720,720],["gpt","metromap/Same C-MV","All_Acc",71.53,720,720],["gpt","metromap/Change SP-M","All_Acc",40.0,720,720],["gpt","metromap/Change SP-MV","All_Acc",64.44,720,720],["gpt","metromap/Change C-MV","All_Acc",49.58,720,720],["gpt","travelmap/Same SP-M","All_Acc",80.69,720,720],["gpt","travelmap/Same SP-MV","All_Acc",88.75,720,720],["gpt","travelmap/Same C-MV","All_Acc",86.25,720,720],["gpt","travelmap/Change SP-M","All_Acc",77.36,720,720],["gpt","travelmap/Change SP-MV","All_Acc",86.81,720,720],["gpt","travelmap/Change C-MV","All_Acc",62.78,720,720],["codex","metromap/Same SP-M","All_Acc",58.47,720,720],["codex","metromap/Same SP-MV","All_Acc",88.89,720,720],["codex","metromap/Same C-MV","All_Acc",90.14,720,720],["codex","metromap/Change SP-M","All_Acc",56.39,720,720],["codex","metromap/Change SP-MV","All_Acc",87.36,720,720],["codex","metromap/Change C-MV","All_Acc",88.06,720,720],["codex","travelmap/Same SP-M","All_Acc",87.64,720,720],["codex","travelmap/Same SP-MV","All_Acc",93.47,720,720],["codex","travelmap/Same C-MV","All_Acc",93.89,720,720],["codex","travelmap/Change SP-M","All_Acc",88.19,720,720],["codex","travelmap/Change SP-MV","All_Acc",92.22,720,720],["codex","travelmap/Change C-MV","All_Acc",81.25,720,720],["claude-code","metromap/Same SP-M","All_Acc",18.19,720,720],["claude-code","metromap/Same SP-MV","All_Acc",29.17,720,720],["claude-code","metromap/Same C-MV","All_Acc",27.78,720,720],["claude-code","metromap/Change SP-M","All_Acc",11.39,720,720],["claude-code","metromap/Change SP-MV","All_Acc",21.53,720,720],["claude-code","metromap/Change C-MV","All_Acc",5.83,720,720],["claude-code","travelmap/Same SP-M","All_Acc",66.94,720,720],["claude-code","travelmap/Same SP-MV","All_Acc",68.06,720,720],["claude-code","travelmap/Same C-MV","All_Acc",62.36,720,720],["claude-code","travelmap/Change SP-M","All_Acc",62.08,720,720],["claude-code","travelmap/Change SP-MV","All_Acc",63.61,720,720],["claude-code","travelmap/Change C-MV","All_Acc",24.58,720,720]]};
+window.board = {
+  "metromap": {
+    "constrained": {
+      "qwen-vl": {
+        "accuracy": 0.5
+      },
+      "qwen9": {
+        "accuracy": 3.94
+      },
+      "qwen27": {
+        "accuracy": 9.12
+      },
+      "qwen27-think": {
+        "accuracy": 7.12
+      },
+      "qwen-flash": {
+        "accuracy": 9.81
+      },
+      "deepseek": {
+        "accuracy": 45.94
+      },
+      "kimi": {
+        "accuracy": 47.88
+      },
+      "minimax": {
+        "accuracy": 4.94
+      },
+      "gemini": {
+        "accuracy": 80.25
+      },
+      "gpt": {
+        "accuracy": 63.44
+      },
+      "codex": {
+        "accuracy": 90.0
+      },
+      "claude-code": {
+        "accuracy": 23.44
+      }
+    },
+    "skyline": {
+      "qwen9": {
+        "accuracy": 0.5
+      },
+      "qwen27-think": {
+        "accuracy": 4.0625
+      },
+      "gemini": {
+        "accuracy": 81.75
+      },
+      "codex": {
+        "accuracy": 86.125
+      }
+    },
+    "qa": {
+      "qwen-vl": {
+        "VP": 24.06,
+        "TU": 17.5,
+        "CA": 31.25,
+        "GT": 9.06,
+        "SL": 32.5,
+        "NR": 1.56,
+        "PP": 25.0,
+        "GR": 3.75
+      },
+      "qwen9": {
+        "VP": 25.31,
+        "TU": 23.12,
+        "CA": 39.69,
+        "GT": 9.38,
+        "SL": 46.56,
+        "NR": 0.62,
+        "PP": 18.12,
+        "GR": 4.69
+      },
+      "qwen27": {
+        "VP": 24.38,
+        "TU": 92.81,
+        "CA": 52.19,
+        "GT": 86.25,
+        "SL": 43.12,
+        "NR": 81.88,
+        "PP": 75.31,
+        "GR": 10.31
+      },
+      "qwen27-think": {
+        "VP": 56.25,
+        "TU": 100.0,
+        "CA": 76.88,
+        "GT": 97.19,
+        "SL": 71.25,
+        "NR": 96.25,
+        "PP": 96.88,
+        "GR": 30.31
+      },
+      "qwen-flash": {
+        "VP": 65.62,
+        "TU": 99.06,
+        "CA": 80.62,
+        "GT": 97.5,
+        "SL": 83.75,
+        "NR": 98.75,
+        "PP": 97.81,
+        "GR": 40.0
+      },
+      "deepseek": {
+        "VP": 87.5,
+        "TU": 99.69,
+        "CA": 95.94,
+        "GT": 98.44,
+        "SL": 90.62,
+        "NR": 99.38,
+        "PP": 99.38,
+        "GR": 70.0
+      },
+      "kimi": {
+        "VP": 85.94,
+        "TU": 99.38,
+        "CA": 91.25,
+        "GT": 96.25,
+        "SL": 90.94,
+        "NR": 92.5,
+        "PP": 95.31,
+        "GR": 74.38
+      },
+      "minimax": {
+        "VP": 51.56,
+        "TU": 82.19,
+        "CA": 69.69,
+        "GT": 81.25,
+        "SL": 68.75,
+        "NR": 70.62,
+        "PP": 87.19,
+        "GR": 29.06
+      },
+      "gemini": {
+        "VP": 95.62,
+        "TU": 100.0,
+        "CA": 98.75,
+        "GT": 99.69,
+        "SL": 95.94,
+        "NR": 99.38,
+        "PP": 98.12,
+        "GR": 84.38
+      },
+      "gpt": {
+        "VP": 92.19,
+        "TU": 100.0,
+        "CA": 97.81,
+        "GT": 100.0,
+        "SL": 96.56,
+        "NR": 100.0,
+        "PP": 99.69,
+        "GR": 80.0
+      },
+      "codex": {
+        "VP": 95.94,
+        "TU": 100.0,
+        "CA": 99.69,
+        "GT": 100.0,
+        "SL": 95.0,
+        "NR": 100.0,
+        "PP": 99.06,
+        "GR": 83.44
+      },
+      "claude-code": {
+        "VP": 86.56,
+        "TU": 100.0,
+        "CA": 93.75,
+        "GT": 100.0,
+        "SL": 93.44,
+        "NR": 95.62,
+        "PP": 99.06,
+        "GR": 55.31
+      }
+    }
+  },
+  "travelmap": {
+    "constrained": {
+      "qwen-vl": {
+        "accuracy": 0.44
+      },
+      "qwen9": {
+        "accuracy": 7.38
+      },
+      "qwen27": {
+        "accuracy": 10.19
+      },
+      "qwen27-think": {
+        "accuracy": 18.75
+      },
+      "qwen-flash": {
+        "accuracy": 18.62
+      },
+      "deepseek": {
+        "accuracy": 32.81
+      },
+      "kimi": {
+        "accuracy": 43.25
+      },
+      "minimax": {
+        "accuracy": 25.37
+      },
+      "gemini": {
+        "accuracy": 70.38
+      },
+      "gpt": {
+        "accuracy": 76.31
+      },
+      "codex": {
+        "accuracy": 88.38
+      },
+      "claude-code": {
+        "accuracy": 46.88
+      }
+    },
+    "skyline": {
+      "qwen9": {
+        "accuracy": 2.5625
+      },
+      "qwen27-think": {
+        "accuracy": 35.4375
+      },
+      "gemini": {
+        "accuracy": 84.0625
+      },
+      "codex": {
+        "accuracy": 88.9375
+      }
+    },
+    "qa": {
+      "qwen-vl": {
+        "VP": 25.6,
+        "TU": 18.45,
+        "CA": 30.65,
+        "GT": 22.92,
+        "SL": 34.23,
+        "NR": 0.0,
+        "PP": 30.65,
+        "GR": 5.95
+      },
+      "qwen9": {
+        "VP": 21.13,
+        "TU": 21.43,
+        "CA": 36.9,
+        "GT": 21.43,
+        "SL": 47.92,
+        "NR": 0.3,
+        "PP": 27.98,
+        "GR": 6.55
+      },
+      "qwen27": {
+        "VP": 28.27,
+        "TU": 97.32,
+        "CA": 53.57,
+        "GT": 88.1,
+        "SL": 43.45,
+        "NR": 94.94,
+        "PP": 88.39,
+        "GR": 9.23
+      },
+      "qwen27-think": {
+        "VP": 73.21,
+        "TU": 99.4,
+        "CA": 91.96,
+        "GT": 99.4,
+        "SL": 88.69,
+        "NR": 99.7,
+        "PP": 99.4,
+        "GR": 52.08
+      },
+      "qwen-flash": {
+        "VP": 72.32,
+        "TU": 99.4,
+        "CA": 91.07,
+        "GT": 99.4,
+        "SL": 88.1,
+        "NR": 100.0,
+        "PP": 99.4,
+        "GR": 51.19
+      },
+      "deepseek": {
+        "VP": 76.19,
+        "TU": 99.4,
+        "CA": 95.24,
+        "GT": 99.4,
+        "SL": 93.15,
+        "NR": 99.7,
+        "PP": 100.0,
+        "GR": 61.01
+      },
+      "kimi": {
+        "VP": 83.93,
+        "TU": 99.11,
+        "CA": 97.02,
+        "GT": 99.7,
+        "SL": 91.96,
+        "NR": 99.7,
+        "PP": 95.54,
+        "GR": 66.96
+      },
+      "minimax": {
+        "VP": 73.21,
+        "TU": 96.13,
+        "CA": 94.35,
+        "GT": 96.13,
+        "SL": 88.69,
+        "NR": 97.92,
+        "PP": 96.43,
+        "GR": 61.9
+      },
+      "gemini": {
+        "VP": 88.39,
+        "TU": 100.0,
+        "CA": 97.92,
+        "GT": 100.0,
+        "SL": 95.24,
+        "NR": 100.0,
+        "PP": 100.0,
+        "GR": 75.3
+      },
+      "gpt": {
+        "VP": 92.86,
+        "TU": 100.0,
+        "CA": 98.21,
+        "GT": 100.0,
+        "SL": 96.43,
+        "NR": 100.0,
+        "PP": 99.7,
+        "GR": 85.12
+      },
+      "codex": {
+        "VP": 92.26,
+        "TU": 100.0,
+        "CA": 98.51,
+        "GT": 100.0,
+        "SL": 96.73,
+        "NR": 99.4,
+        "PP": 100.0,
+        "GR": 88.69
+      },
+      "claude-code": {
+        "VP": 84.23,
+        "TU": 100.0,
+        "CA": 96.73,
+        "GT": 100.0,
+        "SL": 95.83,
+        "NR": 97.62,
+        "PP": 100.0,
+        "GR": 72.32
+      }
+    }
+  }
+};

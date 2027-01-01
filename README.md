@@ -20,7 +20,7 @@ There is no build step. GitHub Pages can serve the root of the main branch. The 
 
 ## Reading the results
 
-Select a task, a scene and a metric before comparing rows. The constrained planning scores cover 1,600 trips per scene. The rerouting comparison covers the 1,440 feasible trips in each scene. Diagnostic QA reports accuracy by skill across 160 metro maps and 168 tourist maps.
+Choose MetroMap or TravelMap. Constrained and Skyline each report exact route accuracy over 1,600 questions per scene using the map and vertex table (Map + Tabular). QA reports accuracy for eight skills across 160 metro maps and 168 tourist maps. Select any score heading to sort the rows.
 
 The task explorer includes the 3,200 constrained trips and 5,248 diagnostic questions, plus 3,200 weighted queries for comparison. Each question links back to its local preview command. Run that command from a prepared MapTab-C workspace. Weighted queries require the controls download.
 
